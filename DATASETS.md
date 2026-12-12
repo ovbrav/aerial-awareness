@@ -25,6 +25,7 @@ The plan is to train the shared core on Tier A, and use Tier B where no permissi
 | [VisDrone2019-DET](https://github.com/VisDrone/VisDrone-Dataset) | Traffic, crowd, parking | 10k drone images, 10 classes (pedestrian, car, van, truck, bus, motor...) | Research / non-commercial (no LICENSE in repo; mirrors list CC BY-NC-SA 3.0 or CC BY-SA 3.0) | B | 1.9 GB |
 | [CaBuAr](https://huggingface.co/datasets/DarthReca/california_burned_areas) | Disaster: wildfire | Sentinel-2 pre/post-fire image pairs with CAL FIRE burn masks, 512x512 patches + ChaBuD test split | CDLA-Permissive 2.0 (HF card); credit Sentinel-2 / Copernicus and CAL FIRE | A | 6.5 GB |
 | [adsb.lol globe history](https://github.com/adsblol/globe_history_2026) | Flight data source | One full day (2026-12-11) of worldwide aircraft tracks, one JSON file per aircraft | ODbL 1.0 | A | 3.8 GB |
+| [xBD / xView2](https://xview2.org) | Disaster: building damage | Maxar satellite pre/post-disaster pairs (1024x1024, ~0.5 m), building polygons with 4 damage levels; train + tier3 + test + holdout | CC BY-NC-SA 4.0; imagery from the Maxar Open Data Program. Downloaded by Oliver after sign-up (Evaluation Only track) | B | 32.5 GB PNG set + 55 GB GeoTIFF set |
 
 Mirrors: VisDrone comes from the Ultralytics release mirror of the official zips. BIRDSAI comes
 from LILA's Google Cloud bucket.
@@ -37,7 +38,6 @@ from LILA's Google Cloud bucket.
 | [SeaDronesSee](https://seadronessee.cs.uni-tuebingen.de) | People and boats in open water | Data license not confirmed (the paper is CC BY 4.0, which does not cover the data). |
 | [AU-AIR](https://bozcani.github.io/auairdataset) | Low-altitude traffic | Project site says CC BY; download link and annotation license field still to check. Would be the Tier A traffic set. |
 | [WAID](https://github.com/xiaohuicui/WAID) | Wildlife (RGB, 6 species) | Repo has no license, so no rights granted. |
-| [xBD / xView2](https://xview2.org) | Building damage after disasters | Sign-up required; CC BY-NC-SA 4.0 (Tier B). Needs Oliver to register. |
 | [Sen1Floods11](https://github.com/cloudtostreet/Sen1Floods11) | Floods | No license on the repo. |
 | Sentinel-2 / Landsat scenes | Live satellite layer | Free and open (Copernicus terms, USGS public domain). Pulled per area of interest at build time, not in bulk. |
 
