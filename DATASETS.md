@@ -1,0 +1,54 @@
+# Datasets
+
+Every dataset this project trains or tests on, where it comes from, and what its license allows.
+Raw data lives outside this repo (`~/datasets/aerial-awareness/raw/`) and is never committed.
+`scripts/download.sh` fetches everything below that is marked "downloaded", records a SHA-256 for
+each file, and can be re-run safely.
+
+## License tiers
+
+- **Tier A, permissive.** Training on it is fine for weights released under any license. Credit required.
+- **Tier B, non-commercial or research-only.** Fine for this non-commercial portfolio project and for
+  benchmarks. Any model weights trained on Tier B data are published with a non-commercial note.
+- **Not used yet.** License unclear, missing, or behind a sign-up. Listed so the gap is visible.
+
+The plan is to train the shared core on Tier A, and use Tier B where no permissive data exists
+(drone-view traffic), keeping a Tier-A-only checkpoint so there is always a cleanly licensed model.
+
+## Downloaded (phase 1, Dec 2026)
+
+| Dataset | Module | What it is | License | Tier | Size |
+|---|---|---|---|---|---|
+| [HIT-UAV](https://github.com/suojiashun/HIT-UAV-Infrared-Thermal-Dataset) | Search & rescue, traffic | 2,898 drone thermal images: people, cars, bicycles, other vehicles, 60-130 m altitude, day and night | CC BY 4.0 (repo LICENSE) | A | ~1.2 GB |
+| [BIRDSAI / Conservation Drones](https://lila.science/datasets/conservationdrones) | Search & rescue, wildlife | ~62k night thermal frames from fixed-wing drones in Southern Africa: humans and animals, with track IDs | CDLA-Permissive 1.0 (LILA page) | A | 4 GB real |
+| BIRDSAI simulated | Synthetic rare cases | AirSim-rendered thermal videos of humans and animals | CDLA-Permissive 1.0 | A | 42 GB |
+| [VisDrone2019-DET](https://github.com/VisDrone/VisDrone-Dataset) | Traffic, crowd, parking | 10k drone images, 10 classes (pedestrian, car, van, truck, bus, motor...) | Research / non-commercial (no LICENSE in repo; mirrors list CC BY-NC-SA 3.0 or CC BY-SA 3.0) | B | 1.9 GB |
+| [CaBuAr](https://huggingface.co/datasets/DarthReca/california_burned_areas) | Disaster: wildfire | Sentinel-2 pre/post-fire image pairs with CAL FIRE burn masks, 512x512 patches + ChaBuD test split | CDLA-Permissive 2.0 (HF card); credit Sentinel-2 / Copernicus and CAL FIRE | A | 6.5 GB |
+| [adsb.lol globe history](https://github.com/adsblol/globe_history_2026) | Flight data source | One full day (2026-12-11) of worldwide aircraft tracks, one JSON file per aircraft | ODbL 1.0 | A | 3.8 GB |
+
+Mirrors: VisDrone comes from the Ultralytics release mirror of the official zips. BIRDSAI comes
+from LILA's Google Cloud bucket.
+
+## Not used yet
+
+| Dataset | Would help with | Why it is waiting |
+|---|---|---|
+| [WiSARD](https://sites.google.com/uw.edu/wisard/) | Wilderness search & rescue (RGB + thermal, ~56k images) | No dataset license found. Best SAR match; ask the authors. |
+| [SeaDronesSee](https://seadronessee.cs.uni-tuebingen.de) | People and boats in open water | Data license not confirmed (the paper is CC BY 4.0, which does not cover the data). |
+| [AU-AIR](https://bozcani.github.io/auairdataset) | Low-altitude traffic | Project site says CC BY; download link and annotation license field still to check. Would be the Tier A traffic set. |
+| [WAID](https://github.com/xiaohuicui/WAID) | Wildlife (RGB, 6 species) | Repo has no license, so no rights granted. |
+| [xBD / xView2](https://xview2.org) | Building damage after disasters | Sign-up required; CC BY-NC-SA 4.0 (Tier B). Needs Oliver to register. |
+| [Sen1Floods11](https://github.com/cloudtostreet/Sen1Floods11) | Floods | No license on the repo. |
+| Sentinel-2 / Landsat scenes | Live satellite layer | Free and open (Copernicus terms, USGS public domain). Pulled per area of interest at build time, not in bulk. |
+
+## Held-out test sets (planned)
+
+Kept separate from training from day one, checked for duplicate and near-duplicate images
+(perceptual hash) against every training image before any number is reported:
+
+- **Thermal:** BIRDSAI official test split + HIT-UAV test split.
+- **Woods / SAR:** to be built from WiSARD if cleared, otherwise a hand-picked BIRDSAI + synthetic set.
+- **Traffic:** VisDrone test-dev.
+- **False alarms:** drone-free and person-free scenes (empty frames from the sets above, plus the
+  COCO negatives already used in drone-detector).
+- **Burn scars:** CaBuAr / ChaBuD test split.
