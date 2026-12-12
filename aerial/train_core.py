@@ -1,0 +1,89 @@
+"""Train the shared core detector (RF-DETR, Apache-2.0 sizes only).
+
+    python -m aerial.train_core                       # full run on core_v1
+    python -m aerial.train_core --data .../core_v1_tierA --name tierA
+    python -m aerial.train_core --resume              # continue the last run from its newest checkpoint
+
+Defaults favour accuracy over speed: RF-DETR Large at 704 px (small objects seen from 60-130 m need
+pixels), COCO-pretrained weights (they already know person, car, truck, bus, bicycle, motorcycle and
+animals), long patience so a dip in validation does not end the run early (that cut drone-detector v2
+short), a checkpoint every epoch so a crash or reboot loses at most one epoch.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import shutil
+import time
+from pathlib import Path
+
+ROOT = Path.home() / "datasets/aerial-awareness"
+SIZES = ("nano", "small", "medium", "large")  # Apache-2.0 only; never rfdetr[plus]
+
+
+def newest_checkpoint(run_dir: Path) -> Path | None:
+    cks = sorted(run_dir.glob("checkpoint*.ckpt"), key=lambda p: p.stat().st_mtime)
+    return cks[-1] if cks else None
+
+
+def main(argv=None) -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--data", type=Path, default=ROOT / "coco/core_v1")
+    ap.add_argument("--name", default="core_v1")
+    ap.add_argument("--size", default="large", choices=SIZES)
+    ap.add_argument("--resolution", type=int, default=704)
+    ap.add_argument("--weights", type=Path, default=ROOT / "weights/rf-detr-large-2026.pth",
+                    help="starting weights (default: COCO-pretrained RF-DETR Large)")
+    ap.add_argument("--epochs", type=int, default=40)
+    ap.add_argument("--patience", type=int, default=8)
+    ap.add_argument("--batch", type=int, default=4)
+    ap.add_argument("--grad-accum", type=int, default=4)
+    ap.add_argument("--lr", type=float, default=1e-4)
+    ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--resume", action="store_true")
+    ap.add_argument("--run-root", default=None)
+    ap.add_argument("--device", default=None)
+    a = ap.parse_args(argv)
+
+    import rfdetr
+    import torch
+
+    device = a.device or ("cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu")
+    classes = json.loads((a.data / "stats.json").read_text())["classes"]
+    run_dir = (Path(a.run_root) if a.run_root else ROOT / "runs") / a.name
+    run_dir.mkdir(parents=True, exist_ok=True)
+    cls = getattr(rfdetr, f"RFDETR{a.size.capitalize()}")
+    model = cls(resolution=a.resolution, pretrain_weights=str(a.weights), num_classes=len(classes))
+    resume = newest_checkpoint(run_dir) if a.resume else None
+    settings = dict(
+        dataset_dir=str(a.data), output_dir=str(run_dir), class_names=classes,
+        epochs=a.epochs, batch_size=a.batch, grad_accum_steps=a.grad_accum, lr=a.lr,
+        warmup_epochs=1.0, device=device, num_workers=a.workers,
+        early_stopping=True, early_stopping_patience=a.patience, early_stopping_use_ema=True,
+        checkpoint_interval=1, eval_max_dets=500, log_per_class_metrics=True,
+        tensorboard=False, progress_bar="tqdm", seed=0,
+    )
+    if resume:
+        settings["resume"] = str(resume)
+        print(f"resuming from {resume}")
+    meta = {k: v for k, v in settings.items()} | {
+        "architecture": f"RF-DETR {a.size}", "licence": "Apache-2.0 (code and base weights)",
+        "resolution": a.resolution, "start_weights": str(a.weights), "started": time.strftime("%F %T"),
+    }
+    (run_dir / "run.json").write_text(json.dumps(meta, indent=2, default=str) + "\n")
+    t0 = time.time()
+    model.train(**settings)
+    hours = round((time.time() - t0) / 3600, 2)
+    best = next((p for p in (run_dir / "checkpoint_best_ema.pth", run_dir / "checkpoint_best_total.pth") if p.exists()), None)
+    out = ROOT / "models" / f"{a.name}-rfdetr-{a.size}.pth"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    if best:
+        shutil.copy2(best, out)
+    meta |= {"train_hours": hours, "best_checkpoint": str(best), "model": str(out), "finished": time.strftime("%F %T")}
+    (run_dir / "run.json").write_text(json.dumps(meta, indent=2, default=str) + "\n")
+    print(f"TRAINING DONE {out} ({hours} h on {device})")
+
+
+if __name__ == "__main__":
+    main()
