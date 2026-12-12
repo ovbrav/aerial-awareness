@@ -12,8 +12,16 @@ each file, and can be re-run safely.
   benchmarks. Any model weights trained on Tier B data are published with a non-commercial note.
 - **Not used yet.** License unclear, missing, or behind a sign-up. Listed so the gap is visible.
 
-The plan is to train the shared core on Tier A, and use Tier B where no permissive data exists
-(drone-view traffic), keeping a Tier-A-only checkpoint so there is always a cleanly licensed model.
+## Model weights and their licenses
+
+| Weights | Trained on | Can be used for |
+|---|---|---|
+| `core_v1` (training now) | HIT-UAV + BIRDSAI + VisDrone | **Non-commercial only**, because VisDrone is research / non-commercial |
+| `core_v1_tierA` (planned) | HIT-UAV + BIRDSAI only | Any use, with dataset credit. This is the license-clean model the demo ships |
+| Damage model (planned) | xBD | **Non-commercial only** (CC BY-NC-SA 4.0) |
+| Burn-scar model (planned) | CaBuAr | Any use, with credit |
+
+Code is MIT/Apache-style; RF-DETR base weights are Apache-2.0 (sizes Large and below only).
 
 ## Downloaded (phase 1, Dec 2026)
 
