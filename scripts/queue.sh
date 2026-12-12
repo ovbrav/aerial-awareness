@@ -12,7 +12,7 @@ log() { print -r -- "$(date '+%F %T') $*" >> $LOG; }
 cd "$REPO" || exit 1
 
 log "armed: waiting for core_v1 training to finish"
-while pgrep -f "_tools/autostart.sh" >/dev/null || pgrep -f "aerial.train_core" >/dev/null; do sleep 120; done
+while pgrep -f "_tools/autostart.sh" >/dev/null || pgrep -f "_tools/supervise.sh" >/dev/null || pgrep -f "aerial.train_core" >/dev/null; do sleep 120; done
 
 evaluate() {  # evaluate <name> <data>
   local W=$ROOT/models/$1-rfdetr-large.pth D=$ROOT/coco/$2
@@ -33,11 +33,9 @@ evaluate() {  # evaluate <name> <data>
   log "evaluated $1"
 }
 
-train() {  # train <name> <data>
-  local resume=""
-  ls $ROOT/runs/$1/checkpoint_*.ckpt >/dev/null 2>&1 && resume="--resume"
-  log "train $1 $resume"
-  caffeinate -i "$PY" -m aerial.train_core --data $ROOT/coco/$2 --name $1 $resume >> $ROOT/_logs/train_$1.log 2>&1
+train() {  # train <name> <data>; supervise.sh resumes from checkpoints and restarts on memory growth
+  log "train $1"
+  zsh $ROOT/_tools/supervise.sh $1 $2
   log "train $1 exited rc=$?"
 }
 
