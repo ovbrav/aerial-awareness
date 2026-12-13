@@ -1,0 +1,111 @@
+{
+  "input": "results/thermal_v1/test_airesq-tile352.dets.json.gz",
+  "threshold_from": "results/thermal_v1/test_hituav_official.json",
+  "threshold": 0.7441,
+  "people": 2643,
+  "person_height_px_q25_median_q75": [
+    7.8,
+    11.3,
+    17.9
+  ],
+  "recall_by_size": {
+    "under 8 px": {
+      "found": 38,
+      "people": 725,
+      "share_of_people": 0.274,
+      "recall": 0.052
+    },
+    "8-16 px": {
+      "found": 285,
+      "people": 1108,
+      "share_of_people": 0.419,
+      "recall": 0.257
+    },
+    "16-32 px": {
+      "found": 264,
+      "people": 689,
+      "share_of_people": 0.261,
+      "recall": 0.383
+    },
+    "over 32 px": {
+      "found": 43,
+      "people": 121,
+      "share_of_people": 0.046,
+      "recall": 0.355
+    }
+  },
+  "recall_all": 0.238,
+  "false_boxes_per_frame": 0.159,
+  "ap_iou50": 0.3543,
+  "ap_iou25": 0.4591,
+  "recall_by_flight": {
+    "airesq/0783": {
+      "people": 1,
+      "recall": 0.0
+    },
+    "airesq/0785": {
+      "people": 1,
+      "recall": 0.0
+    },
+    "airesq/0787": {
+      "people": 1,
+      "recall": 0.0
+    },
+    "airesq/0791": {
+      "people": 1,
+      "recall": 0.0
+    },
+    "airesq/0793": {
+      "people": 1,
+      "recall": 0.0
+    },
+    "airesq/0805": {
+      "people": 1,
+      "recall": 0.0
+    },
+    "airesq/2024070120": {
+      "people": 5,
+      "recall": 0.0
+    },
+    "airesq/2024072217": {
+      "people": 536,
+      "recall": 0.037
+    },
+    "airesq/2024061221": {
+      "people": 306,
+      "recall": 0.147
+    },
+    "airesq/2024072218": {
+      "people": 931,
+      "recall": 0.212
+    },
+    "airesq/2024052814": {
+      "people": 153,
+      "recall": 0.34
+    },
+    "airesq/2024061222": {
+      "people": 704,
+      "recall": 0.446
+    },
+    "airesq/0789": {
+      "people": 1,
+      "recall": 1.0
+    },
+    "airesq/0795": {
+      "people": 1,
+      "recall": 1.0
+    }
+  },
+  "image_stats": {
+    "images_sampled": 300,
+    "mean": 87.5,
+    "std": 29.9,
+    "saturated_share": 0.0001,
+    "person_contrast_median": 93.0,
+    "person_contrast_q25_q75": [
+      75.0,
+      114.0
+    ],
+    "share_people_darker_than_surroundings": 0.0
+  }
+}

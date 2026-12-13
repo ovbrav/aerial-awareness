@@ -9,7 +9,7 @@ project never follows or identifies anyone.
 | Test | Person AP50 [95% interval] | What it means |
 |---|---|---|
 | **HIT-UAV, whole capture days held out (3 folds)** | pending, training | The honest number: no test day was seen in training. No published baseline exists |
-| **Real SAR missions, never trained on (AIResQ, 1,988 frames)** | 0.24 [0.08, 0.39]; 0.35 [0.19, 0.49] with 2x tiles | The gap that matters: at 1 false box per 10 frames only about 1 person in 5 is found. AIResQ's authors reach about 0.55 after training on their own data |
+| **Real SAR missions, never trained on (AIResQ, 1,988 frames)** | 0.24 [0.08, 0.39]; 0.35 [0.19, 0.49] with 2x tiles | The gap that matters: at 1 false box per 10 frames only about 1 person in 5 is found. For scale: in the AIResQ paper, detectors trained on HIT-UAV scored 0.12 to 0.22 on this benchmark and the best one trained on any other public dataset 0.38 (a different protocol); trained on AIResQ itself, 0.55. At IoU 0.25, which forgives a 1-2 px box offset on 10 px people, ours is 0.42 |
 | **Forest, snow and night, never trained on (WiSARD, 4,833 frames)** | 0.39 [0.30, 0.48] | About 3 people in 10 found at 1 false box per 10 frames |
 | HIT-UAV official split (*optimistic*) | 0.947 [0.918, 0.965]; four classes 0.886 | Test frames come from the same flights as training frames. Published: YOLOv8-s 0.937 ([arXiv 2611.11735](https://arxiv.org/abs/2611.11735), Table XIII); the dataset paper's YOLOv4 89.88 % person, 84.75 % four classes ([arXiv 2204.03245](https://arxiv.org/abs/2204.03245), Table 4) |
 
@@ -17,6 +17,9 @@ Main model `thermal_v1`. Intervals are 95 %, from resampling whole flights. On t
 1 false box per 10 frames it finds 78 % of people per look, with 22 false alarms per km² of ground
 imaged. The models were trained on a campus and on savanna, so a big drop on real wilderness footage
 was expected; closing it is the next piece of work, not a claim.
+The diagnosis behind that sentence (two thirds of AIResQ's people are under 16 px; WiSARD's misses
+are oblique close-range views) and the fix list frozen before any rerun are in
+[DECISIONS.md](DECISIONS.md).
 
 Search-and-rescue numbers (detection per look by altitude and person size, false alarms per km² of
 ground imaged, animals called "person") are built by `python -m aerial.report` into

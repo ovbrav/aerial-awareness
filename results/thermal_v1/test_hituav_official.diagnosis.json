@@ -1,0 +1,579 @@
+{
+  "input": "results/thermal_v1/test_hituav_official.dets.json.gz",
+  "threshold_from": "results/thermal_v1/test_hituav_official.json",
+  "threshold": 0.7441,
+  "people": 2611,
+  "person_height_px_q25_median_q75": [
+    16.0,
+    19.0,
+    23.0
+  ],
+  "recall_by_size": {
+    "under 8 px": {
+      "found": 1,
+      "people": 2,
+      "share_of_people": 0.001,
+      "recall": 0.5
+    },
+    "8-16 px": {
+      "found": 432,
+      "people": 619,
+      "share_of_people": 0.237,
+      "recall": 0.698
+    },
+    "16-32 px": {
+      "found": 1536,
+      "people": 1918,
+      "share_of_people": 0.735,
+      "recall": 0.801
+    },
+    "over 32 px": {
+      "found": 63,
+      "people": 72,
+      "share_of_people": 0.028,
+      "recall": 0.875
+    }
+  },
+  "recall_all": 0.778,
+  "false_boxes_per_frame": 0.098,
+  "ap_iou50": 0.9474,
+  "ap_iou25": 0.9754,
+  "recall_by_flight": {
+    "hituav/20210123/0/120/90": {
+      "people": 2,
+      "recall": 0.0
+    },
+    "hituav/20210121/0/100/60": {
+      "people": 2,
+      "recall": 0.0
+    },
+    "hituav/20210123/0/130/90": {
+      "people": 1,
+      "recall": 0.0
+    },
+    "hituav/20210119/1/120/50": {
+      "people": 1,
+      "recall": 0.0
+    },
+    "hituav/20210123/0/120/70": {
+      "people": 1,
+      "recall": 0.0
+    },
+    "hituav/20210121/1/80/60": {
+      "people": 3,
+      "recall": 0.0
+    },
+    "hituav/20210119/0/130/50": {
+      "people": 1,
+      "recall": 0.0
+    },
+    "hituav/20210121/0/110/70": {
+      "people": 4,
+      "recall": 0.0
+    },
+    "hituav/20210119/0/130/40": {
+      "people": 2,
+      "recall": 0.0
+    },
+    "hituav/20210116/0/100/30": {
+      "people": 1,
+      "recall": 0.0
+    },
+    "hituav/20210119/1/100/80": {
+      "people": 2,
+      "recall": 0.0
+    },
+    "hituav/20210121/1/80/40": {
+      "people": 1,
+      "recall": 0.0
+    },
+    "hituav/20210121/0/100/70": {
+      "people": 1,
+      "recall": 0.0
+    },
+    "hituav/20210118/1/80/50": {
+      "people": 2,
+      "recall": 0.0
+    },
+    "hituav/20210120/0/60/60": {
+      "people": 1,
+      "recall": 0.0
+    },
+    "hituav/20210120/1/70/80": {
+      "people": 1,
+      "recall": 0.0
+    },
+    "hituav/20210120/0/60/80": {
+      "people": 1,
+      "recall": 0.0
+    },
+    "hituav/20210121/1/120/60": {
+      "people": 1,
+      "recall": 0.0
+    },
+    "hituav/20210123/0/120/80": {
+      "people": 1,
+      "recall": 0.0
+    },
+    "hituav/20210119/1/110/80": {
+      "people": 6,
+      "recall": 0.167
+    },
+    "hituav/20210119/1/100/60": {
+      "people": 9,
+      "recall": 0.222
+    },
+    "hituav/20210115/0/70/90": {
+      "people": 21,
+      "recall": 0.238
+    },
+    "hituav/20210118/1/90/40": {
+      "people": 4,
+      "recall": 0.25
+    },
+    "hituav/20210119/1/100/40": {
+      "people": 9,
+      "recall": 0.333
+    },
+    "hituav/20210116/0/110/50": {
+      "people": 3,
+      "recall": 0.333
+    },
+    "hituav/20210123/0/120/40": {
+      "people": 3,
+      "recall": 0.333
+    },
+    "hituav/20210115/0/60/40": {
+      "people": 26,
+      "recall": 0.385
+    },
+    "hituav/20210115/0/70/30": {
+      "people": 31,
+      "recall": 0.419
+    },
+    "hituav/20210115/0/60/50": {
+      "people": 26,
+      "recall": 0.423
+    },
+    "hituav/20210115/0/80/40": {
+      "people": 9,
+      "recall": 0.444
+    },
+    "hituav/20210115/0/70/40": {
+      "people": 22,
+      "recall": 0.455
+    },
+    "hituav/20210115/1/110/50": {
+      "people": 13,
+      "recall": 0.462
+    },
+    "hituav/20210115/0/70/80": {
+      "people": 21,
+      "recall": 0.476
+    },
+    "hituav/20210123/1/130/70": {
+      "people": 4,
+      "recall": 0.5
+    },
+    "hituav/20210120/0/80/90": {
+      "people": 6,
+      "recall": 0.5
+    },
+    "hituav/20210123/0/130/60": {
+      "people": 2,
+      "recall": 0.5
+    },
+    "hituav/20210121/0/110/50": {
+      "people": 2,
+      "recall": 0.5
+    },
+    "hituav/20210120/1/130/40": {
+      "people": 4,
+      "recall": 0.5
+    },
+    "hituav/20210115/0/70/70": {
+      "people": 34,
+      "recall": 0.529
+    },
+    "hituav/20210115/0/60/80": {
+      "people": 47,
+      "recall": 0.532
+    },
+    "hituav/20210115/0/80/90": {
+      "people": 28,
+      "recall": 0.536
+    },
+    "hituav/20210115/0/60/30": {
+      "people": 18,
+      "recall": 0.556
+    },
+    "hituav/20210114/1/70/30": {
+      "people": 9,
+      "recall": 0.556
+    },
+    "hituav/20210115/0/70/60": {
+      "people": 23,
+      "recall": 0.565
+    },
+    "hituav/20210115/1/110/40": {
+      "people": 7,
+      "recall": 0.571
+    },
+    "hituav/20210115/0/60/70": {
+      "people": 43,
+      "recall": 0.581
+    },
+    "hituav/20210116/0/100/40": {
+      "people": 20,
+      "recall": 0.6
+    },
+    "hituav/20210120/0/60/70": {
+      "people": 5,
+      "recall": 0.6
+    },
+    "hituav/20210116/0/100/50": {
+      "people": 13,
+      "recall": 0.615
+    },
+    "hituav/20210115/0/60/90": {
+      "people": 29,
+      "recall": 0.621
+    },
+    "hituav/20210114/1/90/50": {
+      "people": 11,
+      "recall": 0.636
+    },
+    "hituav/20210115/1/110/30": {
+      "people": 80,
+      "recall": 0.637
+    },
+    "hituav/20210116/0/110/80": {
+      "people": 14,
+      "recall": 0.643
+    },
+    "hituav/20210120/1/70/90": {
+      "people": 6,
+      "recall": 0.667
+    },
+    "hituav/20210123/0/130/30": {
+      "people": 6,
+      "recall": 0.667
+    },
+    "hituav/20210123/1/130/40": {
+      "people": 3,
+      "recall": 0.667
+    },
+    "hituav/20210116/0/110/40": {
+      "people": 6,
+      "recall": 0.667
+    },
+    "hituav/20210120/0/70/60": {
+      "people": 3,
+      "recall": 0.667
+    },
+    "hituav/20210121/1/120/30": {
+      "people": 3,
+      "recall": 0.667
+    },
+    "hituav/20210116/0/110/70": {
+      "people": 6,
+      "recall": 0.667
+    },
+    "hituav/20210119/1/110/70": {
+      "people": 3,
+      "recall": 0.667
+    },
+    "hituav/20210114/1/70/70": {
+      "people": 3,
+      "recall": 0.667
+    },
+    "hituav/20210118/1/90/50": {
+      "people": 3,
+      "recall": 0.667
+    },
+    "hituav/20210115/0/80/80": {
+      "people": 9,
+      "recall": 0.667
+    },
+    "hituav/20210114/1/90/30": {
+      "people": 19,
+      "recall": 0.684
+    },
+    "hituav/20210115/1/120/60": {
+      "people": 33,
+      "recall": 0.697
+    },
+    "hituav/20210115/1/110/60": {
+      "people": 24,
+      "recall": 0.708
+    },
+    "hituav/20210115/0/80/50": {
+      "people": 7,
+      "recall": 0.714
+    },
+    "hituav/20210116/0/110/60": {
+      "people": 7,
+      "recall": 0.714
+    },
+    "hituav/20210115/1/100/50": {
+      "people": 21,
+      "recall": 0.714
+    },
+    "hituav/20210115/1/120/30": {
+      "people": 21,
+      "recall": 0.714
+    },
+    "hituav/20210115/0/80/70": {
+      "people": 15,
+      "recall": 0.733
+    },
+    "hituav/20210116/0/110/90": {
+      "people": 8,
+      "recall": 0.75
+    },
+    "hituav/20210114/1/90/90": {
+      "people": 28,
+      "recall": 0.75
+    },
+    "hituav/20210114/1/80/60": {
+      "people": 16,
+      "recall": 0.75
+    },
+    "hituav/20210115/1/100/30": {
+      "people": 14,
+      "recall": 0.786
+    },
+    "hituav/20210123/0/130/70": {
+      "people": 5,
+      "recall": 0.8
+    },
+    "hituav/20210115/1/100/40": {
+      "people": 31,
+      "recall": 0.806
+    },
+    "hituav/20210114/1/80/30": {
+      "people": 32,
+      "recall": 0.812
+    },
+    "hituav/20210115/1/120/50": {
+      "people": 11,
+      "recall": 0.818
+    },
+    "hituav/20210114/1/90/60": {
+      "people": 11,
+      "recall": 0.818
+    },
+    "hituav/20210116/1/130/40": {
+      "people": 50,
+      "recall": 0.82
+    },
+    "hituav/20210115/1/120/40": {
+      "people": 23,
+      "recall": 0.826
+    },
+    "hituav/20210114/1/80/40": {
+      "people": 29,
+      "recall": 0.828
+    },
+    "hituav/20210114/1/80/70": {
+      "people": 39,
+      "recall": 0.846
+    },
+    "hituav/20210116/0/100/60": {
+      "people": 7,
+      "recall": 0.857
+    },
+    "hituav/20201217/1/60/80": {
+      "people": 302,
+      "recall": 0.864
+    },
+    "hituav/20210114/1/80/90": {
+      "people": 8,
+      "recall": 0.875
+    },
+    "hituav/20210114/1/70/80": {
+      "people": 24,
+      "recall": 0.875
+    },
+    "hituav/20201217/1/60/30": {
+      "people": 462,
+      "recall": 0.879
+    },
+    "hituav/20210114/1/70/90": {
+      "people": 10,
+      "recall": 0.9
+    },
+    "hituav/20210114/1/90/70": {
+      "people": 10,
+      "recall": 0.9
+    },
+    "hituav/20201217/1/60/60": {
+      "people": 135,
+      "recall": 0.911
+    },
+    "hituav/20210115/1/110/90": {
+      "people": 23,
+      "recall": 0.913
+    },
+    "hituav/20210116/1/130/50": {
+      "people": 36,
+      "recall": 0.917
+    },
+    "hituav/20210116/1/130/60": {
+      "people": 26,
+      "recall": 0.923
+    },
+    "hituav/20210115/1/120/80": {
+      "people": 41,
+      "recall": 0.927
+    },
+    "hituav/20210115/1/100/90": {
+      "people": 31,
+      "recall": 0.935
+    },
+    "hituav/20210114/1/80/80": {
+      "people": 16,
+      "recall": 0.938
+    },
+    "hituav/20210115/1/120/90": {
+      "people": 16,
+      "recall": 0.938
+    },
+    "hituav/20210115/1/110/80": {
+      "people": 32,
+      "recall": 0.938
+    },
+    "hituav/20210115/1/110/70": {
+      "people": 35,
+      "recall": 0.943
+    },
+    "hituav/20201217/1/60/50": {
+      "people": 82,
+      "recall": 0.951
+    },
+    "hituav/20210116/1/130/30": {
+      "people": 22,
+      "recall": 0.955
+    },
+    "hituav/20201217/1/60/70": {
+      "people": 53,
+      "recall": 0.962
+    },
+    "hituav/20210120/0/80/70": {
+      "people": 2,
+      "recall": 1.0
+    },
+    "hituav/20210120/1/70/70": {
+      "people": 5,
+      "recall": 1.0
+    },
+    "hituav/20210114/1/90/40": {
+      "people": 3,
+      "recall": 1.0
+    },
+    "hituav/20210114/1/70/50": {
+      "people": 7,
+      "recall": 1.0
+    },
+    "hituav/20210114/1/70/60": {
+      "people": 6,
+      "recall": 1.0
+    },
+    "hituav/20210120/1/70/30": {
+      "people": 1,
+      "recall": 1.0
+    },
+    "hituav/20210116/1/130/80": {
+      "people": 12,
+      "recall": 1.0
+    },
+    "hituav/20210115/1/120/70": {
+      "people": 29,
+      "recall": 1.0
+    },
+    "hituav/20210116/0/110/30": {
+      "people": 3,
+      "recall": 1.0
+    },
+    "hituav/20210118/1/90/60": {
+      "people": 3,
+      "recall": 1.0
+    },
+    "hituav/20210119/1/120/30": {
+      "people": 2,
+      "recall": 1.0
+    },
+    "hituav/20210120/1/70/60": {
+      "people": 1,
+      "recall": 1.0
+    },
+    "hituav/20210121/1/80/50": {
+      "people": 4,
+      "recall": 1.0
+    },
+    "hituav/20210120/0/80/80": {
+      "people": 1,
+      "recall": 1.0
+    },
+    "hituav/20210114/1/90/80": {
+      "people": 10,
+      "recall": 1.0
+    },
+    "hituav/20210120/1/130/50": {
+      "people": 6,
+      "recall": 1.0
+    },
+    "hituav/20210119/1/120/80": {
+      "people": 3,
+      "recall": 1.0
+    },
+    "hituav/20210119/1/100/50": {
+      "people": 1,
+      "recall": 1.0
+    },
+    "hituav/20210119/1/120/40": {
+      "people": 2,
+      "recall": 1.0
+    },
+    "hituav/20210118/1/80/30": {
+      "people": 1,
+      "recall": 1.0
+    },
+    "hituav/20210118/1/100/60": {
+      "people": 1,
+      "recall": 1.0
+    },
+    "hituav/20210116/1/130/70": {
+      "people": 6,
+      "recall": 1.0
+    },
+    "hituav/20210120/0/70/40": {
+      "people": 2,
+      "recall": 1.0
+    },
+    "hituav/20210120/1/70/50": {
+      "people": 1,
+      "recall": 1.0
+    },
+    "hituav/20210123/1/130/50": {
+      "people": 1,
+      "recall": 1.0
+    },
+    "hituav/20210120/0/60/50": {
+      "people": 1,
+      "recall": 1.0
+    }
+  },
+  "image_stats": {
+    "images_sampled": 300,
+    "mean": 126.8,
+    "std": 35.6,
+    "saturated_share": 0.0,
+    "person_contrast_median": 84.5,
+    "person_contrast_q25_q75": [
+      64.8,
+      107.8
+    ],
+    "share_people_darker_than_surroundings": 0.0
+  }
+}

@@ -1,0 +1,65 @@
+# Decisions log
+
+Dated record of choices that could bias a result. Rule for this file: a setting is written here
+**before** the test set it affects is scored with it. AIResQ and WiSARD are test sets only: no
+image from either is ever used for training, adaptation, threshold picking or choosing settings.
+
+## 2026-12-13: why the detector drops on real search footage (diagnosis, no tuning)
+
+Source: `python -m aerial.diagnose` on the saved thermal_v1 detections (full-frame and the 2x
+tiles, which existed before AIResQ or WiSARD were added: the tile size was fixed on HIT-UAV and
+BIRDSAI). One threshold throughout, 0.744, the 0.1-false-boxes-per-frame point on the HIT-UAV
+official split. Results are in `results/thermal_v1/*.diagnosis.json`. I also looked at 48 missed
+people per test set.
+
+| | HIT-UAV official | AIResQ | WiSARD |
+|---|---|---|---|
+| Person height, median (quartiles) | 19 px (16-23) | 11 px (8-18) | 27 px (19-45) |
+| People under 16 px | 24 % | 69 % | 18 % |
+| AP at IoU 0.5 / IoU 0.25 | 0.947 / 0.975 | 0.245 / 0.424 | 0.389 / 0.491 |
+| Recall at 0.744 (full frame / tiles) | 0.78 | 0.09 / 0.24 | 0.19 / 0.26 |
+| False boxes per frame at 0.744 | 0.10 | 0.02 | 0.03 |
+| Image mean grey level (training set: 129) | 127 | 88 | 87 |
+| Person minus surroundings, median | +85 | +93 | +92 |
+
+What it says:
+
+1. **AIResQ is mainly a size problem.** Two thirds of its people are under 16 px, a size the
+   model saw in only a quarter of HIT-UAV. Full-frame recall below 16 px is 1-5 %; 2x tiles lift
+   the 8-16 px bin from 5 % to 26 %. The missed people in the review sheet are clear warm blobs
+   on paths and forest edges, not hidden ones.
+2. **Boxes are loose on small people.** AP nearly doubles on AIResQ when IoU 0.25 is accepted
+   (0.245 to 0.424). Part of the "gap" is a 1-2 px box offset on 10 px people, which a searcher
+   would still count as found. Both IoU levels are reported from now on.
+3. **WiSARD is not a size problem.** Its people are larger than HIT-UAV's, yet recall on people
+   over 32 px is 28 % against 88 % on HIT-UAV. The missed people are oblique, close-range views
+   of standing or crouching people in dark forest scenes, a viewpoint HIT-UAV (mostly 60-130 m,
+   steep angles, campus) barely covers. Several WiSARD flights score 0 % while others reach 75 %.
+4. **The model is under-confident off-domain, not over-firing.** At the HIT-UAV threshold it
+   makes 3-5 times fewer false boxes on the new footage, and many missed people get some score
+   below the threshold. A threshold set on HIT-UAV is too strict elsewhere; a deployed threshold
+   has to come from footage like the target's, which is why a stand-in set is needed.
+5. **Brightness differs, polarity does not.** Both test sets are darker overall (mean 87-88 vs
+   127-129) with the same person contrast, and every person is warmer than its surroundings, so
+   no hot-black inversion is needed. Brightness and contrast augmentation is a reasonable bet.
+
+## 2026-12-13: frozen fix list for the next model (before any rerun on AIResQ or WiSARD)
+
+From the diagnosis above and the domain-gap research report (Dec 13):
+
+- **Training data, chosen by rule, not by score.** Rule: every public aerial thermal person
+  dataset whose license allows a public repo and published weights, with no overlap with AIResQ
+  or WiSARD. Today that adds RGBTDronePerson (thermal half, CC BY 4.0; rider mapped to person,
+  crowd boxes dropped) and about 5,000 BIRDSAI simulated frames with people (CDLA-Permissive,
+  at most a quarter of each batch). Excluded: AIResQ's own training set (same group as the
+  benchmark), WIT-UAS (no license), NII-CU (no-derivatives), VTUAV-det (no license).
+- **Tiled training**: 320 px tiles with 25 % overlap plus full frames, about 10 % empty tiles.
+- **Photometric augmentation**: brightness, gamma, contrast, blur, downscale, noise. No
+  inversion.
+- **Settings and thresholds are picked on MONET** (CC BY 4.0, a stand-in set kept out of
+  training): tile size 320 vs 256, flip test-time augmentation on or off, and the threshold for
+  0.1 and 0.5 false boxes per frame.
+- **One scoring run** of old and new model on AIResQ and WiSARD after the choices above are
+  written here, with flight-level intervals, AP50 and AP25, recall at fixed false alarms, and
+  recall by size. No reruns after looking. If the new model is worse, that is reported too.
+- Every results table keeps the HIT-UAV + BIRDSAI-only row so the effect of the added data shows.

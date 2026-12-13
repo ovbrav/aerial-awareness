@@ -1,0 +1,191 @@
+{
+  "input": "results/thermal_v1/test_wisard-tile352.dets.json.gz",
+  "threshold_from": "results/thermal_v1/test_hituav_official.json",
+  "threshold": 0.7441,
+  "people": 5533,
+  "person_height_px_q25_median_q75": [
+    19.0,
+    27.0,
+    45.0
+  ],
+  "recall_by_size": {
+    "under 8 px": {
+      "found": 2,
+      "people": 93,
+      "share_of_people": 0.017,
+      "recall": 0.022
+    },
+    "8-16 px": {
+      "found": 151,
+      "people": 880,
+      "share_of_people": 0.159,
+      "recall": 0.172
+    },
+    "16-32 px": {
+      "found": 471,
+      "people": 2177,
+      "share_of_people": 0.393,
+      "recall": 0.216
+    },
+    "over 32 px": {
+      "found": 833,
+      "people": 2383,
+      "share_of_people": 0.431,
+      "recall": 0.35
+    }
+  },
+  "recall_all": 0.263,
+  "false_boxes_per_frame": 0.13,
+  "ap_iou50": 0.3639,
+  "ap_iou25": 0.4714,
+  "recall_by_flight": {
+    "wisard/200910_Carnation_FLIR_IR_6": {
+      "people": 42,
+      "recall": 0.0
+    },
+    "wisard/210327_Airfield_FLIR_IR_5": {
+      "people": 1,
+      "recall": 0.0
+    },
+    "wisard/210327_Airfield_FLIR_IR_6": {
+      "people": 40,
+      "recall": 0.0
+    },
+    "wisard/210327_Airfield_FLIR_IR_8": {
+      "people": 20,
+      "recall": 0.0
+    },
+    "wisard/210924_FHL_Enterprise_IR_0135": {
+      "people": 45,
+      "recall": 0.0
+    },
+    "wisard/200929_Karen_FLIR_IR_1": {
+      "people": 69,
+      "recall": 0.014
+    },
+    "wisard/200929_Karen_FLIR_IR_2": {
+      "people": 80,
+      "recall": 0.025
+    },
+    "wisard/200910_Carnation_FLIR_IR_3": {
+      "people": 20,
+      "recall": 0.05
+    },
+    "wisard/200704_Baker_FLIR_IR_1": {
+      "people": 199,
+      "recall": 0.055
+    },
+    "wisard/210417_MtErie_Enterprise_IR_0008": {
+      "people": 58,
+      "recall": 0.103
+    },
+    "wisard/210417_MtErie_Enterprise_IR_0006": {
+      "people": 108,
+      "recall": 0.12
+    },
+    "wisard/200929_Karen_FLIR_IR_6": {
+      "people": 259,
+      "recall": 0.151
+    },
+    "wisard/200910_Carnation_FLIR_IR_4": {
+      "people": 12,
+      "recall": 0.167
+    },
+    "wisard/210924_FHL_Enterprise_IR_0402": {
+      "people": 629,
+      "recall": 0.176
+    },
+    "wisard/210924_FHL_Enterprise_IR_0567": {
+      "people": 221,
+      "recall": 0.199
+    },
+    "wisard/200910_Carnation_FLIR_IR_5": {
+      "people": 44,
+      "recall": 0.205
+    },
+    "wisard/210924_FHL_Enterprise_IR_0406": {
+      "people": 307,
+      "recall": 0.205
+    },
+    "wisard/200929_Karen_FLIR_IR_3": {
+      "people": 86,
+      "recall": 0.209
+    },
+    "wisard/200929_Karen_FLIR_IR_4": {
+      "people": 93,
+      "recall": 0.215
+    },
+    "wisard/200704_Baker_FLIR_IR_2": {
+      "people": 405,
+      "recall": 0.227
+    },
+    "wisard/210327_Airfield_FLIR_IR_3": {
+      "people": 90,
+      "recall": 0.267
+    },
+    "wisard/220109_Baker_Enterprise_IR_1": {
+      "people": 1056,
+      "recall": 0.267
+    },
+    "wisard/210924_FHL_Enterprise_IR_0404": {
+      "people": 191,
+      "recall": 0.298
+    },
+    "wisard/210327_Airfield_FLIR_IR_7": {
+      "people": 57,
+      "recall": 0.316
+    },
+    "wisard/210327_Airfield_FLIR_IR_2": {
+      "people": 101,
+      "recall": 0.327
+    },
+    "wisard/210924_FHL_Enterprise_IR_0565": {
+      "people": 232,
+      "recall": 0.345
+    },
+    "wisard/210417_MtErie_Enterprise_IR_0004": {
+      "people": 203,
+      "recall": 0.36
+    },
+    "wisard/210529_Carnation_Enterprise_IR_0024": {
+      "people": 343,
+      "recall": 0.367
+    },
+    "wisard/200929_Karen_FLIR_IR_5": {
+      "people": 185,
+      "recall": 0.389
+    },
+    "wisard/200910_Carnation_FLIR_IR_1": {
+      "people": 48,
+      "recall": 0.438
+    },
+    "wisard/210327_Airfield_FLIR_IR_1": {
+      "people": 4,
+      "recall": 0.5
+    },
+    "wisard/200910_Carnation_FLIR_IR_7": {
+      "people": 24,
+      "recall": 0.792
+    },
+    "wisard/210327_Airfield_FLIR_IR_4": {
+      "people": 16,
+      "recall": 0.812
+    },
+    "wisard/200910_Carnation_FLIR_IR_2": {
+      "people": 245,
+      "recall": 0.837
+    }
+  },
+  "image_stats": {
+    "images_sampled": 300,
+    "mean": 86.8,
+    "std": 40.9,
+    "saturated_share": 0.0302,
+    "person_contrast_median": 92.0,
+    "person_contrast_q25_q75": [
+      60.6,
+      130.4
+    ],
+    "share_people_darker_than_surroundings": 0.0
+  }
+}
