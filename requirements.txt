@@ -1,0 +1,18 @@
+# Detector, training and evaluation (Apache-2.0 RF-DETR sizes only: Nano to Large)
+rfdetr==1.13.1
+torch==2.15.0
+torchvision==0.29.2
+pycocotools==2.0.11
+numpy==2.5.5
+pillow==13.0.0
+supervision==0.33.2
+# Tracking and alarms (Roboflow trackers is Apache-2.0; Ultralytics is AGPL-3.0 and is not used)
+trackers==2.7.1
+opencv-python==5.1.0.95
+# Search planning, fusion, georeferencing, charts
+scipy==1.18.1
+scikit-learn==1.10.0
+matplotlib==3.11.2
+pymap3d==3.2.0
+# Tests
+pytest==9.2.0

@@ -1,0 +1,7 @@
+# The light set used by CI: everything the tests import, nothing that needs a GPU
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.10.0
+pycocotools==2.0.11
+pymap3d==3.2.0
+pytest==9.2.0

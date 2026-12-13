@@ -1,10 +1,38 @@
 # Aerial Awareness
 
-**Finding people in thermal drone footage for search and rescue**, with honest numbers: accuracy on
-data the model never trained on, recall at a fixed false-alarm rate, and a filter that stops hot rocks
-and warm bushes from raising alarms.
+**An open thermal search-and-rescue toolkit: it finds people in drone video, merges alarms by place
+on the ground, and plans where three drones look next.** A person reviews every alarm, and the
+project never follows or identifies anyone.
 
-> Work in progress. Training is running; results tables fill in as runs finish.
+### How well, on what data
+
+| Test | Person AP50 [95% interval] | What it means |
+|---|---|---|
+| **HIT-UAV, whole capture days held out (3 folds)** | pending, training | The honest number: no test day was seen in training. No published baseline exists |
+| HIT-UAV official split (*optimistic*) | pending for the main model; the earlier mixed model scored 0.953 | Test frames come from the same flights as training frames. Published: YOLOv8-s 0.937 ([arXiv 2611.11735](https://arxiv.org/abs/2611.11735), Table XIII); the dataset paper's YOLOv4 89.88 % ([arXiv 2204.03245](https://arxiv.org/abs/2204.03245), Table 4) |
+| Real search-and-rescue footage (AIResQ, WiSARD) | not yet tested | Until then, nothing here is shown to work under forest canopy |
+
+Search-and-rescue numbers (detection per look by altitude and person size, false alarms per km² of
+ground imaged, animals called "person") are built by `python -m aerial.report` into
+[results/HEADLINE.md](results/HEADLINE.md). Simulation results are marked as simulation.
+
+### Built here vs reused
+
+- **Reused:** RF-DETR (detector, Apache-2.0), BoT-SORT via Roboflow `trackers` (Apache-2.0), the
+  HIT-UAV and BIRDSAI datasets, Koester's lost-person distance rings (via SAREnv, MIT).
+- **Built here:** the place-keyed alarm layer, the shared probability map with POA/POD updates, the
+  planner comparison, two-look fusion across drones, the review queue, and the evaluation (date folds,
+  flight-level bootstrap, SAR metrics).
+
+### Reproduce
+
+```bash
+scripts/reproduce.sh check       # tests (also run in CI)
+scripts/reproduce.sh data        # download and build the datasets
+scripts/reproduce.sh headline    # train and score the date-held-out folds, then write results/HEADLINE.md
+```
+
+Model card, intended use and licenses: [MODEL_CARD.md](MODEL_CARD.md). Datasets: [DATASETS.md](DATASETS.md).
 
 ## What it does
 
@@ -21,8 +49,9 @@ and warm bushes from raising alarms.
 - **Unusual aircraft behaviour** (`aerial/adsb_unusual.py`, `web/flights.html`): one public ADS-B day
   checked for circling, loitering and held emergency codes, with routine work labelled instead of
   hidden, no aircraft identities, and precision measured by hand.
-- **Field metrics, not just mAP:** person recall at 0.1 and 0.01 false alarms per image, recall by
-  person size, false alarms per 1,000 video frames.
+- **Field metrics, not just mAP:** person recall at 0.1 and 0.01 false alarms per image, detection
+  per look by altitude and person size, false alarms per km² imaged, false alarms per 1,000 video
+  frames, and 95% intervals from resampling whole flights.
 
 ## Design rule: search places, never follow people
 
@@ -55,7 +84,7 @@ $PY -m pytest tests                              # georeferencing: under 2 m at 
 
 ## Unusual aircraft behaviour layer
 
-One day of worldwide aircraft tracks (adsb.lol, 2026-12-11, 74,187 aircraft) run through three
+*A separate side project, frozen: linked here, not extended.* One day of worldwide aircraft tracks (adsb.lol, 2026-12-11, 74,187 aircraft) run through three
 explainable checks. Every flag says why it fired.
 
 | Check | Rule | Flags | No normal explanation |
@@ -105,9 +134,9 @@ python -m aerial.adsb_unusual            # writes web/flights/ and a 50-flag rev
 
 | Test | What it measures | Published baseline | This project |
 |---|---|---|---|
-| HIT-UAV official test, persons only | Same split and class set as the best published number | 0.936 mAP50 / 0.514 mAP50-95 (YOLOv8-s, 640) | pending |
-| HIT-UAV official test, all four classes | Person, car, bicycle, other vehicle | 0.88-0.89 mAP50 | pending |
-| HIT-UAV held out by capture day (3 folds) | The official split puts test frames next to training frames from the same flights; whole days held out is the honest number | about 0.50 mAP50 (YOLO26s, Devguru repo) | pending |
+| **HIT-UAV held out by capture day (3 folds pooled)** | The headline. Whole days held out, 95% interval from resampling whole flights | none published | pending |
+| HIT-UAV official test, persons only (*optimistic*) | Same split as published numbers; test frames share flights with training | YOLOv8-s 0.937 / 0.517 mAP50-95 (arXiv 2611.11735, Table XIII, 3 seeds); YOLOv4 89.88 % (HIT-UAV paper, arXiv 2204.03245, Table 4) | mixed model `core_v1`: 0.953 / 0.516; main model pending |
+| HIT-UAV official test, four classes (*optimistic*) | Person, car, bicycle, other vehicle | YOLOv4 84.75 % mAP50 (HIT-UAV paper, Table 4) | `core_v1`: 0.883; main model pending |
 | Thermal test, near-copies of training removed | Honest generalisation | n/a | pending |
 | BIRDSAI humans, model trained on HIT-UAV only | Outside data: another country, camera and altitude | n/a | pending |
 | BIRDSAI videos, raw vs persistence-confirmed | False alarms per 1,000 frames | n/a | pending |

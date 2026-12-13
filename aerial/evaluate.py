@@ -5,7 +5,11 @@
 
 Reports, into results/<name>/<split>[-tile<N>].json and .md:
   * COCO mAP50 and mAP50-95, overall, per class, and per source dataset
-  * person-only mAP50 / mAP50-95 (the number HIT-UAV papers publish: 0.936 / 0.517, YOLOv8-s)
+  * person-only mAP50 / mAP50-95 on the official HIT-UAV split, comparable with YOLOv8-s 0.9366 / 0.5169
+    (arXiv 2611.11735, Table XIII, IoU baseline, 3 seeds); the HIT-UAV paper's own best is YOLOv4,
+    person AP50 89.88 % and 4-class mAP50 84.75 % (arXiv 2204.03245, Table 4)
+  * every detection is also saved (<split>.dets.json.gz) so bootstrap intervals and SAR metrics can be
+    computed later without the GPU (aerial/bootstrap.py, aerial/sar_metrics.py)
   * person recall at fixed false-alarm rates (false person boxes per image), which is the
     operating point that matters in the field; mAP hides it
   * person recall by size (tiny < 16 px, small 16-32 px, medium+ > 32 px, by sqrt(area))
@@ -161,7 +165,12 @@ def coco_eval(gt_json: Path, dets: list, cat_ids=None, img_ids=None):
     import contextlib, io
 
     with contextlib.redirect_stdout(io.StringIO()):
-        gt = COCO(str(gt_json))
+        gt = COCO()
+        d = json.loads(Path(gt_json).read_text())
+        # pycocotools reads a match to annotation id 0 as "no match", and our sets number from 0
+        d["annotations"] = [{**an, "id": an["id"] + 1} for an in d["annotations"]]
+        gt.dataset = d
+        gt.createIndex()
         if not dets:
             return {"mAP50_95": 0.0, "mAP50": 0.0}
         dt = gt.loadRes(dets)
@@ -230,13 +239,19 @@ def main(argv=None):
     if a.split.startswith("test_hituav") or a.split.startswith("fold"):
         # Published HIT-UAV numbers use two different set-ups; report both, labelled, so neither is compared with the wrong one.
         res["hituav_headline"] = {
-            "person_only": res["person"],                       # compare with 0.9356 mAP50 (YOLOv8-s, person only, 640)
-            "all_four_classes": coco_eval(gt_json, dets, [classes.index(c) for c in hit], ids),  # compare with 0.88-0.89
+            "person_only": res["person"],                       # YOLOv8-s 0.9366 mAP50 (arXiv 2611.11735, Table XIII)
+            "all_four_classes": coco_eval(gt_json, dets, [classes.index(c) for c in hit], ids),  # YOLOv4 84.75 (HIT-UAV paper, Table 4)
             "classes": hit, "dontcare": "masked grey (114) in the image, not scored"}
     name = a.name or a.weights.stem
     out = Path(__file__).resolve().parents[1] / "results" / name / f"{a.split}{'-tile%d' % a.tile if a.tile else ''}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(res, indent=2) + "\n")
+    try:
+        import gzip
+        with gzip.open(out.with_suffix(".dets.json.gz"), "wt") as f:
+            json.dump({"gt": str(gt_json), "classes": classes, "image_ids": ids, "dets": dets}, f)
+    except Exception as e:  # never lose the scores because of the extra file
+        print("could not save detections:", e)
     print(json.dumps({k: res[k] for k in ("all_classes", "person", "per_source", "seconds_per_image")}, indent=1))
     print(json.dumps(res["person_field_metrics"], indent=1))
     print(json.dumps({k: res.get(k) for k in ("hituav_headline", "animal_called_person")}, indent=1))
