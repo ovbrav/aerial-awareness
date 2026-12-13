@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flag precision review</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<style>
+  :root { --bg: #0d1013; --panel: #151a1f; --line: #242b33; --text: #e6e9ec; --muted: #8b949e; --accent: #6ea8fe; --ok: #3fc1a0; --no: #ff5a36; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { display: grid; grid-template-rows: auto 1fr; }
+  header { display: flex; align-items: baseline; gap: 16px; padding: 14px 20px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  header h1 { font-size: 17px; margin: 0; font-weight: 600; }
+  header .sub { color: var(--muted); font-size: 13px; }
+  header a { color: var(--accent); margin-left: auto; font-size: 13px; }
+  .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 360px; min-height: 0; }
+  #map { min-height: 400px; }
+  aside { background: var(--panel); border-left: 1px solid var(--line); padding: 16px; overflow: auto; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); margin: 0 0 8px; font-weight: 600; }
+  .card { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px; margin-bottom: 12px; }
+  .card b { font-size: 16px; }
+  .m { color: var(--muted); font-size: 12px; }
+  .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+  button { font: inherit; padding: 9px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel); color: var(--text); cursor: pointer; }
+  button.ok { border-color: var(--ok); } button.no { border-color: var(--no); }
+  button.sel { background: #24303b; font-weight: 600; }
+  .nav { display: flex; gap: 8px; } .nav button { flex: 1; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+  td, th { padding: 4px 6px; border-bottom: 1px solid var(--line); text-align: left; } th { color: var(--muted); font-weight: 500; }
+  .dark-tiles { filter: invert(1) hue-rotate(180deg) brightness(.85) contrast(.9) saturate(.4); }
+  textarea { width: 100%; height: 80px; background: var(--bg); color: var(--muted); border: 1px solid var(--line); border-radius: 6px; font: 11px ui-monospace, monospace; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Flag precision review</h1>
+  <span class="sub">Is each randomly picked flag really unusual? Keys: <b>U</b> unusual, <b>N</b> normal, arrows to move.</span>
+  <a href="flights.html">← Back to the map</a>
+</header>
+<div class="wrap">
+  <div id="map"></div>
+  <aside>
+    <div class="card" id="cur"></div>
+    <div class="btns"><button class="ok" id="bU">Really unusual (U)</button><button class="no" id="bN">Normal (N)</button></div>
+    <div class="nav"><button id="prev">← Previous</button><button id="next">Next →</button></div>
+    <h2 style="margin-top:18px">Precision so far</h2>
+    <table id="tab"></table>
+    <h2 style="margin-top:18px">Answers (saved in this browser)</h2>
+    <textarea id="out" readonly></textarea>
+    <p class="m">Only flags with no normal explanation are sampled, because those are what the map shows in colour.
+      No aircraft identity is shown here either.</p>
+  </aside>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const map = L.map("map", { preferCanvas: true }).setView([30, 0], 2);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: '&copy; OpenStreetMap contributors', maxZoom: 18, className: "dark-tiles" }).addTo(map);
+const KEY = "flag-review-v1", ans = JSON.parse(localStorage.getItem(KEY) || "{}");
+const fmt = t => new Date(t * 1000).toISOString().slice(11, 16) + " UTC";
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+let flags = [], i = 0, layer = L.layerGroup().addTo(map);
+
+function show() {
+  const f = flags[i]; layer.clearLayers();
+  $("cur").innerHTML = `<span class="m">${i + 1} of ${flags.length} · ${f.kind}</span><br><b>${esc(f.reason)}</b>
+    <div class="m">${esc(f.category)}${f.aircraft_type ? " · type " + esc(f.aircraft_type) : ""} · ${fmt(f.start)} to ${fmt(f.end)}
+    ${f.alt_ft != null ? " · " + f.alt_ft.toLocaleString() + " ft" : ""}${f.speed_kt != null ? " · " + f.speed_kt + " kt" : ""}</div>`;
+  if (f.track.length > 1) {
+    const ll = f.track.map(([lon, lat]) => [lat, lon]);
+    L.polyline(ll, { color: "#ffb020", weight: 2 }).addTo(layer);
+    L.circleMarker(ll[0], { radius: 4, color: "#3fc1a0" }).addTo(layer);
+    map.fitBounds(L.latLngBounds(ll).pad(0.3));
+  } else { map.setView([f.lat, f.lon], 9); }
+  L.circleMarker([f.lat, f.lon], { radius: 6, color: "#ff5a36", weight: 2 }).addTo(layer);
+  $("bU").classList.toggle("sel", ans[f.id] === "unusual"); $("bN").classList.toggle("sel", ans[f.id] === "normal");
+  tally();
+}
+function tally() {
+  const by = {};
+  for (const f of flags) { const a = ans[f.id]; if (!a) continue; by[f.kind] ??= { n: 0, u: 0 }; by[f.kind].n++; by[f.kind].u += a === "unusual"; }
+  const all = Object.values(by).reduce((s, v) => ({ n: s.n + v.n, u: s.u + v.u }), { n: 0, u: 0 });
+  $("tab").innerHTML = "<tr><th>Kind</th><th>Reviewed</th><th>Unusual</th><th>Precision</th></tr>" +
+    [...Object.entries(by), ["all", all]].map(([k, v]) => `<tr><td>${k}</td><td>${v.n}</td><td>${v.u}</td><td>${v.n ? Math.round(100 * v.u / v.n) + "%" : "–"}</td></tr>`).join("");
+  $("out").value = JSON.stringify(ans);
+}
+function mark(a) { ans[flags[i].id] = a; localStorage.setItem(KEY, JSON.stringify(ans)); if (i < flags.length - 1) i++; show(); }
+$("bU").onclick = () => mark("unusual"); $("bN").onclick = () => mark("normal");
+$("prev").onclick = () => { i = Math.max(0, i - 1); show(); }; $("next").onclick = () => { i = Math.min(flags.length - 1, i + 1); show(); };
+document.onkeydown = e => { if (e.key === "u") mark("unusual"); else if (e.key === "n") mark("normal");
+  else if (e.key === "ArrowRight") $("next").click(); else if (e.key === "ArrowLeft") $("prev").click(); };
+(async () => { flags = await (await fetch("flights/review_sample.json")).json(); show(); })();
+</script>
+</body>
+</html>

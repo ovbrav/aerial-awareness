@@ -33,6 +33,7 @@ Code is MIT/Apache-style; RF-DETR base weights are Apache-2.0 (sizes Large and b
 | [VisDrone2019-DET](https://github.com/VisDrone/VisDrone-Dataset) | Traffic, crowd, parking | 10k drone images, 10 classes (pedestrian, car, van, truck, bus, motor...) | Research / non-commercial (no LICENSE in repo; mirrors list CC BY-NC-SA 3.0 or CC BY-SA 3.0) | B | 1.9 GB |
 | [CaBuAr](https://huggingface.co/datasets/DarthReca/california_burned_areas) | Disaster: wildfire | Sentinel-2 pre/post-fire image pairs with CAL FIRE burn masks, 512x512 patches + ChaBuD test split | CDLA-Permissive 2.0 (HF card); credit Sentinel-2 / Copernicus and CAL FIRE | A | 6.5 GB |
 | [adsb.lol globe history](https://github.com/adsblol/globe_history_2026) | Flight data source | One full day (2026-12-11) of worldwide aircraft tracks, one JSON file per aircraft | ODbL 1.0 | A | 3.8 GB |
+| [plane-alert-db](https://github.com/sdr-enthusiasts/plane-alert-db) | Flight layer labels | About 17,600 aircraft in categories such as police, medical, coastguard, survey, military; used only to label flags as likely normal | ODbL 1.0 | A | 2 MB |
 | [OurAirports](https://ourairports.com/data/) | Flight data context | airports.csv, used to set aside circuits near airports and heliports | Public domain | A | 13 MB |
 | [xBD / xView2](https://xview2.org) | Disaster: building damage | Maxar satellite pre/post-disaster pairs (1024x1024, ~0.5 m), building polygons with 4 damage levels; train + tier3 + test + holdout | CC BY-NC-SA 4.0; imagery from the Maxar Open Data Program. Downloaded by Oliver after sign-up (Evaluation Only track) | B | 32.5 GB PNG set + 55 GB GeoTIFF set |
 
@@ -64,7 +65,7 @@ Kept separate from training from day one, checked for duplicate and near-duplica
 
 ## Derived outputs
 
-- `web/flights/*.geojson` and `*.summary.json` are derived from adsb.lol data, so they are shared under ODbL 1.0 with attribution to adsb.lol contributors. They hold places, times and aircraft categories only, no aircraft identifiers.
+- `web/flights/*.geojson`, `*.summary.json` and `review_sample.json` are derived from adsb.lol data (ODbL 1.0) and plane-alert-db (ODbL 1.0), so they are shared under ODbL 1.0 with attribution to adsb.lol contributors and the SDR-Enthusiasts plane-alert-db contributors. They hold places, times, aircraft categories and type designators only, no aircraft identifiers.
 - `web/missions/*/frames` are frames from BIRDSAI TestReal (CDLA-Permissive 1.0, Bondi et al., WACV 2020).
 - `coco/thermal_v1` (HIT-UAV + every 10th BIRDSAI training frame) and `coco/hituav_dates/fold{A,B,C}` (HIT-UAV held out by capture day) are built by `aerial/build_thermal.py`; both are tier A.
 

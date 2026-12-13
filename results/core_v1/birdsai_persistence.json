@@ -1,0 +1,46 @@
+{
+  "weights": "/Users/ai/datasets/aerial-awareness/models/core_v1-rfdetr-large.pth",
+  "videos": 16,
+  "frames": 21333,
+  "people_boxes": 21853,
+  "confirm_rule": "3 of last 5 frames",
+  "match_iou": 0.3,
+  "tile": null,
+  "rows": [
+    {
+      "threshold": 0.3,
+      "raw_person_recall": 0.6632,
+      "raw_false_alarms_per_1000_frames": 190.5,
+      "confirmed_person_recall": 0.6552,
+      "confirmed_false_alarms_per_1000_frames": 155.5
+    },
+    {
+      "threshold": 0.4,
+      "raw_person_recall": 0.6437,
+      "raw_false_alarms_per_1000_frames": 124.2,
+      "confirmed_person_recall": 0.6349,
+      "confirmed_false_alarms_per_1000_frames": 103.0
+    },
+    {
+      "threshold": 0.5,
+      "raw_person_recall": 0.6199,
+      "raw_false_alarms_per_1000_frames": 89.5,
+      "confirmed_person_recall": 0.6121,
+      "confirmed_false_alarms_per_1000_frames": 75.3
+    },
+    {
+      "threshold": 0.6,
+      "raw_person_recall": 0.5761,
+      "raw_false_alarms_per_1000_frames": 61.5,
+      "confirmed_person_recall": 0.5695,
+      "confirmed_false_alarms_per_1000_frames": 54.4
+    },
+    {
+      "threshold": 0.7,
+      "raw_person_recall": 0.4857,
+      "raw_false_alarms_per_1000_frames": 30.6,
+      "confirmed_person_recall": 0.4762,
+      "confirmed_false_alarms_per_1000_frames": 27.3
+    }
+  ]
+}

@@ -18,6 +18,9 @@ and warm bushes from raising alarms.
   probability map, lawnmower / spiral / greedy planners, detections turned into map positions,
   DBSCAN fusion across drones, two-look confirmation with automatic revisits, and a review queue
   where a person confirms, dismisses or re-checks each place.
+- **Unusual aircraft behaviour** (`aerial/adsb_unusual.py`, `web/flights.html`): one public ADS-B day
+  checked for circling, loitering and held emergency codes, with routine work labelled instead of
+  hidden, no aircraft identities, and precision measured by hand.
 - **Field metrics, not just mAP:** person recall at 0.1 and 0.01 false alarms per image, recall by
   person size, false alarms per 1,000 video frames.
 
@@ -49,6 +52,54 @@ $PY -m pytest tests                              # georeferencing: under 2 m at 
   because two-look voting removes the first kind and only a classifier or a person removes the second.
 - **Fusion:** detections from all drones are clustered within 12 m; a place is confirmed after two
   looks from two drones or from one drone 30+ s apart. Candidates trigger a revisit by the nearest drone.
+
+## Unusual aircraft behaviour layer
+
+One day of worldwide aircraft tracks (adsb.lol, 2026-12-11, 74,187 aircraft) run through three
+explainable checks. Every flag says why it fired.
+
+| Check | Rule | Flags | No normal explanation |
+|---|---|---|---|
+| Circling | net 1,440 degrees of turning (left cancels right) within 25 minutes, above 300 ft (Advisory Circular's rule) | 4,827 | 96 |
+| Loitering | stays within 5 km for 30 minutes at 40 kt or more | 346 | 14 |
+| Emergency code | squawk 7500 / 7600 / 7700 held for at least a minute over 3+ reports; 7500 is shown as "code seen, not confirmed" | 28 | 28 |
+
+**Normal patterns are labelled, not hidden:** near an airport or heliport (centre, or loops passing
+within 1.5 km of one), helicopter, flight-school type, military trainer, glider or balloon, likely ATC
+holding (airliner types or above 10,000 ft), survey grid, jittery positions, and known police,
+medical, coastguard / search and rescue, firefighting, government and military aircraft
+(plane-alert-db). The map shows the unexplained flags in colour and the rest in grey on request.
+
+**Measured precision.** Nobody publishes false-positive rates for these rules, so random unexplained
+flags were judged by eye from their tracks (`results/flights/precision_review.json`, review page
+`web/flights_review.html`). Pass 1 found the problems; the fixes were made; pass 2 used a fresh sample:
+
+| Check | Pass 1 | Pass 2 (after fixes) |
+|---|---|---|
+| Circling | 6 / 20 | 5 / 20 (25 %) |
+| Loitering | 8 / 15 | 10 / 15 (67 %) |
+| Emergency code | 0 / 8 (the readsb emergency field alone stayed on for hours) | 8 / 8 codes really set (squawk only); whether each was a real emergency cannot be seen in a track |
+| Fast for its altitude | 0 / 7 | 0 / 7, so the check is off by default (`--fast-low`) |
+
+Circling is still mostly ordinary flying that no label catches, so circling flags are a place to look,
+not a finding. Small type fixes made after pass 2 (helicopter, military trainer and airliner types)
+removed 6 sampled flags, all judged normal; they are not counted in the table above. Known blind spots:
+serpentine paths cancel out, ground speed carries wind, barometric altitude is above sea level, not
+ground.
+
+**Privacy.** The layer flags behaviour, not people. No ICAO address, registration, callsign or owner
+is written for any aircraft, so aircraft in the FAA's LADD and PIA privacy programs (readsb dbFlags 8
+and 4) are covered too; PIA codes are never linked back to a registration. It shows a past day, not
+live traffic. To ask for a flag to be removed, open an issue.
+
+**Data and licenses.** adsb.lol globe history is ODbL 1.0, so the derived `web/flights/*.geojson` is
+shared under ODbL with credit to adsb.lol; plane-alert-db is ODbL; OurAirports is public domain. Raw
+tracks are not in this repository. Other ADS-B sources (OpenSky, ADS-B Exchange, airplanes.live,
+adsb.fi) forbid republishing, so fetch them yourself under their terms and do not commit outputs.
+
+```bash
+python -m aerial.adsb_unusual            # writes web/flights/ and a 50-flag review sample
+```
 
 ## Results (filling in)
 
@@ -94,6 +145,6 @@ python -m aerial.persistence --weights MODEL.pth
 ## Later modules (after the thermal search and rescue module is polished)
 
 Wildlife counts, traffic and parking from the air, disaster damage from satellite imagery (xBD,
-CaBuAr), flight-data context from ADS-B, multi-drone search planning that uses this detector's
+CaBuAr), multi-drone search planning that uses this detector's
 measured recall at each altitude, and an "ask the sky" question layer on a local model. People are
 counted as dots, never identified, and nothing here targets or follows specific individuals.

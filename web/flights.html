@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Circling aircraft hotspots</title>
+<title>Unusual aircraft behaviour</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <style>
@@ -39,30 +39,39 @@
 </head>
 <body>
 <header>
-  <h1>Circling aircraft hotspots</h1>
+  <h1>Unusual aircraft behaviour</h1>
   <span class="sub" id="meta">Loading…</span>
-  <a href="index.html">Thermal search replay →</a>
+  <a href="flights_review.html">Precision review →</a>
+  <a href="index.html" style="margin-left:12px">Thermal search replay →</a>
 </header>
 <div class="wrap">
   <div id="map"></div>
   <aside>
     <h2>Day summary</h2>
     <div class="stats">
-      <div class="stat"><b id="sAll">–</b><span>loiter events</span></div>
-      <div class="stat"><b id="sUnex">–</b><span>unexplained</span></div>
-      <div class="stat"><b id="sHot">–</b><span>hotspots (2+ events)</span></div>
-      <div class="stat"><b id="sSq">–</b><span>emergency squawks</span></div>
+      <div class="stat"><b id="sAll">–</b><span>flags</span></div>
+      <div class="stat"><b id="sUnex">–</b><span>no normal explanation</span></div>
+      <div class="stat"><b id="sHot">–</b><span>hotspots (2+ flags)</span></div>
+      <div class="stat"><b id="sSq">–</b><span>emergencies held 1+ min</span></div>
     </div>
     <h2>Layers</h2>
-    <label class="tog"><input type="checkbox" id="lHot" checked><i class="dot" style="background:var(--hot)"></i>Hotspots</label>
-    <label class="tog"><input type="checkbox" id="lUnex" checked><i class="dot" style="background:var(--loiter)"></i>Unexplained loiters</label>
-    <label class="tog"><input type="checkbox" id="lPlain"><i class="dot" style="background:var(--plain)"></i>Airport circuits and holds</label>
-    <label class="tog"><input type="checkbox" id="lSq" checked><i class="dot" style="background:var(--sq)"></i>Emergency squawks</label>
+    <label class="tog"><input type="checkbox" id="hotspot" checked><i class="dot" style="background:var(--hot)"></i>Hotspots</label>
+    <label class="tog"><input type="checkbox" id="circling" checked><i class="dot" style="background:var(--loiter)"></i>Circling (4 net turns in 25 min)</label>
+    <label class="tog"><input type="checkbox" id="loitering" checked><i class="dot" style="background:#3fc1a0"></i>Loitering (within 5 km for 30 min)</label>
+    <label class="tog"><input type="checkbox" id="emergency" checked><i class="dot" style="background:var(--sq)"></i>Emergency codes</label>
+    <label class="tog"><input type="checkbox" id="fast_low"><i class="dot" style="background:var(--accent)"></i>Fast for its altitude</label>
+    <label class="tog"><input type="checkbox" id="normal"><i class="dot" style="background:var(--plain)"></i>Also show flags with a normal explanation</label>
     <h2 style="margin-top:16px">Top hotspots</h2>
     <ol id="top"></ol>
-    <p class="note">A loiter is two or more full circles inside 20 minutes within 8 km. Circling near an airport
-      (training circuits) or by airliners and above 10,000 ft (ATC holding) is set aside. No aircraft
-      identifiers are kept. Data: adsb.lol globe history (ODbL 1.0); airports: OurAirports (public domain).</p>
+    <h2 style="margin-top:16px">How to read it</h2>
+    <p class="note">Every flag says why it fired. Most circling is ordinary work, so flags are labelled, not hidden:
+      near an airport, helicopter, training type, glider, likely ATC holding, survey grid, and known police, medical,
+      government, coastguard, firefighting or military aircraft (plane-alert-db). Grey flags have such a label.</p>
+    <p class="note" id="prec"></p>
+    <p class="note">This layer flags behaviour, not people: no ICAO address, registration, callsign or owner is shown
+      for any aircraft, including those in the FAA's LADD and PIA privacy programs. It shows a past day only, so it cannot be used to
+      follow a flight live. To ask for a flag to be removed, open an issue on the repository.
+      Data: adsb.lol globe history (ODbL 1.0), plane-alert-db (ODbL), OurAirports (public domain).</p>
   </aside>
 </div>
 <script>
@@ -72,41 +81,52 @@ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
   attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors', maxZoom: 18,
   className: "dark-tiles" }).addTo(map);
 const fmt = t => new Date(t * 1000).toISOString().slice(11, 16) + " UTC";
-const layers = { lHot: L.layerGroup(), lUnex: L.layerGroup(), lPlain: L.layerGroup(), lSq: L.layerGroup() };
+const COLOR = { circling: "#ffb020", loitering: "#3fc1a0", emergency: "#d16cff", fast_low: "#6ea8fe" };
+const TITLE = { circling: "Circling", loitering: "Loitering", emergency: "Emergency code", fast_low: "Fast for its altitude" };
+const groups = {}, normals = {};
+for (const k of ["hotspot", "circling", "loitering", "emergency", "fast_low"]) { groups[k] = L.layerGroup(); normals[k] = L.layerGroup(); }
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function refresh() {
+  for (const k in groups) {
+    const on = $(k).checked;
+    on ? groups[k].addTo(map) : map.removeLayer(groups[k]);
+    on && $("normal").checked ? normals[k].addTo(map) : map.removeLayer(normals[k]);
+  }
+}
 
 (async () => {
-  const files = await (await fetch("flights/index.json")).json();
-  const name = files[0];
+  const files = (await (await fetch("flights/index.json")).json()).filter(f => !f.startsWith("test"));
+  const name = files[files.length - 1];
   const g = await (await fetch(`flights/${name}`)).json();
   const sum = await (await fetch(`flights/${name.replace(".geojson", ".summary.json")}`)).json();
-  $("meta").textContent = `${name.replace(".geojson", "")} · ${sum.aircraft_files.toLocaleString()} aircraft tracked`;
-  $("sAll").textContent = sum.loiter_events.toLocaleString(); $("sUnex").textContent = sum.unexplained.toLocaleString();
-  $("sHot").textContent = sum.hotspots.toLocaleString(); $("sSq").textContent = sum.emergency_squawks.toLocaleString();
+  $("meta").textContent = `${name.replace(".geojson", "")} · ${sum.aircraft_files.toLocaleString()} aircraft`;
+  $("sAll").textContent = sum.flags.toLocaleString(); $("sUnex").textContent = sum.unexplained.toLocaleString();
+  $("sHot").textContent = sum.hotspots.toLocaleString(); $("sSq").textContent = (sum.by_kind.emergency?.flags ?? 0).toLocaleString();
+  if (sum.precision) $("prec").innerHTML = `<b>Measured precision</b> (hand review of ${sum.precision.n} random unexplained flags): ` +
+    Object.entries(sum.precision.by_kind).map(([k, v]) => `${k} ${v.unusual}/${v.n}`).join(", ") + ".";
   const hot = [];
   for (const f of g.features) {
     const [lon, lat] = f.geometry.coordinates, p = f.properties;
     if (p.kind === "hotspot") {
       hot.push({ lat, lon, ...p });
       L.circleMarker([lat, lon], { radius: 5 + 2 * Math.sqrt(p.events), color: "#ff5a36", weight: 2, fillOpacity: .35 })
-        .bindPopup(`<b>${p.events} loiter events</b><br>${p.categories.join(", ")}<br>${fmt(p.first)} to ${fmt(p.last)}<br>${p.total_turns} circles in total`)
-        .addTo(layers.lHot);
-    } else if (p.kind === "loiter") {
-      const target = p.unexplained ? layers.lUnex : layers.lPlain;
-      L.circleMarker([lat, lon], { radius: 3, color: p.unexplained ? "#ffb020" : "#5b6670", weight: 1, fillOpacity: .7 })
-        .bindPopup(`<b>${p.turns} circles</b> · ${p.category}<br>${fmt(p.start)} to ${fmt(p.end)}<br>${p.alt_ft} ft, radius ${p.radius_km} km` +
-                   (p.near_airport ? `<br>near ${p.near_airport.replace("_", " ")}` : "") + (p.atc_hold_likely ? "<br>likely ATC hold" : ""))
-        .addTo(target);
-    } else if (p.kind === "squawk") {
-      const what = { "7700": "general emergency", "7600": "radio failure", "7500": "unlawful interference" }[p.squawk];
-      L.circleMarker([lat, lon], { radius: 5, color: "#d16cff", weight: 2, fillOpacity: .5 })
-        .bindPopup(`<b>Squawk ${p.squawk}</b> (${what})<br>${p.category}<br>${fmt(p.time)}`).addTo(layers.lSq);
+        .bindPopup(`<b>${p.events} flags in this area</b><br>${Object.entries(p.kinds).map(([k, v]) => `${v} ${k}`).join(", ")}` +
+                   `<br>${esc(p.categories.join(", "))}<br>${fmt(p.first)} to ${fmt(p.last)}`).addTo(groups.hotspot);
+      continue;
     }
+    const normal = p.likely_normal;
+    const pop = `<b>${TITLE[p.kind]}</b> · ${esc(p.category)}<br>${esc(p.reason)}<br>${fmt(p.start)} to ${fmt(p.end)}` +
+      (p.alt_ft != null ? ` · ${p.alt_ft.toLocaleString()} ft` : "") +
+      (p.labels.length ? `<br><i>Likely normal: ${esc(p.labels.join(", "))}</i>` : "<br><i>No normal explanation found</i>");
+    L.circleMarker([lat, lon], { radius: normal ? 3 : 5, color: normal ? "#5b6670" : COLOR[p.kind], weight: normal ? 1 : 2, fillOpacity: .7 })
+      .bindPopup(pop).addTo(normal ? normals[p.kind] : groups[p.kind]);
   }
-  for (const [id, lg] of Object.entries(layers)) { if ($(id).checked) lg.addTo(map);
-    $(id).onchange = e => e.target.checked ? lg.addTo(map) : map.removeLayer(lg); }
+  for (const k of [...Object.keys(groups), "normal"]) $(k).onchange = refresh;
+  refresh();
   hot.sort((a, b) => b.events - a.events);
   $("top").innerHTML = hot.slice(0, 12).map((h, i) =>
-    `<li data-i="${i}">${h.events} events, ${h.total_turns} circles<span class="m">${h.lat.toFixed(2)}, ${h.lon.toFixed(2)} · ${h.categories.join(", ")}</span></li>`).join("");
+    `<li data-i="${i}">${h.events} flags<span class="m">${h.lat.toFixed(2)}, ${h.lon.toFixed(2)} · ${esc(h.categories.join(", "))}</span></li>`).join("");
   for (const li of $("top").children) li.onclick = () => { const h = hot[+li.dataset.i]; map.flyTo([h.lat, h.lon], 10); };
 })();
 </script>

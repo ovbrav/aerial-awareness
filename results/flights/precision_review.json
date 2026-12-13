@@ -1,0 +1,62 @@
+{
+  "method": "Random flags with no normal explanation, judged by eye from the drawn track, type, height and speed. 'Unusual' = the aircraft really did orbit or hold one area and nothing routine explains it; 'normal' = training, holding, helicopter, pattern work, route with a stray loop, or jittery positions. Judged by Claude on 2026-12-13; re-check with web/flights_review.html.",
+  "pass1": {
+    "seed": 1,
+    "config": "first version (emergency field counted, fast check on ground speed or IAS)",
+    "by_kind": {
+      "circling": {
+        "n": 20,
+        "unusual": 6
+      },
+      "loitering": {
+        "n": 15,
+        "unusual": 8
+      },
+      "emergency": {
+        "n": 8,
+        "unusual": 0
+      },
+      "fast_low": {
+        "n": 7,
+        "unusual": 0
+      }
+    },
+    "fixes": [
+      "emergency field alone ran for hours on ordinary airliners: count squawk codes only",
+      "fast check: indicated airspeed only, +20 kt margin, airliner label",
+      "flight-school types (PIAT, SLG2/4, PA38, CH7A/B ...) added",
+      "pattern work: loops passing within 1.5 km of a runway",
+      "jittery positions: >15% of 10 s steps turning >90 degrees"
+    ]
+  },
+  "pass2": {
+    "seed": 2,
+    "config": "after pass-1 fixes (fresh sample)",
+    "by_kind": {
+      "circling": {
+        "n": 20,
+        "unusual": 5
+      },
+      "loitering": {
+        "n": 15,
+        "unusual": 10
+      },
+      "fast_low": {
+        "n": 7,
+        "unusual": 0
+      }
+    },
+    "emergency_note": "8 of 8 sampled codes were held over many reports (1 to 154 min), so they were really set; whether each was a real emergency cannot be judged from the track",
+    "fixes_after": [
+      "helicopter types (EN28, AS50 ...), military trainer types (KT1, G12T ...) and airliner types for holding: removes 6 sampled flags, all judged normal",
+      "fast check turned off by default (0 of 14 reviewed were unusual: business jets and bad speed data)"
+    ]
+  },
+  "note": "Loitering has only 14 to 16 unexplained flags in the day, so its 15-flag sample is nearly all of them.",
+  "headline": {
+    "circling": "5/20 (25%)",
+    "loitering": "10/15 (67%)",
+    "emergency": "8/8 codes really set; emergency itself not verifiable",
+    "fast_low": "0/14, off by default"
+  }
+}
