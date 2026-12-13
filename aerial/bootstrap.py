@@ -46,6 +46,11 @@ def cluster_of(file_name: str, dates: dict) -> str:
     if src == "hituav":
         dn, alt, angle = rest.split("_")[:3]
         return f"hituav/{dates.get(rest, '?')}/{dn}/{alt}/{angle}"
+    if src == "wisard":
+        return f"wisard/{rest.split('__')[0]}"   # one folder = one flight
+    if src == "airesq":
+        stamp = rest.split("_")[1] if rest.count("_") >= 2 else "undated"
+        return f"airesq/{stamp[:10]}"   # date + hour of the DJI file name: about one flight
     if src == "birdsai":
         return f"birdsai/{rest.split('_')[0]}"
     return file_name

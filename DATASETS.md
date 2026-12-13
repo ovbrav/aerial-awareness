@@ -33,6 +33,8 @@ Code is MIT/Apache-style; RF-DETR base weights are Apache-2.0 (sizes Large and b
 | [VisDrone2019-DET](https://github.com/VisDrone/VisDrone-Dataset) | Traffic, crowd, parking | 10k drone images, 10 classes (pedestrian, car, van, truck, bus, motor...) | Research / non-commercial (no LICENSE in repo; mirrors list CC BY-NC-SA 3.0 or CC BY-SA 3.0) | B | 1.9 GB |
 | [CaBuAr](https://huggingface.co/datasets/DarthReca/california_burned_areas) | Disaster: wildfire | Sentinel-2 pre/post-fire image pairs with CAL FIRE burn masks, 512x512 patches + ChaBuD test split | CDLA-Permissive 2.0 (HF card); credit Sentinel-2 / Copernicus and CAL FIRE | A | 6.5 GB |
 | [adsb.lol globe history](https://github.com/adsblol/globe_history_2026) | Flight data source | One full day (2026-12-11) of worldwide aircraft tracks, one JSON file per aircraft | ODbL 1.0 | A | 3.8 GB |
+| [AIResQ Benchmark](https://zenodo.org/records/17405074) | Zero-shot test only: real SAR operations | 1,988 thermal frames (640x512) from actual search and rescue missions, 2,643 people, one class | CC BY 4.0 (Büttner et al.) | A | 1.6 GB |
+| [WiSARD](https://sites.google.com/uw.edu/wisard/) thermal | Zero-shot test only: forest, snow, dusk, night | 29,878 thermal frames from 39 flights in Washington, 20-120 m; every 5th labelled frame used (4,833 frames, 5,533 people) | MIT-style notice on the project page, (c) 2022 Broyles, Hayner, Leung; cite IROS 2022. Read 2026-12-13; the lab was also emailed on 2026-12-12 | A | 2.3 GB (thermal only kept) |
 | [plane-alert-db](https://github.com/sdr-enthusiasts/plane-alert-db) | Flight layer labels | About 17,600 aircraft in categories such as police, medical, coastguard, survey, military; used only to label flags as likely normal | ODbL 1.0 | A | 2 MB |
 | [OurAirports](https://ourairports.com/data/) | Flight data context | airports.csv, used to set aside circuits near airports and heliports | Public domain | A | 13 MB |
 | [xBD / xView2](https://xview2.org) | Disaster: building damage | Maxar satellite pre/post-disaster pairs (1024x1024, ~0.5 m), building polygons with 4 damage levels; train + tier3 + test + holdout | CC BY-NC-SA 4.0; imagery from the Maxar Open Data Program. Downloaded by Oliver after sign-up (Evaluation Only track) | B | 32.5 GB PNG set + 55 GB GeoTIFF set |
@@ -44,7 +46,6 @@ from LILA's Google Cloud bucket.
 
 | Dataset | Would help with | Why it is waiting |
 |---|---|---|
-| [WiSARD](https://sites.google.com/uw.edu/wisard/) | Wilderness search & rescue (RGB + thermal, ~56k images) | No dataset license found. License request emailed to the lab (afsl@uw.edu) on 2026-12-12; waiting for a reply. |
 | [SeaDronesSee](https://seadronessee.cs.uni-tuebingen.de) | People and boats in open water | Data license not confirmed (the paper is CC BY 4.0, which does not cover the data). |
 | [AU-AIR](https://bozcani.github.io/auairdataset) | Low-altitude traffic | Project site says CC BY; download link and annotation license field still to check. Would be the Tier A traffic set. |
 | [WAID](https://github.com/xiaohuicui/WAID) | Wildlife (RGB, 6 species) | Repo has no license, so no rights granted. |
@@ -57,7 +58,7 @@ Kept separate from training from day one, checked for duplicate and near-duplica
 (perceptual hash) against every training image before any number is reported:
 
 - **Thermal:** BIRDSAI official test split + HIT-UAV test split.
-- **Woods / SAR:** to be built from WiSARD if cleared, otherwise a hand-picked BIRDSAI + synthetic set.
+- **Real SAR, never trained on:** AIResQ Benchmark and WiSARD thermal (`aerial/build_zeroshot.py`), scored zero-shot.
 - **Traffic:** VisDrone test-dev.
 - **False alarms:** drone-free and person-free scenes (empty frames from the sets above, plus the
   COCO negatives already used in drone-detector).
