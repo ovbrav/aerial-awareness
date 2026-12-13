@@ -47,6 +47,7 @@ def main(argv=None) -> None:
     ap.add_argument("--multi-scale", default="per-batch", choices=("off", "per-batch", "per-sample"),
                     help="off on Apple MPS: every new input shape adds MPS graphs that are never freed")
     ap.add_argument("--scheduler", default="step", choices=("step", "cosine"))
+    ap.add_argument("--lr-drop", type=int, default=0, help="step schedule: cut the lr 10x at this epoch (RF-DETR default 100)")
     ap.add_argument("--skip-best", type=int, default=0, help="ignore the first N epochs when picking the best")
     ap.add_argument("--clear-cache-every", type=int, default=0,
                     help="run torch.mps.empty_cache() every N optimizer steps (PyTorch >= 2.13 also frees the graph cache)")
@@ -86,6 +87,8 @@ def main(argv=None) -> None:
         tensorboard=False, progress_bar="tqdm", seed=a.seed,
         multi_scale=a.multi_scale, lr_scheduler=a.scheduler, skip_best_epochs=a.skip_best,
     )
+    if a.lr_drop:
+        settings["lr_scheduler_kwargs"] = {"lr_drop": a.lr_drop}
     if resume:
         settings["resume"] = str(resume)
         print(f"resuming from {resume}")
