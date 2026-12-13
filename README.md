@@ -12,10 +12,43 @@ and warm bushes from raising alarms.
   Large model (Apache-2.0), trained on a Mac Studio.
 - **Zoomed tiling** for people only 5-10 pixels tall: each frame is also scored as overlapping
   2x-zoom tiles, and the boxes are merged.
-- **Track persistence:** an alarm needs hits in 3 of the last 5 frames, which removes one-frame
-  false alarms from sun-heated rocks and branches.
+- **Alarms are places, not track ids:** BoT-SORT with camera-motion compensation steadies boxes inside
+  one drone's video; an alarm needs 8 hits in 12 frames, and tracks near an existing alarm join it.
+- **Multi-drone search** (`aerial/search`): a Koester lost-person prior, three drones on one shared
+  probability map, lawnmower / spiral / greedy planners, detections turned into map positions,
+  DBSCAN fusion across drones, two-look confirmation with automatic revisits, and a review queue
+  where a person confirms, dismisses or re-checks each place.
 - **Field metrics, not just mAP:** person recall at 0.1 and 0.01 false alarms per image, recall by
   person size, false alarms per 1,000 video frames.
+
+## Design rule: search places, never follow people
+
+This project finds people who are lost; it never targets or follows anyone. The rule is in the code:
+no appearance re-identification is computed or stored (BoT-SORT runs with ReID off), tracks live only
+inside one drone's video to steady boxes, every alarm is keyed to a position on the map, no drone is
+ever given a moving target, and a confirmed place is handed to a human team while the drones keep
+searching. Crowd views show dots only.
+
+## Multi-drone search demo
+
+```bash
+PY=~/datasets/aerial-awareness/.venv-track/bin/python
+$PY -m aerial.search.prior                       # ring check against the published Koester radii
+$PY -m aerial.search.benchmark --runs 50         # planner race -> web/search/planner_race.png
+$PY -m aerial.search.run_demo --drones 3 --planner greedy   # one search -> web/search (review-queue map)
+$PY -m pytest tests                              # georeferencing: under 2 m at 3 altitudes, 2 pitches
+```
+
+- **Prior:** a log-normal fitted to Koester's temperate-mountain rings (25/50/75/95 % of finds within
+  1.1/3.1/5.8/18.3 km, as published by SAREnv), converted to per-cell density by dividing by 2πr,
+  then weighted by terrain (trails, drainages and fields up, water down). The map reproduces the
+  rings (23/55/75/96 %); the per-cell formula in SAREnv's export code, without the 2πr step, puts
+  only 3/16/34/76 % inside them.
+- **Sensor (fast mode):** a person in the footprint is seen with probability recall × canopy
+  visibility per look; random blips and steady decoys (warm rocks, animals) are modelled separately,
+  because two-look voting removes the first kind and only a classifier or a person removes the second.
+- **Fusion:** detections from all drones are clustered within 12 m; a place is confirmed after two
+  looks from two drones or from one drone 30+ s apart. Candidates trigger a revisit by the nearest drone.
 
 ## Results (filling in)
 

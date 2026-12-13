@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-drone search</title>
+<style>
+  :root { --bg:#0d1013; --panel:#151a1f; --line:#242b33; --text:#e6e9ec; --muted:#8b949e;
+          --alarm:#ff5a36; --cand:#ffb020; --ok:#3cc6b4; --accent:#6ea8fe; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+  header { display:flex; align-items:baseline; gap:16px; padding:14px 20px; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  header h1 { font-size:17px; margin:0; font-weight:600; }
+  header .sub { color:var(--muted); font-size:13px; }
+  header nav { margin-left:auto; display:flex; gap:14px; font-size:13px; }
+  a { color:var(--accent); }
+  main { display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:16px; padding:16px 20px; }
+  @media (max-width:960px){ main{ grid-template-columns:1fr; } }
+  .stage { background:#000; border:1px solid var(--line); border-radius:8px; overflow:hidden; position:relative; }
+  #map { display:block; width:100%; height:auto; aspect-ratio:1; }
+  .hud { position:absolute; left:10px; top:8px; font:12px ui-monospace,Menlo,monospace; background:rgba(0,0,0,.6); padding:4px 8px; border-radius:4px; }
+  .controls { display:flex; align-items:center; gap:10px; margin-top:10px; flex-wrap:wrap; }
+  button { background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:6px; padding:6px 12px; cursor:pointer; font:inherit; }
+  button:hover { border-color:var(--accent); }
+  #scrub { flex:1; min-width:160px; accent-color:var(--accent); }
+  label.tog { color:var(--muted); display:flex; align-items:center; gap:5px; cursor:pointer; user-select:none; }
+  .legend { display:flex; gap:16px; flex-wrap:wrap; margin-top:8px; color:var(--muted); font-size:12px; }
+  .dot { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:5px; vertical-align:-1px; }
+  aside { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:14px; align-self:start; }
+  aside h2 { font-size:13px; text-transform:uppercase; letter-spacing:.6px; color:var(--muted); margin:0 0 10px; font-weight:600; }
+  .stats { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:16px; }
+  .stat { background:var(--bg); border:1px solid var(--line); border-radius:6px; padding:8px 10px; }
+  .stat b { display:block; font-size:20px; font-variant-numeric:tabular-nums; }
+  .stat span { color:var(--muted); font-size:12px; }
+  .card { border:1px solid var(--line); border-radius:8px; padding:10px; margin-bottom:8px; background:var(--bg); cursor:pointer; }
+  .card.on { border-color:var(--accent); }
+  .card .t { display:flex; justify-content:space-between; gap:8px; }
+  .card .m { color:var(--muted); font-size:12px; margin:4px 0 8px; }
+  .card .btns { display:flex; gap:6px; }
+  .card .btns button { padding:3px 9px; font-size:12px; }
+  .card.done-confirm { border-color:var(--ok); }
+  .card.done-dismiss { opacity:.45; }
+  .badge { font-size:11px; padding:1px 6px; border-radius:10px; border:1px solid; }
+  .truth { font-size:11px; color:var(--muted); }
+  details summary { color:var(--muted); cursor:pointer; margin:10px 0 6px; font-size:13px; }
+  .rule { color:var(--muted); font-size:12px; border-top:1px solid var(--line); margin-top:14px; padding-top:10px; }
+  section.figs { padding:0 20px 20px; display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:960px){ section.figs{ grid-template-columns:1fr; } }
+  section.figs img { width:100%; background:#fff; border-radius:8px; }
+  section.figs h3 { font-size:13px; color:var(--muted); font-weight:600; margin:0 0 6px; }
+  footer { color:var(--muted); font-size:12px; padding:0 20px 18px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Multi-drone search</h1>
+  <span class="sub" id="meta">Loading…</span>
+  <nav><a href="../index.html">Thermal replay</a><a href="../flights.html">Circling aircraft</a></nav>
+</header>
+<main>
+  <section>
+    <div class="stage"><canvas id="map" width="900" height="900"></canvas><div class="hud" id="hud"></div></div>
+    <div class="controls">
+      <button id="play">Play</button>
+      <input id="scrub" type="range" min="0" value="0" step="1" aria-label="Minute">
+      <label class="tog"><input type="checkbox" id="showFeat" checked> Terrain</label>
+      <label class="tog"><input type="checkbox" id="showCand" checked> Candidates</label>
+      <label class="tog"><input type="checkbox" id="showTruth"> Show simulator truth</label>
+    </div>
+    <div class="legend">
+      <span><span class="dot" style="background:var(--alarm)"></span>Confirmed place (2 independent looks)</span>
+      <span><span class="dot" style="background:var(--cand)"></span>Candidate, waiting for a second look</span>
+      <span><span class="dot" style="background:#fff"></span>Drones</span>
+      <span>Map colour: remaining probability (bright = likely, not yet searched)</span>
+    </div>
+  </section>
+  <aside>
+    <h2>Search</h2>
+    <div class="stats">
+      <div class="stat"><b id="sPos">–</b><span>probability searched</span></div>
+      <div class="stat"><b id="sKm">–</b><span>km² searched</span></div>
+      <div class="stat"><b id="sConf">–</b><span>places to review</span></div>
+      <div class="stat"><b id="sDrop">–</b><span>one-off blips dropped</span></div>
+    </div>
+    <h2>Review queue</h2>
+    <div id="queue"></div>
+    <details><summary id="candSum">Candidates</summary><div id="cands"></div></details>
+    <div class="rule"><b>Design rule.</b> The system searches places; it never follows people. No appearance
+      re-identification, alarms are map positions, and no drone is given a moving target. A confirmed place
+      goes to the ground team and the drones keep searching.</div>
+  </aside>
+</main>
+<section class="figs">
+  <div><h3>Planner race: 50 random searches each</h3><img src="planner_race.png" alt="Probability found and people found against minutes for lawnmower, spiral and greedy planners"></div>
+  <div><h3>Where lost people are found: Koester prior and ring check</h3><img src="prior_heatmap.png" alt="Prior heat map and comparison with published distance rings"></div>
+</section>
+<footer>Simulated search (fast sensor mode). Prior: Koester / ISRID temperate-mountain rings as published by SAREnv (MIT).
+  Terrain is synthetic. Review decisions stay in this browser.</footer>
+<script>
+const $ = id => document.getElementById(id);
+const cv = $("map"), ctx = cv.getContext("2d");
+let D, snaps = [], feat, minute = 0, playing = false, sel = null;
+const KEY = "search-review-v1";
+const review = JSON.parse(localStorage.getItem(KEY) || "{}");
+const toPx = xy => [(xy[0] + D.half_m) / (2 * D.half_m) * cv.width, cv.height - (xy[1] + D.half_m) / (2 * D.half_m) * cv.height];
+const COL = ["#ffffff", "#9fd3ff", "#ffd6a0", "#c8f7c5"];
+
+function load(src) { return new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = src; }); }
+
+async function init() {
+  D = await (await fetch("demo/demo.json")).json();
+  snaps = await Promise.all(D.snapshots.map(async s => ({ ...s, img: await load("demo/" + s.file) })));
+  feat = await load("demo/features.png");
+  $("scrub").max = D.minutes;
+  $("meta").textContent = `${D.drones} drones · ${D.planner} planner · ${D.minutes} min · ${(2 * D.half_m / 1000).toFixed(0)} × ${(2 * D.half_m / 1000).toFixed(0)} km around the last known point`;
+  $("sKm").textContent = D.summary.km2_searched;
+  $("sDrop").textContent = D.summary.random_detections_dropped.toLocaleString();
+  renderQueue(); draw();
+}
+
+function visible(q) { return q.first_min <= minute; }
+
+function renderQueue() {
+  const conf = D.queue.filter(q => q.status === "confirmed" && visible(q));
+  const cand = D.queue.filter(q => q.status === "candidate" && visible(q));
+  $("sConf").textContent = conf.length;
+  const card = q => {
+    const st = review[q.id] || "";
+    const el = document.createElement("div");
+    el.className = `card ${sel === q.id ? "on" : ""} ${st ? "done-" + st : ""}`;
+    const col = q.status === "confirmed" ? "var(--alarm)" : "var(--cand)";
+    el.innerHTML = `<div class="t"><span>Place ${q.id} · ${q.first_min} min</span><span class="badge" style="color:${col};border-color:${col}">${st || q.status}</span></div>
+      <div class="m">${q.looks} look${q.looks === 1 ? "" : "s"} · drone${q.drone_ids.length > 1 ? "s" : ""} ${q.drone_ids.map(i => i + 1).join(", ")} · ${q.detections} frames · best ${q.best_score}<br>
+      ${Math.round(q.xy[0])} m E, ${Math.round(q.xy[1])} m N of the last known point
+      ${$("showTruth").checked ? `<br><span class="truth">simulator truth: ${q.sim_truth}</span>` : ""}</div>
+      <div class="btns"><button data-a="confirm">Confirm</button><button data-a="dismiss">Dismiss</button><button data-a="revisit">Revisit</button></div>`;
+    el.onclick = e => {
+      const a = e.target.dataset && e.target.dataset.a;
+      if (a) { review[q.id] = review[q.id] === a ? undefined : a; localStorage.setItem(KEY, JSON.stringify(review)); }
+      sel = q.id; renderQueue(); draw();
+    };
+    return el;
+  };
+  $("queue").replaceChildren(...(conf.length ? conf.map(card) : [Object.assign(document.createElement("div"), { className: "truth", textContent: "Nothing confirmed yet." })]));
+  $("candSum").textContent = `${cand.length} candidates waiting for a second look`;
+  $("cands").replaceChildren(...cand.map(card));
+}
+
+function draw() {
+  const W = cv.width;
+  ctx.fillStyle = "#000"; ctx.fillRect(0, 0, W, W);
+  let s = snaps[0]; for (const x of snaps) if (x.minute <= minute) s = x;
+  ctx.imageSmoothingEnabled = true; ctx.drawImage(s.img, 0, 0, W, W);
+  if ($("showFeat").checked) { ctx.globalAlpha = .55; ctx.imageSmoothingEnabled = false; ctx.drawImage(feat, 0, 0, W, W); ctx.globalAlpha = 1; }
+  // drone trails, 10 s per point
+  const n = Math.floor(minute * 6);
+  Object.entries(D.paths).forEach(([id, pts], k) => {
+    ctx.strokeStyle = COL[k % COL.length]; ctx.globalAlpha = .55; ctx.lineWidth = 1.2; ctx.beginPath();
+    pts.slice(0, n + 1).forEach((p, i) => { const [x, y] = toPx(p); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+    ctx.stroke(); ctx.globalAlpha = 1;
+    const p = pts[Math.min(n, pts.length - 1)]; if (p) { const [x, y] = toPx(p); ctx.fillStyle = COL[k % COL.length]; ctx.beginPath(); ctx.arc(x, y, 5, 0, 7); ctx.fill(); }
+  });
+  // IPP
+  const [ix, iy] = toPx([0, 0]); ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(ix - 7, iy); ctx.lineTo(ix + 7, iy); ctx.moveTo(ix, iy - 7); ctx.lineTo(ix, iy + 7); ctx.stroke();
+  // places
+  for (const q of D.queue) {
+    if (!visible(q) || (q.status === "candidate" && !$("showCand").checked)) continue;
+    const [x, y] = toPx(q.xy), conf = q.status === "confirmed", st = review[q.id];
+    ctx.fillStyle = st === "dismiss" ? "#555" : st === "confirm" ? "#3cc6b4" : conf ? "#ff5a36" : "#ffb020";
+    ctx.beginPath(); ctx.arc(x, y, conf ? 7 : 3.5, 0, 7); ctx.fill();
+    if (sel === q.id) { ctx.strokeStyle = "#6ea8fe"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, 13, 0, 7); ctx.stroke(); }
+  }
+  if ($("showTruth").checked) {
+    const [x, y] = toPx(D.sim_person.xy); ctx.strokeStyle = "#fff"; ctx.setLineDash([3, 3]); ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(x, y, 16, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = "#fff"; ctx.font = "12px sans-serif"; ctx.fillText("lost person (hidden from the system)", x + 20, y + 4);
+  }
+  $("hud").textContent = `t = ${minute} min · probability searched ${(s.pos * 100).toFixed(0)}%`;
+  $("sPos").textContent = `${(s.pos * 100).toFixed(0)}%`;
+  $("scrub").value = minute;
+}
+
+$("scrub").oninput = e => { minute = +e.target.value; renderQueue(); draw(); };
+for (const id of ["showFeat", "showCand"]) $(id).onchange = draw;
+$("showTruth").onchange = () => { renderQueue(); draw(); };
+$("play").onclick = () => {
+  playing = !playing; $("play").textContent = playing ? "Pause" : "Play";
+  if (playing && minute >= D.minutes) minute = 0;
+  const tick = () => { if (!playing) return; minute = Math.min(D.minutes, minute + 1); renderQueue(); draw();
+    if (minute >= D.minutes) { playing = false; $("play").textContent = "Play"; return; } setTimeout(tick, 120); };
+  tick();
+};
+init();
+</script>
+</body>
+</html>

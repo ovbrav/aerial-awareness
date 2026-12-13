@@ -70,4 +70,6 @@ Kept separate from training from day one, checked for duplicate and near-duplica
 
 ## Libraries with their own licenses
 
+- Lost-person ring radii and terrain shares come from SAREnv (Grøntved et al., Drones 2025; code MIT), which fits Robert Koester's ISRID data. SAREnv is cloned to raw/sarenv for reference, not vendored.
+
 - Tracking uses Roboflow `trackers` (Apache-2.0), not the Ultralytics tracker (AGPL-3.0).
