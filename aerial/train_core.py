@@ -27,6 +27,21 @@ def newest_checkpoint(run_dir: Path) -> Path | None:
     return cks[-1] if cks else None
 
 
+# Thermal-style photometric augmentation (frozen 2026-12-13, DECISIONS.md). No inversion: every person in
+# AIResQ, WiSARD and the training sets is warmer than its surroundings. The test sets are darker overall
+# (mean grey 87 vs 128), so brightness and gamma ranges lean dark.
+THERMAL_AUG = {
+    "HorizontalFlip": {"p": 0.5},
+    "VerticalFlip": {"p": 0.5},
+    "RandomBrightnessContrast": {"brightness_limit": [-0.35, 0.15], "contrast_limit": 0.3, "p": 0.6},
+    "RandomGamma": {"gamma_limit": [70, 150], "p": 0.3},
+    "GaussianBlur": {"blur_limit": [3, 5], "p": 0.15},
+    "Downscale": {"scale_range": [0.5, 0.9], "p": 0.15},
+    "GaussNoise": {"std_range": [0.01, 0.05], "p": 0.2},
+    "ImageCompression": {"quality_range": [50, 95], "p": 0.2},
+}
+
+
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--data", type=Path, default=ROOT / "coco/core_v1")
@@ -52,6 +67,8 @@ def main(argv=None) -> None:
     ap.add_argument("--clear-cache-every", type=int, default=0,
                     help="run torch.mps.empty_cache() every N optimizer steps (PyTorch >= 2.13 also frees the graph cache)")
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--aug", default=None, choices=(None, "thermal"),
+                    help="thermal: flips plus brightness, gamma, contrast, blur, downscale, noise and JPEG (DECISIONS.md)")
     a = ap.parse_args(argv)
 
     import rfdetr
@@ -87,6 +104,9 @@ def main(argv=None) -> None:
         tensorboard=False, progress_bar="tqdm", seed=a.seed,
         multi_scale=a.multi_scale, lr_scheduler=a.scheduler, skip_best_epochs=a.skip_best,
     )
+    if a.aug == "thermal":
+        settings["aug_config"] = THERMAL_AUG
+        settings["augmentation_backend"] = "albumentations"
     if a.lr_drop:
         settings["lr_scheduler_kwargs"] = {"lr_drop": a.lr_drop}
     if resume:
