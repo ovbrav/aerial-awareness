@@ -1,0 +1,151 @@
+{
+  "aircraft_files": 74187,
+  "loiter_events": 17303,
+  "near_airport": 11034,
+  "atc_hold_likely": 574,
+  "unexplained": 5866,
+  "hotspots": 1061,
+  "emergency_squawks": 30,
+  "loiters_by_category": {
+    "light aircraft": 13917,
+    "rotorcraft": 2274,
+    "small aircraft": 379,
+    "unknown": 177,
+    "large aircraft": 171,
+    "high performance": 158,
+    "ultralight": 91,
+    "heavy aircraft": 59,
+    "A0": 33,
+    "drone": 17,
+    "high-vortex large": 10,
+    "glider": 10,
+    "B0": 3,
+    "C0": 2,
+    "C2": 1,
+    "balloon": 1
+  },
+  "top_hotspots": [
+    {
+      "lat": 33.7,
+      "lon": -118.242,
+      "events": 60,
+      "categories": [
+        "light aircraft",
+        "rotorcraft",
+        "small aircraft"
+      ],
+      "first": 1796947200.18,
+      "last": 1797033599.83,
+      "total_turns": 194.7
+    },
+    {
+      "lat": 33.826,
+      "lon": -117.475,
+      "events": 51,
+      "categories": [
+        "light aircraft",
+        "rotorcraft",
+        "small aircraft",
+        "unknown"
+      ],
+      "first": 1796947201.48,
+      "last": 1797033598.66,
+      "total_turns": 182.3
+    },
+    {
+      "lat": 28.489,
+      "lon": -80.953,
+      "events": 44,
+      "categories": [
+        "light aircraft",
+        "rotorcraft"
+      ],
+      "first": 1796989420.79,
+      "last": 1797027893.81,
+      "total_turns": 122.2
+    },
+    {
+      "lat": 34.028,
+      "lon": -117.982,
+      "events": 42,
+      "categories": [
+        "light aircraft",
+        "rotorcraft",
+        "unknown"
+      ],
+      "first": 1796947201.13,
+      "last": 1797033596.11,
+      "total_turns": 229.7
+    },
+    {
+      "lat": 26.025,
+      "lon": -80.525,
+      "events": 39,
+      "categories": [
+        "light aircraft",
+        "rotorcraft",
+        "small aircraft"
+      ],
+      "first": 1796990634.98,
+      "last": 1797032635.35,
+      "total_turns": 104.4
+    },
+    {
+      "lat": 32.998,
+      "lon": -117.264,
+      "events": 33,
+      "categories": [
+        "light aircraft",
+        "rotorcraft"
+      ],
+      "first": 1796947201.25,
+      "last": 1797033585.28,
+      "total_turns": 95.5
+    },
+    {
+      "lat": 33.034,
+      "lon": -111.533,
+      "events": 30,
+      "categories": [
+        "light aircraft",
+        "small aircraft"
+      ],
+      "first": 1796947205.18,
+      "last": 1797033592.96,
+      "total_turns": 78.8
+    },
+    {
+      "lat": 26.482,
+      "lon": -80.475,
+      "events": 27,
+      "categories": [
+        "light aircraft"
+      ],
+      "first": 1796947691.04,
+      "last": 1797032709.49,
+      "total_turns": 67.0
+    },
+    {
+      "lat": 28.929,
+      "lon": -81.02,
+      "events": 26,
+      "categories": [
+        "light aircraft"
+      ],
+      "first": 1796947255.81,
+      "last": 1797033444.21,
+      "total_turns": 69.0
+    },
+    {
+      "lat": 27.915,
+      "lon": -80.715,
+      "events": 24,
+      "categories": [
+        "light aircraft"
+      ],
+      "first": 1796992682.41,
+      "last": 1797028135.95,
+      "total_turns": 86.2
+    }
+  ]
+}

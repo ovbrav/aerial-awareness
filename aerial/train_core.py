@@ -44,10 +44,31 @@ def main(argv=None) -> None:
     ap.add_argument("--resume", action="store_true")
     ap.add_argument("--run-root", default=None)
     ap.add_argument("--device", default=None)
+    ap.add_argument("--multi-scale", default="per-batch", choices=("off", "per-batch", "per-sample"),
+                    help="off on Apple MPS: every new input shape adds MPS graphs that are never freed")
+    ap.add_argument("--scheduler", default="step", choices=("step", "cosine"))
+    ap.add_argument("--skip-best", type=int, default=0, help="ignore the first N epochs when picking the best")
+    ap.add_argument("--clear-cache-every", type=int, default=0,
+                    help="run torch.mps.empty_cache() every N optimizer steps (PyTorch >= 2.13 also frees the graph cache)")
+    ap.add_argument("--seed", type=int, default=0)
     a = ap.parse_args(argv)
 
     import rfdetr
     import torch
+
+    if a.clear_cache_every and torch.backends.mps.is_available():
+        from torch.optim.optimizer import register_optimizer_step_post_hook
+        steps = [0]
+
+        def _clear(opt, args, kwargs):
+            steps[0] += 1
+            if steps[0] % a.clear_cache_every == 0:
+                torch.mps.synchronize()
+                torch.mps.empty_cache()
+                if hasattr(torch.mps, "clear_graph_cache"):
+                    torch.mps.clear_graph_cache()
+
+        register_optimizer_step_post_hook(_clear)
 
     device = a.device or ("cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu")
     classes = json.loads((a.data / "stats.json").read_text())["classes"]
@@ -62,14 +83,16 @@ def main(argv=None) -> None:
         warmup_epochs=1.0, device=device, num_workers=a.workers,
         early_stopping=True, early_stopping_patience=a.patience, early_stopping_use_ema=True,
         checkpoint_interval=1, eval_max_dets=500, log_per_class_metrics=True,
-        tensorboard=False, progress_bar="tqdm", seed=0,
+        tensorboard=False, progress_bar="tqdm", seed=a.seed,
+        multi_scale=a.multi_scale, lr_scheduler=a.scheduler, skip_best_epochs=a.skip_best,
     )
     if resume:
         settings["resume"] = str(resume)
         print(f"resuming from {resume}")
     meta = {k: v for k, v in settings.items()} | {
         "architecture": f"RF-DETR {a.size}", "licence": "Apache-2.0 (code and base weights)",
-        "resolution": a.resolution, "start_weights": str(a.weights), "started": time.strftime("%F %T"),
+        "resolution": a.resolution, "start_weights": str(a.weights), "torch": torch.__version__,
+        "clear_cache_every": a.clear_cache_every, "started": time.strftime("%F %T"),
     }
     (run_dir / "run.json").write_text(json.dumps(meta, indent=2, default=str) + "\n")
     t0 = time.time()

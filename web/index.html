@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thermal search replay</title>
+<style>
+  :root {
+    --bg: #0d1013; --panel: #151a1f; --line: #242b33; --text: #e6e9ec; --muted: #8b949e;
+    --alarm: #ff5a36; --cand: #ffb020; --animal: #3cc6b4; --gt: #f2f4f6; --accent: #6ea8fe;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  header { display: flex; align-items: baseline; gap: 16px; padding: 14px 20px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  header h1 { font-size: 17px; margin: 0; font-weight: 600; letter-spacing: .2px; }
+  header .sub { color: var(--muted); font-size: 13px; }
+  header select { margin-left: auto; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; padding: 16px 20px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  .stage { background: #000; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; position: relative; }
+  #view { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+  .hud { position: absolute; left: 10px; top: 8px; font: 12px ui-monospace, SFMono-Regular, Menlo, monospace;
+         color: var(--text); background: rgba(0,0,0,.55); padding: 4px 8px; border-radius: 4px; }
+  .controls { display: flex; align-items: center; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+  button { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; cursor: pointer; font: inherit; }
+  button:hover { border-color: var(--accent); }
+  #scrub { flex: 1; min-width: 160px; accent-color: var(--accent); }
+  label.tog { color: var(--muted); display: flex; align-items: center; gap: 5px; cursor: pointer; user-select: none; }
+  #timeline { display: block; width: 100%; height: 58px; margin-top: 10px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px; color: var(--muted); font-size: 12px; }
+  .sw { display: inline-block; width: 14px; height: 10px; border: 2px solid; vertical-align: -1px; margin-right: 5px; }
+  aside { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px; align-self: start; }
+  aside h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); margin: 0 0 10px; font-weight: 600; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
+  .stat { background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; }
+  .stat b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+  .stat span { color: var(--muted); font-size: 12px; }
+  #alarms { list-style: none; margin: 0; padding: 0; max-height: 420px; overflow: auto; }
+  #alarms li { display: flex; gap: 10px; align-items: center; padding: 6px; border-radius: 6px; cursor: pointer; }
+  #alarms li:hover, #alarms li.on { background: #1d242b; }
+  #alarms canvas { width: 56px; height: 56px; border-radius: 4px; background: #000; image-rendering: pixelated; flex: none; }
+  #alarms .t { font-variant-numeric: tabular-nums; }
+  #alarms .m { color: var(--muted); font-size: 12px; }
+  .empty { color: var(--muted); font-size: 13px; }
+  footer { color: var(--muted); font-size: 12px; padding: 0 20px 18px; }
+  footer a { color: var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Thermal search replay</h1>
+  <span class="sub" id="meta">Loading…</span>
+  <select id="mission" aria-label="Mission"></select>
+  <a href="flights.html" style="color:var(--accent);font-size:13px">Circling aircraft map →</a>
+</header>
+<main>
+  <section>
+    <div class="stage">
+      <canvas id="view" width="640" height="480"></canvas>
+      <div class="hud" id="hud"></div>
+    </div>
+    <div class="controls">
+      <button id="play">Play</button>
+      <input id="scrub" type="range" min="0" value="0" aria-label="Frame">
+      <select id="speed" aria-label="Speed"><option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="2">2x</option><option value="4">4x</option></select>
+      <label class="tog"><input type="checkbox" id="showGt"> Ground truth</label>
+      <label class="tog"><input type="checkbox" id="showCand" checked> Unconfirmed</label>
+      <label class="tog"><input type="checkbox" id="showAnimal" checked> Animals</label>
+    </div>
+    <canvas id="timeline" height="58"></canvas>
+    <div class="legend">
+      <span><i class="sw" style="border-color:var(--alarm)"></i>Person, confirmed alarm</span>
+      <span><i class="sw" style="border-color:var(--cand);border-style:dashed"></i>Person, not yet confirmed</span>
+      <span><i class="sw" style="border-color:var(--animal)"></i>Animal</span>
+      <span><i class="sw" style="border-color:var(--gt);border-width:1px"></i>Hand-labelled truth</span>
+      <span>Timeline: grey = a person is really in view, orange = detections, red = confirmed alarms</span>
+    </div>
+  </section>
+  <aside>
+    <h2>Mission</h2>
+    <div class="stats">
+      <div class="stat"><b id="sAlarms">–</b><span>clue areas raised</span></div>
+      <div class="stat"><b id="sCover">–</b><span>frames with a person found</span></div>
+      <div class="stat"><b id="sFalse">–</b><span>false alarm boxes</span></div>
+      <div class="stat"><b id="sFirst">–</b><span>first alarm</span></div>
+    </div>
+    <h2>Clue areas</h2>
+    <ul id="alarms"></ul>
+  </aside>
+</main>
+<footer id="foot"></footer>
+<script>
+const $ = id => document.getElementById(id);
+const view = $("view"), ctx = view.getContext("2d"), tl = $("timeline"), tctx = tl.getContext("2d");
+let M = null, base = "", idx = 0, playing = false, timer = null, cache = new Map();
+
+function iou(a, b) {
+  const x0 = Math.max(a[0], b[0]), y0 = Math.max(a[1], b[1]);
+  const x1 = Math.min(a[0] + a[2], b[0] + b[2]), y1 = Math.min(a[1] + a[3], b[1] + b[3]);
+  const i = Math.max(0, x1 - x0) * Math.max(0, y1 - y0);
+  return i / (a[2] * a[3] + b[2] * b[3] - i + 1e-9);
+}
+function img(i) {
+  if (!cache.has(i)) { const im = new Image(); im.src = `${base}/frames/${String(i).padStart(5, "0")}.jpg`; cache.set(i, im); }
+  for (let k = 1; k <= 8; k++) if (i + k < M.frames.length && !cache.has(i + k)) {
+    const im = new Image(); im.src = `${base}/frames/${String(i + k).padStart(5, "0")}.jpg`; cache.set(i + k, im);
+  }
+  return cache.get(i);
+}
+function box(b, color, dashed, width) {
+  ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = width; if (dashed) ctx.setLineDash([4, 3]);
+  const pad = 3; ctx.strokeRect(b[0] - pad, b[1] - pad, b[2] + 2 * pad, b[3] + 2 * pad); ctx.restore();
+}
+function draw() {
+  const f = M.frames[idx], im = img(idx);
+  const paint = () => {
+    ctx.drawImage(im, 0, 0, view.width, view.height);
+    if ($("showGt").checked) for (const g of f.gt) box(g.box, "rgba(242,244,246,.8)", false, 1);
+    for (const c of (M.clues || [])) if (idx >= c.frame && idx <= c.frame + 2 * M.fps) {
+      ctx.save(); ctx.fillStyle = "rgba(255,90,54,.12)"; ctx.fillRect(c.box[0] - 10, c.box[1] - 10, c.box[2] + 20, c.box[3] + 20); ctx.restore(); }
+    for (const d of f.dets) {
+      if (d.cls === "animal") { if ($("showAnimal").checked) box(d.box, "#3cc6b4", false, 2); continue; }
+      if (d.confirmed) box(d.box, "#ff5a36", false, 2.5);
+      else if ($("showCand").checked) box(d.box, "#ffb020", true, 1.5);
+    }
+    const people = f.dets.filter(d => d.cls === "person"), conf = people.filter(d => d.confirmed).length;
+    $("hud").textContent = `frame ${idx + 1}/${M.frames.length}  t=${(idx / M.fps).toFixed(1)}s  people: ${conf} confirmed, ${people.length - conf} unconfirmed`;
+  };
+  if (im.complete) paint(); else im.onload = paint;
+  $("scrub").value = idx; drawTimeline();
+  for (const li of $("alarms").children) li.classList.toggle("on", +li.dataset.f === idx);
+}
+function drawTimeline() {
+  const w = tl.width = tl.clientWidth * devicePixelRatio, h = tl.height = 58 * devicePixelRatio, n = M.frames.length;
+  tctx.clearRect(0, 0, w, h);
+  const lane = (row, color, test) => { tctx.fillStyle = color;
+    M.frames.forEach((f, i) => { if (test(f)) tctx.fillRect(i / n * w, row * h / 3 + 3, Math.max(1, w / n), h / 3 - 6); }); };
+  lane(0, "#4a525b", f => f.gt.some(g => g.cls === "person"));
+  lane(1, "#ffb020", f => f.dets.some(d => d.cls === "person"));
+  lane(2, "#ff5a36", f => f.dets.some(d => d.cls === "person" && d.confirmed));
+  tctx.fillStyle = "#6ea8fe"; tctx.fillRect(idx / n * w - devicePixelRatio, 0, 2 * devicePixelRatio, h);
+}
+function seek(i) { idx = Math.max(0, Math.min(M.frames.length - 1, i)); draw(); }
+function tick() { if (!playing) return; if (idx >= M.frames.length - 1) { toggle(); return; } seek(idx + 1);
+  timer = setTimeout(tick, 1000 / (M.fps * +$("speed").value)); }
+function toggle() { playing = !playing; $("play").textContent = playing ? "Pause" : "Play"; clearTimeout(timer); if (playing) tick(); }
+
+function summarise() {
+  let found = 0, withPeople = 0, falseBoxes = 0;
+  for (const f of M.frames) {
+    const gp = f.gt.filter(g => g.cls === "person");
+    const conf = f.dets.filter(d => d.cls === "person" && d.confirmed);
+    if (gp.length) { withPeople++; if (conf.some(d => gp.some(g => iou(d.box, g.box) >= 0.3))) found++; }
+    falseBoxes += conf.filter(d => !gp.some(g => iou(d.box, g.box) >= 0.3)).length;
+  }
+  $("sAlarms").textContent = (M.clues || M.alarms).length;
+  $("sCover").textContent = withPeople ? `${Math.round(100 * found / withPeople)}%` : "n/a";
+  $("sFalse").textContent = falseBoxes;
+  $("sFirst").textContent = M.alarms.length ? `${(M.alarms[0].frame / M.fps).toFixed(1)}s` : "none";
+  $("sFalse").title = "confirmed person boxes that match no hand-labelled person";
+}
+function alarmList() {
+  const ul = $("alarms"); ul.innerHTML = "";
+  const items = M.clues || M.alarms;
+  if (!items.length) { ul.innerHTML = '<li class="empty">No confirmed person alarms in this clip.</li>'; return; }
+  for (const a of items) {
+    const li = document.createElement("li"); li.dataset.f = a.frame;
+    const c = document.createElement("canvas"); c.width = c.height = 56;
+    const im = new Image(); im.src = `${base}/frames/${String(a.frame).padStart(5, "0")}.jpg`;
+    im.onload = () => { const s = Math.max(a.box[2], a.box[3]) * 2.5 + 12, cx = a.box[0] + a.box[2] / 2, cy = a.box[1] + a.box[3] / 2;
+      c.getContext("2d").drawImage(im, cx - s / 2, cy - s / 2, s, s, 0, 0, 56, 56); };
+    const tx = document.createElement("div");
+    const n = a.tracks ? a.tracks.length : 1;
+    tx.innerHTML = `<div class="t">${(a.frame / M.fps).toFixed(1)}s &middot; alarm area &middot; ${n} track${n === 1 ? "" : "s"}</div><div class="m">frame ${a.frame + 1} &middot; best score ${a.score.toFixed(2)}</div>`;
+    li.append(c, tx); li.onclick = () => { if (playing) toggle(); seek(a.frame); }; ul.append(li);
+  }
+}
+async function load(name) {
+  base = `missions/${name}`; cache = new Map(); if (playing) toggle();
+  M = await (await fetch(`${base}/mission.json`)).json();
+  view.width = M.width; view.height = M.height; $("scrub").max = M.frames.length - 1;
+  $("meta").textContent = `${M.source} · model ${M.model} · alarm = person seen in ${M.confirm_rule}, score ≥ ${M.threshold}`;
+  $("foot").innerHTML = `Imagery: ${M.source}. License: ${M.source_license}. Detector: RF-DETR (Apache-2.0) fine-tuned for this project.`;
+  summarise(); alarmList(); seek(0);
+}
+(async () => {
+  const names = await (await fetch("missions/index.json")).json();
+  $("mission").innerHTML = names.map(n => `<option>${n}</option>`).join("");
+  $("mission").onchange = e => load(e.target.value);
+  $("play").onclick = toggle;
+  $("scrub").oninput = e => { if (playing) toggle(); seek(+e.target.value); };
+  for (const id of ["showGt", "showCand", "showAnimal"]) $(id).onchange = draw;
+  tl.onclick = e => { const r = tl.getBoundingClientRect(); if (playing) toggle(); seek(Math.round((e.clientX - r.left) / r.width * (M.frames.length - 1))); };
+  addEventListener("keydown", e => { if (e.target.tagName === "INPUT" && e.target.type !== "range") return;
+    if (e.key === " ") { e.preventDefault(); toggle(); } if (e.key === "ArrowRight") seek(idx + 1); if (e.key === "ArrowLeft") seek(idx - 1); });
+  addEventListener("resize", () => M && drawTimeline());
+  if (names.length) load(names[0]); else $("meta").textContent = "No missions yet: run python -m aerial.replay";
+})();
+</script>
+</body>
+</html>

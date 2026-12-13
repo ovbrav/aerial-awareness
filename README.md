@@ -21,16 +21,23 @@ and warm bushes from raising alarms.
 
 | Test | What it measures | Published baseline | This project |
 |---|---|---|---|
-| HIT-UAV official test, persons | Same split papers use | 0.936 mAP50 / 0.517 mAP50-95 (YOLOv8-s) | pending |
+| HIT-UAV official test, persons only | Same split and class set as the best published number | 0.936 mAP50 / 0.514 mAP50-95 (YOLOv8-s, 640) | pending |
+| HIT-UAV official test, all four classes | Person, car, bicycle, other vehicle | 0.88-0.89 mAP50 | pending |
+| HIT-UAV held out by capture day (3 folds) | The official split puts test frames next to training frames from the same flights; whole days held out is the honest number | about 0.50 mAP50 (YOLO26s, Devguru repo) | pending |
 | Thermal test, near-copies of training removed | Honest generalisation | n/a | pending |
 | BIRDSAI humans, model trained on HIT-UAV only | Outside data: another country, camera and altitude | n/a | pending |
 | BIRDSAI videos, raw vs persistence-confirmed | False alarms per 1,000 frames | n/a | pending |
+| BIRDSAI animals called "person" | The search-and-rescue failure that matters | n/a | pending |
+| Demo clip (BIRDSAI 371, 400 frames, 8 people) | Alarms an operator sees | n/a | 2 alarm areas, 8 of 8 people found within 5 s (interim model, epoch 17) |
+
+The mixed validation mAP while training averages thermal and colour traffic data, so it is not comparable with any published number; every result above is scored per dataset.
 
 ## Models
 
 | Model | Data | License of the weights |
 |---|---|---|
-| `core_v1_tierA` (headline) | HIT-UAV + BIRDSAI, thermal only | Any use, with dataset credit |
+| `thermal_v1` (headline) | HIT-UAV + every 10th BIRDSAI frame, thermal only, 896 px | Any use, with dataset credit |
+| `hituav_fold{A,B,C}` | HIT-UAV minus the held-out days | Any use; exist for the honest score |
 | `hituav_only` | HIT-UAV | Any use; exists for the outside test |
 | `core_v1` | + VisDrone (traffic, colour) | Non-commercial only |
 
@@ -41,7 +48,12 @@ All sources, licenses and split rules: [DATASETS.md](DATASETS.md).
 ```bash
 python -m aerial.build_core            # merge datasets, leak-check test sets
 python -m aerial.add_official_tests    # unfiltered HIT-UAV test split
-python -m aerial.train_core --data ~/datasets/aerial-awareness/coco/core_v1_tierA --name core_v1_tierA
+python -m aerial.build_thermal         # thermal_v1 and the date-held-out folds
+python -m aerial.train_core --data ~/datasets/aerial-awareness/coco/thermal_v1 --name thermal_v1 \
+  --resolution 896 --batch 2 --grad-accum 8 --epochs 60 --patience 10 --scheduler cosine \
+  --multi-scale off --skip-best 2 --clear-cache-every 200       # MPS: fixed shapes + cache clearing
+python -m aerial.replay --weights MODEL.pth                     # demo mission for web/index.html
+python -m aerial.alarms web/missions/birdsai-371-0              # BoT-SORT + alarm layer (needs `trackers`)
 python -m aerial.evaluate --weights MODEL.pth --split test_hituav_official --tile 352
 python -m aerial.persistence --weights MODEL.pth
 ```

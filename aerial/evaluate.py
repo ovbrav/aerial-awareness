@@ -136,6 +136,25 @@ def person_operating_points(gts, preds, person_id: int, n_images: int):
     return out
 
 
+def animal_called_person(gts, preds, classes, threshold: float):
+    """Share of labelled animals that the model calls 'person' at or above the alarm threshold (IoU >= 0.3).
+    The search-and-rescue failure that matters most on BIRDSAI-like footage."""
+    if "animal" not in classes:
+        return None
+    aid, pid = classes.index("animal"), classes.index("person")
+    n = hit = 0
+    for img_id, g in gts.items():
+        ab = np.array([b for c, b in g if c == aid]).reshape(-1, 4)
+        if not len(ab):
+            continue
+        B, S, C = preds.get(img_id, (np.zeros((0, 4)), np.zeros(0), np.zeros(0, int)))
+        pb = B[(C == pid) & (S >= threshold)]
+        n += len(ab)
+        if len(pb):
+            hit += int((iou(ab, pb).max(1) >= 0.3).sum())
+    return {"animals": n, "called_person": hit, "rate": round(hit / n, 4) if n else None, "threshold": threshold}
+
+
 def coco_eval(gt_json: Path, dets: list, cat_ids=None, img_ids=None):
     from pycocotools.coco import COCO
     from pycocotools.cocoeval import COCOeval
@@ -205,12 +224,22 @@ def main(argv=None):
         res["per_source"][src] = {"all": coco_eval(gt_json, dets, present, sid),
                                   "person": coco_eval(gt_json, dets, [pid], sid) if pid in present else None}
     res["person_field_metrics"] = person_operating_points(gts, preds, pid, len(images))
+    op = {p["false_alarms_per_image"]: p for p in res["person_field_metrics"].get("operating_points", [])}
+    res["animal_called_person"] = animal_called_person(gts, preds, classes, op[0.1]["threshold"] if 0.1 in op else 0.5)
+    hit = [c for c in ("person", "car", "bicycle", "other_vehicle") if c in classes and classes.index(c) in present]
+    if a.split.startswith("test_hituav") or a.split.startswith("fold"):
+        # Published HIT-UAV numbers use two different set-ups; report both, labelled, so neither is compared with the wrong one.
+        res["hituav_headline"] = {
+            "person_only": res["person"],                       # compare with 0.9356 mAP50 (YOLOv8-s, person only, 640)
+            "all_four_classes": coco_eval(gt_json, dets, [classes.index(c) for c in hit], ids),  # compare with 0.88-0.89
+            "classes": hit, "dontcare": "masked grey (114) in the image, not scored"}
     name = a.name or a.weights.stem
     out = Path(__file__).resolve().parents[1] / "results" / name / f"{a.split}{'-tile%d' % a.tile if a.tile else ''}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(res, indent=2) + "\n")
     print(json.dumps({k: res[k] for k in ("all_classes", "person", "per_source", "seconds_per_image")}, indent=1))
     print(json.dumps(res["person_field_metrics"], indent=1))
+    print(json.dumps({k: res.get(k) for k in ("hituav_headline", "animal_called_person")}, indent=1))
     print(f"saved {out}")
 
 

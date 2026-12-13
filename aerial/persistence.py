@@ -26,39 +26,92 @@ from aerial.evaluate import ROOT, iou, load_model, predict
 PERSON, ANIMAL = 0, 8  # class ids in core_v1 (stats.json order)
 
 
-class Tracker:
-    def __init__(self, n: int, m: int):
-        self.n, self.m, self.tracks, self.next_id = n, m, [], 0
+def camera_shift(prev, cur):
+    """Global image shift between two greyscale frames (phase correlation). Drones move, so without
+    this a person's track breaks every time the camera pans."""
+    import cv2
 
-    def step(self, boxes: np.ndarray) -> np.ndarray:
-        """boxes (K,4) for this frame -> bool (K,) confirmed."""
+    if prev is None or prev.shape != cur.shape:
+        return (0.0, 0.0)
+    (dx, dy), response = cv2.phaseCorrelate(prev, cur)
+    return (dx, dy) if response > 0.05 else (0.0, 0.0)
+
+
+def grey(im) -> np.ndarray:
+    return np.asarray(im.convert("L"), dtype=np.float32)
+
+
+class Tracker:
+    """Each detection joins the nearest live track (optimal one-to-one assignment, camera motion
+    removed). A track is confirmed once it has hits in N of its last M frames, and stays confirmed
+    while alive; it dies after max_age frames with no hit, so a person briefly missed keeps their id."""
+
+    def __init__(self, n: int, m: int, max_age: int = 15):
+        self.n, self.m, self.max_age, self.tracks, self.next_id = n, m, max_age, [], 0
+        self.last_ids = []
+
+    def _realign(self, centres, max_jump=80.0, tol=8.0):
+        """Thermal gimbals jump tens of pixels between frames, and phase correlation often misses it on
+        low-texture thermal images. Find the single translation that lines up the most recently seen
+        tracks with this frame's detections (at least two agreeing pairs), and apply it."""
+        recent = [t for t in self.tracks if t["age"] <= 2]
+        if len(recent) < 2 or len(centres) < 2:
+            return
+        tc = np.array([t["c"] for t in recent])
+        diffs = (centres[:, None, :] - tc[None, :, :]).reshape(-1, 2)
+        diffs = diffs[np.linalg.norm(diffs, axis=1) <= max_jump]
+        if not len(diffs):
+            return
+
+        def support(v):
+            d = np.linalg.norm(centres[:, None, :] - (tc + v)[None, :, :], axis=2)
+            return int((d.min(axis=0) <= tol).sum())
+
+        best = max(diffs, key=support)
+        if support(best) >= 2 and support(best) > support(np.zeros(2)):
+            sel = np.linalg.norm(centres[:, None, :] - (tc + best)[None, :, :], axis=2).min(axis=0) <= tol
+            nearest = centres[np.linalg.norm(centres[:, None, :] - (tc + best)[None, :, :], axis=2).argmin(axis=0)]
+            v = np.median((nearest - tc)[sel], axis=0)
+            for t in self.tracks:
+                t["c"] = t["c"] + v
+
+    def step(self, boxes: np.ndarray, shift=(0.0, 0.0)) -> np.ndarray:
+        """boxes (K,4) for this frame -> bool (K,) confirmed. shift = camera motion (dx, dy) in pixels
+        since the previous frame; track positions are moved by it before matching."""
+        from scipy.optimize import linear_sum_assignment
+
+        for t in self.tracks:
+            t["c"] = t["c"] + np.asarray(shift, dtype=float)
         centres = (boxes[:, :2] + boxes[:, 2:]) / 2 if len(boxes) else np.zeros((0, 2))
         sizes = np.sqrt((boxes[:, 2] - boxes[:, 0]) * (boxes[:, 3] - boxes[:, 1])) if len(boxes) else np.zeros(0)
         assigned = [-1] * len(boxes)
-        free = set(range(len(self.tracks)))
-        for k in np.argsort(-sizes):
-            best, bd = -1, 1e9
-            for t in free:
-                d = np.linalg.norm(self.tracks[t]["c"] - centres[k])
-                if d < max(25.0, 2.0 * sizes[k]) and d < bd:
-                    best, bd = t, d
-            if best >= 0:
-                free.discard(best)
-                assigned[k] = best
+        self._realign(centres)
+        if len(boxes) and self.tracks:
+            tc = np.array([t["c"] for t in self.tracks])
+            dist = np.linalg.norm(centres[:, None, :] - tc[None, :, :], axis=2)
+            gate = np.maximum(20.0, 1.5 * sizes)[:, None] * (1 + 0.25 * np.array([min(t["age"], 4) for t in self.tracks]))[None, :]
+            cost = np.where(dist <= gate, dist, 1e6)
+            rows, cols = linear_sum_assignment(cost)
+            for r, c in zip(rows, cols):
+                if cost[r, c] < 1e6:
+                    assigned[r] = c
         for t in self.tracks:
             t["hits"].append(0)
+            t["age"] += 1
         for k, t in enumerate(assigned):
             if t < 0:
-                self.tracks.append({"c": centres[k], "hits": deque([0] * (self.m - 1), maxlen=self.m), "id": self.next_id})
+                self.tracks.append({"c": centres[k], "hits": deque([0] * self.m, maxlen=self.m), "id": self.next_id,
+                                    "age": 0, "confirmed": False})
                 self.next_id += 1
                 t = len(self.tracks) - 1
-                self.tracks[t]["hits"].append(1)
-            else:
-                self.tracks[t]["hits"][-1] = 1
-                self.tracks[t]["c"] = centres[k]
+            tr = self.tracks[t]
+            tr["hits"][-1] = 1
+            tr["c"], tr["age"] = centres[k], 0
+            tr["confirmed"] = tr["confirmed"] or sum(tr["hits"]) >= self.n
             assigned[k] = t
-        out = np.array([sum(self.tracks[t]["hits"]) >= self.n for t in assigned], bool)
-        self.tracks = [t for t in self.tracks if sum(t["hits"]) > 0]
+        out = np.array([self.tracks[t]["confirmed"] for t in assigned], bool)
+        self.last_ids = [self.tracks[t]["id"] for t in assigned]
+        self.tracks = [t for t in self.tracks if t["age"] <= self.max_age]
         return out
 
 
@@ -98,18 +151,22 @@ def main(argv=None):
         frames = sorted((base / "images" / vid).glob("*.jpg"))
         frames = frames[: a.max_frames] if a.max_frames else frames
         trackers = {t: Tracker(a.n, a.m) for t in thresholds}
+        prev = None
         for p in frames:
             fr = int(p.stem.rsplit("_", 1)[1])
             g = np.array(gt.get(fr, [])).reshape(-1, 4)
             with Image.open(p) as im:
                 B, S, C = predict(model, im.convert("RGB"), min(thresholds), a.tile or None)
+                g_cur = grey(im)
+            shift = camera_shift(prev, g_cur)
+            prev = g_cur
             pb, ps = B[C == PERSON], S[C == PERSON]
             n_frames += 1
             n_people += len(g)
             for t in thresholds:
                 keep = ps >= t
                 boxes = pb[keep]
-                conf = trackers[t].step(boxes)
+                conf = trackers[t].step(boxes, shift)
                 for kind, sel in (("raw", np.ones(len(boxes), bool)), ("confirmed", conf)):
                     b = boxes[sel]
                     ious = iou(b, g)
