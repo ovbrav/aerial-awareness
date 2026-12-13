@@ -1,0 +1,19 @@
+{
+  "inputs": [
+    "results/thermal_v1/test_airesq.dets.json.gz"
+  ],
+  "classes": "person",
+  "images": 1988,
+  "clusters": 18,
+  "resamples": 1000,
+  "mAP50": 0.2447,
+  "mAP50_ci95": [
+    0.0785,
+    0.3905
+  ],
+  "mAP50_95": 0.081,
+  "mAP50_95_ci95": [
+    0.0315,
+    0.1386
+  ]
+}

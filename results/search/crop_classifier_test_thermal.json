@@ -1,0 +1,39 @@
+{
+ "balanced_accuracy": 0.7126871340364286,
+ "confusion": [
+  [
+   3110,
+   140,
+   1842
+  ],
+  [
+   641,
+   3260,
+   2099
+  ],
+  [
+   43,
+   44,
+   5339
+  ]
+ ],
+ "recall": {
+  "person": 0.6108,
+  "animal": 0.5433,
+  "background": 0.984
+ },
+ "alarm_rule_p_person_ge_0.5": {
+  "people_kept": 0.606,
+  "animals_kept_as_person": 0.1048,
+  "background_kept_as_person": 0.0079
+ },
+ "per_source_people_kept": {
+  "birdsai": 0.4844,
+  "hituav": 0.9862
+ },
+ "labels": [
+  "person",
+  "animal",
+  "background"
+ ]
+}

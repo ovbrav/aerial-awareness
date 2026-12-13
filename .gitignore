@@ -6,3 +6,4 @@ raw/
 .venv*/
 __pycache__/
 runs/
+results/**/*.dets.json.gz

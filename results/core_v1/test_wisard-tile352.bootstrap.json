@@ -1,0 +1,19 @@
+{
+  "inputs": [
+    "results/core_v1/test_wisard-tile352.dets.json.gz"
+  ],
+  "classes": "person",
+  "images": 4833,
+  "clusters": 35,
+  "resamples": 1000,
+  "mAP50": 0.4436,
+  "mAP50_ci95": [
+    0.3442,
+    0.5265
+  ],
+  "mAP50_95": 0.1935,
+  "mAP50_95_ci95": [
+    0.1381,
+    0.2486
+  ]
+}

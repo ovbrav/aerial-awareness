@@ -54,6 +54,17 @@ def main():
                          f"{a['rate']:.3f} [{a['ci95'][0]:.3f}, {a['ci95'][1]:.3f}]", f"{a['people']} people", "n/a"))
             rows.append((f"False alarms per km² imaged ({model})", f"threshold {s['threshold']}",
                          f"{s['false_alarms_per_km2']}", f"{s['imaged_km2']} km² in {s['frames']} frames", "no standard exists"))
+    for model in ("thermal_v1", "hituav_only", "core_v1"):
+        for split, what in (("test_airesq", "AIResQ, real SAR missions"), ("test_wisard", "WiSARD, Washington forest/snow/night")):
+            for tile in ("", "-tile352"):
+                r = load(RES / model / f"{split}{tile}.json")
+                if not r:
+                    continue
+                b = load(RES / model / f"{split}{tile}.bootstrap.json")
+                ops = {o["false_alarms_per_image"]: o["recall"] for o in r["person_field_metrics"].get("operating_points", [])}
+                rows.append((f"**Zero-shot {what}** ({model}{', 2x tiles' if tile else ''})", "person AP50 [95% CI]",
+                             ci(b) or f"{r['person']['mAP50']:.3f}", f"recall {ops.get(0.1, float('nan')):.2f} at 0.1 false boxes/frame; never trained on",
+                             "AIResQ authors ~0.55 when trained on it" if split == "test_airesq" else "none comparable"))
     for f in "ABC":
         s = load(RES / f"hituav_fold{f}/fold{f}_test.sar.json")
         if s:

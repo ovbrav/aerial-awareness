@@ -1,0 +1,106 @@
+{
+  "weights": "/Users/ai/datasets/aerial-awareness/models/thermal_v1-rfdetr-large.pth",
+  "split": "test_thermal",
+  "images": 4206,
+  "tile": null,
+  "seconds_per_image": 0.0344,
+  "all_classes": {
+    "mAP50_95": 0.4738,
+    "mAP50": 0.7418
+  },
+  "per_class": {
+    "person": {
+      "mAP50_95": 0.0906,
+      "mAP50": 0.2533
+    },
+    "bicycle": {
+      "mAP50_95": 0.5932,
+      "mAP50": 0.923
+    },
+    "car": {
+      "mAP50_95": 0.7213,
+      "mAP50": 0.9445
+    },
+    "other_vehicle": {
+      "mAP50_95": 0.6047,
+      "mAP50": 0.7846
+    },
+    "animal": {
+      "mAP50_95": 0.3592,
+      "mAP50": 0.8033
+    }
+  },
+  "per_source": {
+    "birdsai": {
+      "all": {
+        "mAP50_95": 0.1909,
+        "mAP50": 0.4529
+      },
+      "person": {
+        "mAP50_95": 0.0226,
+        "mAP50": 0.1026
+      }
+    },
+    "hituav": {
+      "all": {
+        "mAP50_95": 0.6026,
+        "mAP50": 0.8956
+      },
+      "person": {
+        "mAP50_95": 0.4833,
+        "mAP50": 0.9177
+      }
+    }
+  },
+  "person": {
+    "mAP50_95": 0.0906,
+    "mAP50": 0.2533
+  },
+  "person_field_metrics": {
+    "people_in_test": 5092,
+    "operating_points": [
+      {
+        "false_alarms_per_image": 0.5,
+        "threshold": 0.434,
+        "recall": 0.3863,
+        "precision": 0.4833,
+        "recall_tiny_lt16px": 0.4308,
+        "recall_small_16_32px": 0.3751,
+        "recall_medium_plus_gt32px": 0.1338
+      },
+      {
+        "false_alarms_per_image": 0.1,
+        "threshold": 0.8185,
+        "recall": 0.1035,
+        "precision": 0.5565,
+        "recall_tiny_lt16px": 0.1281,
+        "recall_small_16_32px": 0.0945,
+        "recall_medium_plus_gt32px": 0.0282
+      },
+      {
+        "false_alarms_per_image": 0.05,
+        "threshold": 0.8321,
+        "recall": 0.0548,
+        "precision": 0.5706,
+        "recall_tiny_lt16px": 0.0702,
+        "recall_small_16_32px": 0.0486,
+        "recall_medium_plus_gt32px": 0.0211
+      },
+      {
+        "false_alarms_per_image": 0.01,
+        "threshold": 0.8467,
+        "recall": 0.0161,
+        "precision": 0.6613,
+        "recall_tiny_lt16px": 0.0244,
+        "recall_small_16_32px": 0.0127,
+        "recall_medium_plus_gt32px": 0.0
+      }
+    ]
+  },
+  "animal_called_person": {
+    "animals": 10722,
+    "called_person": 54,
+    "rate": 0.005,
+    "threshold": 0.8185
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "weights": "/Users/ai/datasets/aerial-awareness/models/thermal_v1-rfdetr-large.pth",
+  "videos": 16,
+  "frames": 21333,
+  "people_boxes": 21853,
+  "confirm_rule": "3 of last 5 frames",
+  "match_iou": 0.3,
+  "tile": null,
+  "rows": [
+    {
+      "threshold": 0.3,
+      "raw_person_recall": 0.6342,
+      "raw_false_alarms_per_1000_frames": 267.7,
+      "confirmed_person_recall": 0.6249,
+      "confirmed_false_alarms_per_1000_frames": 234.4
+    },
+    {
+      "threshold": 0.4,
+      "raw_person_recall": 0.6169,
+      "raw_false_alarms_per_1000_frames": 206.7,
+      "confirmed_person_recall": 0.6088,
+      "confirmed_false_alarms_per_1000_frames": 180.6
+    },
+    {
+      "threshold": 0.5,
+      "raw_person_recall": 0.5996,
+      "raw_false_alarms_per_1000_frames": 158.7,
+      "confirmed_person_recall": 0.5902,
+      "confirmed_false_alarms_per_1000_frames": 137.8
+    },
+    {
+      "threshold": 0.6,
+      "raw_person_recall": 0.5732,
+      "raw_false_alarms_per_1000_frames": 112.7,
+      "confirmed_person_recall": 0.5638,
+      "confirmed_false_alarms_per_1000_frames": 96.4
+    },
+    {
+      "threshold": 0.7,
+      "raw_person_recall": 0.521,
+      "raw_false_alarms_per_1000_frames": 63.0,
+      "confirmed_person_recall": 0.5119,
+      "confirmed_false_alarms_per_1000_frames": 53.3
+    }
+  ]
+}

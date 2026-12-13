@@ -1,0 +1,80 @@
+{
+  "weights": "/Users/ai/datasets/aerial-awareness/models/thermal_v1-rfdetr-large.pth",
+  "split": "test_wisard",
+  "images": 4833,
+  "tile": null,
+  "seconds_per_image": 0.1002,
+  "all_classes": {
+    "mAP50_95": 0.1608,
+    "mAP50": 0.3888
+  },
+  "per_class": {
+    "person": {
+      "mAP50_95": 0.1608,
+      "mAP50": 0.3888
+    }
+  },
+  "per_source": {
+    "wisard": {
+      "all": {
+        "mAP50_95": 0.1608,
+        "mAP50": 0.3888
+      },
+      "person": {
+        "mAP50_95": 0.1608,
+        "mAP50": 0.3888
+      }
+    }
+  },
+  "person": {
+    "mAP50_95": 0.1608,
+    "mAP50": 0.3888
+  },
+  "person_field_metrics": {
+    "people_in_test": 5533,
+    "operating_points": [
+      {
+        "false_alarms_per_image": 0.5,
+        "threshold": 0.0659,
+        "recall": 0.456,
+        "precision": 0.5108,
+        "recall_tiny_lt16px": 0.3437,
+        "recall_small_16_32px": 0.4381,
+        "recall_medium_plus_gt32px": 0.5688
+      },
+      {
+        "false_alarms_per_image": 0.1,
+        "threshold": 0.465,
+        "recall": 0.2989,
+        "precision": 0.774,
+        "recall_tiny_lt16px": 0.2138,
+        "recall_small_16_32px": 0.2903,
+        "recall_medium_plus_gt32px": 0.3775
+      },
+      {
+        "false_alarms_per_image": 0.05,
+        "threshold": 0.6666,
+        "recall": 0.2333,
+        "precision": 0.8427,
+        "recall_tiny_lt16px": 0.1544,
+        "recall_small_16_32px": 0.2305,
+        "recall_medium_plus_gt32px": 0.2988
+      },
+      {
+        "false_alarms_per_image": 0.01,
+        "threshold": 0.8156,
+        "recall": 0.1059,
+        "precision": 0.9243,
+        "recall_tiny_lt16px": 0.0349,
+        "recall_small_16_32px": 0.1112,
+        "recall_medium_plus_gt32px": 0.1538
+      }
+    ]
+  },
+  "animal_called_person": {
+    "animals": 0,
+    "called_person": 0,
+    "rate": null,
+    "threshold": 0.465
+  }
+}
