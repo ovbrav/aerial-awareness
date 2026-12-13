@@ -51,6 +51,10 @@ def cluster_of(file_name: str, dates: dict) -> str:
     if src == "airesq":
         stamp = rest.split("_")[1] if rest.count("_") >= 2 else "undated"
         return f"airesq/{stamp[:10]}"   # date + hour of the DJI file name: about one flight
+    if src == "standin":  # MONET: two sequences, so blocks of 200 frames (about 20 s) stand for flights
+        seq, _, img = rest.partition("__")
+        n = int("".join(ch for ch in img if ch.isdigit()) or 0)
+        return f"standin/{seq}/{n // 200}"
     if src == "birdsai":
         return f"birdsai/{rest.split('_')[0]}"
     return file_name
