@@ -8,7 +8,7 @@ project never follows or identifies anyone.
 
 | Test | Person AP50 [95% interval] | What it means |
 |---|---|---|
-| **HIT-UAV, whole capture days held out (3 folds)** | pending, training | The honest number: no test day was seen in training. No published baseline exists |
+| **HIT-UAV, whole capture days held out (3 folds)** | **0.842 [0.785, 0.880]** pooled; per fold 0.937 / 0.769 / 0.575 | The honest number: no test day was seen in training (HIT-UAV-only model per fold, 2,898 test frames, 264 flight clusters). It swings a lot with which days are held out. No published baseline exists |
 | **Real SAR missions, never trained on (AIResQ, 1,988 frames)** | 0.24 [0.08, 0.39]; 0.35 [0.19, 0.49] with 2x tiles | The gap that matters: at 1 false box per 10 frames only about 1 person in 5 is found. For scale: in the AIResQ paper, detectors trained on HIT-UAV scored 0.12 to 0.22 on this benchmark and the best one trained on any other public dataset 0.38 (a different protocol); trained on AIResQ itself, 0.55. At IoU 0.25, which forgives a 1-2 px box offset on 10 px people, ours is 0.42 |
 | **Forest, snow and night, never trained on (WiSARD, 4,833 frames)** | 0.39 [0.30, 0.48] | About 3 people in 10 found at 1 false box per 10 frames |
 | HIT-UAV official split (*optimistic*) | 0.947 [0.918, 0.965]; four classes 0.886 | Test frames come from the same flights as training frames. Published: YOLOv8-s 0.937 ([arXiv 2611.11735](https://arxiv.org/abs/2611.11735), Table XIII); the dataset paper's YOLOv4 89.88 % person, 84.75 % four classes ([arXiv 2204.03245](https://arxiv.org/abs/2204.03245), Table 4) |

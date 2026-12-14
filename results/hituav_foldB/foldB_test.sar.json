@@ -1,0 +1,138 @@
+{
+  "input": "results/hituav_foldB/foldB_test.dets.json.gz",
+  "threshold": 0.8386,
+  "frames": 1044,
+  "imaged_km2": 5.588,
+  "false_alarms": 104,
+  "false_alarms_per_km2": 18.6,
+  "false_alarms_per_frame": 0.1,
+  "detection_per_look": {
+    "all": {
+      "found": 1495,
+      "people": 5103,
+      "rate": 0.293,
+      "ci95": [
+        0.281,
+        0.306
+      ]
+    },
+    "altitude 100 m": {
+      "found": 220,
+      "people": 699,
+      "rate": 0.315,
+      "ci95": [
+        0.281,
+        0.35
+      ]
+    },
+    "altitude 110 m": {
+      "found": 183,
+      "people": 752,
+      "rate": 0.243,
+      "ci95": [
+        0.214,
+        0.275
+      ]
+    },
+    "altitude 120 m": {
+      "found": 159,
+      "people": 590,
+      "rate": 0.269,
+      "ci95": [
+        0.235,
+        0.307
+      ]
+    },
+    "altitude 130 m": {
+      "found": 443,
+      "people": 910,
+      "rate": 0.487,
+      "ci95": [
+        0.454,
+        0.519
+      ]
+    },
+    "altitude 60 m": {
+      "found": 240,
+      "people": 908,
+      "rate": 0.264,
+      "ci95": [
+        0.237,
+        0.294
+      ]
+    },
+    "altitude 70 m": {
+      "found": 126,
+      "people": 633,
+      "rate": 0.199,
+      "ci95": [
+        0.17,
+        0.232
+      ]
+    },
+    "altitude 80 m": {
+      "found": 122,
+      "people": 564,
+      "rate": 0.216,
+      "ci95": [
+        0.184,
+        0.252
+      ]
+    },
+    "altitude 90 m": {
+      "found": 2,
+      "people": 47,
+      "rate": 0.043,
+      "ci95": [
+        0.012,
+        0.142
+      ]
+    },
+    "day": {
+      "found": 530,
+      "people": 2564,
+      "rate": 0.207,
+      "ci95": [
+        0.191,
+        0.223
+      ]
+    },
+    "night": {
+      "found": 965,
+      "people": 2539,
+      "rate": 0.38,
+      "ci95": [
+        0.361,
+        0.399
+      ]
+    },
+    "person 10-20 px": {
+      "found": 962,
+      "people": 3205,
+      "rate": 0.3,
+      "ci95": [
+        0.285,
+        0.316
+      ]
+    },
+    "person 20+ px": {
+      "found": 528,
+      "people": 1844,
+      "rate": 0.286,
+      "ci95": [
+        0.266,
+        0.307
+      ]
+    },
+    "person under 10 px": {
+      "found": 5,
+      "people": 54,
+      "rate": 0.093,
+      "ci95": [
+        0.04,
+        0.199
+      ]
+    }
+  },
+  "notes": "Frames counted as separate looks; ground beyond 1 km slant range not counted; IoU 0.5 match."
+}

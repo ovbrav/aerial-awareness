@@ -1,0 +1,19 @@
+{
+  "inputs": [
+    "results/hituav_foldA/foldA_test.dets.json.gz"
+  ],
+  "classes": "person",
+  "images": 749,
+  "clusters": 26,
+  "resamples": 1000,
+  "mAP50": 0.9371,
+  "mAP50_ci95": [
+    0.9062,
+    0.951
+  ],
+  "mAP50_95": 0.4507,
+  "mAP50_95_ci95": [
+    0.4209,
+    0.4707
+  ]
+}

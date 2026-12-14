@@ -1,0 +1,19 @@
+{
+  "inputs": [
+    "results/hituav_only/test_wisard-tile352.dets.json.gz"
+  ],
+  "classes": "person",
+  "images": 4833,
+  "clusters": 35,
+  "resamples": 1000,
+  "mAP50": 0.3586,
+  "mAP50_ci95": [
+    0.246,
+    0.4882
+  ],
+  "mAP50_95": 0.1431,
+  "mAP50_95_ci95": [
+    0.0837,
+    0.2218
+  ]
+}

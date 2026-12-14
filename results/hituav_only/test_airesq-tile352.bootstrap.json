@@ -1,0 +1,19 @@
+{
+  "inputs": [
+    "results/hituav_only/test_airesq-tile352.dets.json.gz"
+  ],
+  "classes": "person",
+  "images": 1988,
+  "clusters": 18,
+  "resamples": 1000,
+  "mAP50": 0.4469,
+  "mAP50_ci95": [
+    0.3419,
+    0.649
+  ],
+  "mAP50_95": 0.184,
+  "mAP50_95_ci95": [
+    0.1171,
+    0.3005
+  ]
+}

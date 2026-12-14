@@ -1,0 +1,109 @@
+{
+  "weights": "/Users/ai/datasets/aerial-awareness/models/hituav_only-rfdetr-large.pth",
+  "split": "test_hituav_official",
+  "images": 579,
+  "tile": null,
+  "seconds_per_image": 0.0351,
+  "all_classes": {
+    "mAP50_95": 0.5678,
+    "mAP50": 0.8681
+  },
+  "per_class": {
+    "person": {
+      "mAP50_95": 0.5165,
+      "mAP50": 0.9511
+    },
+    "bicycle": {
+      "mAP50_95": 0.5673,
+      "mAP50": 0.9379
+    },
+    "car": {
+      "mAP50_95": 0.7252,
+      "mAP50": 0.9748
+    },
+    "other_vehicle": {
+      "mAP50_95": 0.4624,
+      "mAP50": 0.6089
+    }
+  },
+  "per_source": {
+    "hituav": {
+      "all": {
+        "mAP50_95": 0.5678,
+        "mAP50": 0.8681
+      },
+      "person": {
+        "mAP50_95": 0.5165,
+        "mAP50": 0.9511
+      }
+    }
+  },
+  "person": {
+    "mAP50_95": 0.5165,
+    "mAP50": 0.9511
+  },
+  "person_field_metrics": {
+    "people_in_test": 2611,
+    "operating_points": [
+      {
+        "false_alarms_per_image": 0.5,
+        "threshold": 0.3433,
+        "recall": 0.9322,
+        "precision": 0.8939,
+        "recall_tiny_lt16px": 0.921,
+        "recall_small_16_32px": 0.9508,
+        "recall_medium_plus_gt32px": 0.875
+      },
+      {
+        "false_alarms_per_image": 0.1,
+        "threshold": 0.6994,
+        "recall": 0.7775,
+        "precision": 0.9727,
+        "recall_tiny_lt16px": 0.7637,
+        "recall_small_16_32px": 0.8,
+        "recall_medium_plus_gt32px": 0.75
+      },
+      {
+        "false_alarms_per_image": 0.05,
+        "threshold": 0.7587,
+        "recall": 0.6473,
+        "precision": 0.9837,
+        "recall_tiny_lt16px": 0.6374,
+        "recall_small_16_32px": 0.6653,
+        "recall_medium_plus_gt32px": 0.375
+      },
+      {
+        "false_alarms_per_image": 0.01,
+        "threshold": 0.8221,
+        "recall": 0.2271,
+        "precision": 0.9916,
+        "recall_tiny_lt16px": 0.26,
+        "recall_small_16_32px": 0.1749,
+        "recall_medium_plus_gt32px": 0.125
+      }
+    ]
+  },
+  "animal_called_person": {
+    "animals": 0,
+    "called_person": 0,
+    "rate": null,
+    "threshold": 0.6994
+  },
+  "hituav_headline": {
+    "person_only": {
+      "mAP50_95": 0.5165,
+      "mAP50": 0.9511
+    },
+    "all_four_classes": {
+      "mAP50_95": 0.5678,
+      "mAP50": 0.8681
+    },
+    "classes": [
+      "person",
+      "car",
+      "bicycle",
+      "other_vehicle"
+    ],
+    "dontcare": "masked grey (114) in the image, not scored"
+  }
+}

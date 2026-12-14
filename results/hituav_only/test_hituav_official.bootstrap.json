@@ -1,0 +1,19 @@
+{
+  "inputs": [
+    "results/hituav_only/test_hituav_official.dets.json.gz"
+  ],
+  "classes": "person",
+  "images": 579,
+  "clusters": 215,
+  "resamples": 1000,
+  "mAP50": 0.9511,
+  "mAP50_ci95": [
+    0.9196,
+    0.9652
+  ],
+  "mAP50_95": 0.5165,
+  "mAP50_95_ci95": [
+    0.4639,
+    0.5557
+  ]
+}
