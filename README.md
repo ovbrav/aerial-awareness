@@ -4,6 +4,9 @@
 on the ground, and plans where three drones look next.** A person reviews every alarm, and the
 project never follows or identifies anyone.
 
+<p align="center"><img src="docs/demo.gif" width="360" alt="Raw night thermal footage, then the detector's view: each person found becomes a glowing node, then the headline scores"></p>
+<p align="center"><sub>Real night footage the detector never trained on (BIRDSAI, CDLA-Permissive). Full-quality video: <a href="docs/demo_video_pro.mp4">docs/demo_video_pro.mp4</a></sub></p>
+
 ### How well, on what data
 
 | Test | Person AP50 [95% interval] | What it means |
