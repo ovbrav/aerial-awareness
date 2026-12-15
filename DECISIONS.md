@@ -63,3 +63,33 @@ From the diagnosis above and the domain-gap research report (Dec 13):
   written here, with flight-level intervals, AP50 and AP25, recall at fixed false alarms, and
   recall by size. No reruns after looking. If the new model is worse, that is reported too.
 - Every results table keeps the HIT-UAV + BIRDSAI-only row so the effect of the added data shows.
+
+## 2026-12-14: choices made on MONET, written before the one AIResQ / WiSARD scoring run
+
+thermal_v2 (the frozen fix list above) finished 12 epochs. Person AP50 on the MONET stand-in
+(1,886 frames, 3,729 people), all three models, no AIResQ or WiSARD numbers looked at for v2:
+
+| Model | Full frame | Tiles 352 | Tiles 320 | Tiles 256 | Recall at 0.1 false boxes/frame (tiles 320) |
+|---|---|---|---|---|---|
+| thermal_v1 (HIT-UAV + BIRDSAI) | 0.267 | 0.307 | 0.319 | 0.308 | 0.271 |
+| hituav_only | 0.351 | 0.426 | **0.429** | 0.413 | **0.348** |
+| thermal_v2 (fix list) | 0.275 | 0.333 | 0.333 | 0.323 | 0.208 |
+
+On the official HIT-UAV split all three are level (0.947 / 0.951 / 0.948 full frame).
+
+Choices, fixed now:
+- **Tile size 320** (best or tied-best for every model; 256 is worse and slower).
+- **Flip test-time augmentation: off** (not run on MONET, so not used).
+- **Thresholds from MONET, tiles 320** (score at which MONET gives that many false boxes per frame):
+
+| Model | 0.5 false boxes/frame | 0.1 false boxes/frame |
+|---|---|---|
+| thermal_v1 | 0.0853 | 0.3572 |
+| hituav_only | 0.2216 | 0.5732 |
+| thermal_v2 | 0.3083 | 0.6399 |
+
+- **Deployed model: hituav_only**, because it is best on MONET. The fix list did not close the gap
+  on the stand-in: the added data and augmentation moved thermal_v2 only slightly above thermal_v1
+  and well below the HIT-UAV-only model. Reported as a negative result.
+- Next and last: score all three once on AIResQ and WiSARD, full frame and tiles 320, recall at the
+  thresholds above, AP50 and AP25, flight-level intervals. No reruns after looking.
