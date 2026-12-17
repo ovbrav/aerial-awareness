@@ -1,0 +1,19 @@
+{
+  "inputs": [
+    "results/thermal_v2/test_wisard.dets.json.gz"
+  ],
+  "classes": "person",
+  "images": 4833,
+  "clusters": 35,
+  "resamples": 1000,
+  "mAP50": 0.4873,
+  "mAP50_ci95": [
+    0.3774,
+    0.5744
+  ],
+  "mAP50_95": 0.1914,
+  "mAP50_95_ci95": [
+    0.1373,
+    0.2462
+  ]
+}

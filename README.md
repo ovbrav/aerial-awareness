@@ -12,14 +12,15 @@ project never follows or identifies anyone.
 | Test | Person AP50 [95% interval] | What it means |
 |---|---|---|
 | **HIT-UAV, whole capture days held out (3 folds)** | **0.842 [0.785, 0.880]** pooled; per fold 0.937 / 0.769 / 0.575 | The honest number: no test day was seen in training (HIT-UAV-only model per fold, 2,898 test frames, 264 flight clusters). It swings a lot with which days are held out. No published baseline exists |
-| **Real SAR missions, never trained on (AIResQ, 1,988 frames)** | 0.24 [0.08, 0.39]; 0.35 [0.19, 0.49] with 2x tiles | The gap that matters: at 1 false box per 10 frames only about 1 person in 5 is found. For scale: in the AIResQ paper, detectors trained on HIT-UAV scored 0.12 to 0.22 on this benchmark and the best one trained on any other public dataset 0.38 (a different protocol); trained on AIResQ itself, 0.55. At IoU 0.25, which forgives a 1-2 px box offset on 10 px people, ours is 0.42 |
-| **Forest, snow and night, never trained on (WiSARD, 4,833 frames)** | 0.39 [0.30, 0.48] | About 3 people in 10 found at 1 false box per 10 frames |
-| HIT-UAV official split (*optimistic*) | 0.947 [0.918, 0.965]; four classes 0.886 | Test frames come from the same flights as training frames. Published: YOLOv8-s 0.937 ([arXiv 2611.11735](https://arxiv.org/abs/2611.11735), Table XIII); the dataset paper's YOLOv4 89.88 % person, 84.75 % four classes ([arXiv 2204.03245](https://arxiv.org/abs/2204.03245), Table 4) |
+| **Real SAR missions, never trained on (AIResQ, 1,988 frames)** | **0.449 [0.350, 0.633]** (320 px tiles) | Final one-time score with settings frozen on a separate stand-in set beforehand. At 1 false box per 10 frames about 1 person in 4 is found (0.25). For scale: in the AIResQ paper, detectors trained on HIT-UAV scored 0.12 to 0.22 on this benchmark and the best one trained on any other public dataset 0.38 (a different protocol); trained on AIResQ itself, 0.55 |
+| **Forest, snow and night, never trained on (WiSARD, 4,833 frames)** | **0.362 [0.253, 0.487]** (320 px tiles) | Same frozen run. About 2 people in 10 found at 1 false box per 10 frames |
+| HIT-UAV official split (*optimistic*) | 0.951 [0.920, 0.965]; four classes 0.868 | Test frames come from the same flights as training frames. Published: YOLOv8-s 0.937 ([arXiv 2611.11735](https://arxiv.org/abs/2611.11735), Table XIII); the dataset paper's YOLOv4 89.88 % person, 84.75 % four classes ([arXiv 2204.03245](https://arxiv.org/abs/2204.03245), Table 4) |
 
-Main model `thermal_v1`. Intervals are 95 %, from resampling whole flights. On the official split at
-1 false box per 10 frames it finds 78 % of people per look, with 22 false alarms per km² of ground
-imaged. The models were trained on a campus and on savanna, so a big drop on real wilderness footage
-was expected; closing it is the next piece of work, not a claim.
+Deployed model `hituav_only` (picked on the MONET stand-in set before the rescue footage was scored;
+see [DECISIONS.md](DECISIONS.md)). Intervals are 95 %, from resampling whole flights. On the official
+split at 1 false box per 10 frames it finds 78 % of people per look, with 22 false alarms per km² of
+ground imaged. The models were trained on a campus and on savanna, so a big drop on real wilderness
+footage was expected; closing it is open work, not a claim.
 The diagnosis behind that sentence (two thirds of AIResQ's people are under 16 px; WiSARD's misses
 are oblique close-range views) and the fix list frozen before any rerun are in
 [DECISIONS.md](DECISIONS.md).
@@ -142,28 +143,39 @@ adsb.fi) forbid republishing, so fetch them yourself under their terms and do no
 python -m aerial.adsb_unusual            # writes web/flights/ and a 50-flag review sample
 ```
 
-## Results (filling in)
+## Final rescue-footage scoring (one run, no reruns)
 
-| Test | What it measures | Published baseline | This project |
+Settings (320 px tiles, no flip test-time augmentation, deployed model) were picked on the MONET
+stand-in set and committed in [DECISIONS.md](DECISIONS.md) before this run. Person AP50 [95 % interval
+from resampling whole flights]; recall at 0.1 false boxes per frame (threshold set on each test set).
+
+| Model | AIResQ (1,988 frames, 2,643 people) | WiSARD (4,833 frames, 5,533 people) | MONET stand-in (used to choose) |
 |---|---|---|---|
-| **HIT-UAV held out by capture day (3 folds pooled)** | The headline. Whole days held out, 95% interval from resampling whole flights | none published | pending |
-| HIT-UAV official test, persons only (*optimistic*) | Same split as published numbers; test frames share flights with training | YOLOv8-s 0.937 / 0.517 mAP50-95 (arXiv 2611.11735, Table XIII, 3 seeds); YOLOv4 89.88 % (HIT-UAV paper, arXiv 2204.03245, Table 4) | mixed model `core_v1`: 0.953 / 0.516; main model pending |
-| HIT-UAV official test, four classes (*optimistic*) | Person, car, bicycle, other vehicle | YOLOv4 84.75 % mAP50 (HIT-UAV paper, Table 4) | `core_v1`: 0.883; main model pending |
-| Thermal test, near-copies of training removed | Honest generalisation | n/a | pending |
-| BIRDSAI humans, model trained on HIT-UAV only | Outside data: another country, camera and altitude | n/a | pending |
-| BIRDSAI videos, raw vs persistence-confirmed | False alarms per 1,000 frames | n/a | pending |
-| BIRDSAI animals called "person" | The search-and-rescue failure that matters | n/a | pending |
-| Demo clip (BIRDSAI 371, 400 frames, 8 people) | Alarms an operator sees | n/a | 2 alarm areas, 8 of 8 people found within 5 s (interim model, epoch 17) |
+| **`hituav_only` (deployed)** | **0.449 [0.350, 0.633]**, recall 0.25 | 0.362 [0.253, 0.487], recall 0.20 | **0.429** |
+| `thermal_v1` (HIT-UAV + BIRDSAI) | 0.342 [0.179, 0.471], recall 0.18 | 0.387 [0.289, 0.477], recall 0.27 | 0.319 |
+| `thermal_v2` (frozen fix list: more thermal data, tiles, augmentation) | 0.419 [0.269, 0.693], recall 0.25 | 0.454 [0.352, 0.531], recall 0.30 | 0.333 |
 
-The mixed validation mAP while training averages thermal and colour traffic data, so it is not comparable with any published number; every result above is scored per dataset.
+What this says, plainly:
+- **The fix list was a negative result on the set used to choose.** thermal_v2 barely moved past
+  thermal_v1 on MONET and stayed well below the HIT-UAV-only model, so `hituav_only` was kept.
+- **On the real rescue footage the picture is mixed.** `hituav_only` is best on AIResQ; thermal_v2 is
+  best on WiSARD (0.454 tiled, 0.487 full frame). The intervals overlap heavily, so no model is
+  clearly better there, and the choice is not changed after looking.
+- All three are level on the HIT-UAV official split (about 0.95).
+
+Every other number (date folds, official split, BIRDSAI false alarms and persistence, detection per
+look by altitude and size, false alarms per km²) is in [results/HEADLINE.md](results/HEADLINE.md) and
+the JSON files under `results/`. Demo clip (BIRDSAI 371, 400 frames, 8 people): 2 alarm areas, 8 of 8
+people found within 5 s.
 
 ## Models
 
 | Model | Data | License of the weights |
 |---|---|---|
-| `thermal_v1` (headline) | HIT-UAV + every 10th BIRDSAI frame, thermal only, 896 px | Any use, with dataset credit |
+| `hituav_only` (deployed) | HIT-UAV | Any use, with dataset credit |
+| `thermal_v1` | HIT-UAV + every 10th BIRDSAI frame, thermal only, 896 px | Any use, with dataset credit |
+| `thermal_v2` | thermal_v1 data + RGBTDronePerson thermal + BIRDSAI simulated, tiles, augmentation | Any use, with dataset credit |
 | `hituav_fold{A,B,C}` | HIT-UAV minus the held-out days | Any use; exist for the honest score |
-| `hituav_only` | HIT-UAV | Any use; exists for the outside test |
 | `core_v1` | + VisDrone (traffic, colour) | Non-commercial only |
 
 All sources, licenses and split rules: [DATASETS.md](DATASETS.md).

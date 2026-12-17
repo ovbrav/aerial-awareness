@@ -10,7 +10,11 @@ tags: [thermal, search-and-rescue, drone, person-detection]
 
 # Thermal person detector for drone search and rescue (`thermal_v1`)
 
-The main model of this project. It finds people, animals and vehicles in thermal (long-wave infrared)
+> **Update 2026-12-14:** the deployed model is now `hituav_only` (HIT-UAV training data only),
+> chosen on the MONET stand-in set before the rescue-footage tests. This card documents `thermal_v1`,
+> which is kept for comparison. Final scores for all models are in the README.
+
+The first main model of this project. It finds people, animals and vehicles in thermal (long-wave infrared)
 drone images so that a search team can check a short list of places instead of hours of video.
 
 ## Intended use
@@ -53,9 +57,10 @@ Reported in `results/HEADLINE.md`, built by `python -m aerial.report`:
    four-class mAP50 (arXiv 2204.03245, Table 4).
 3. **Search-and-rescue numbers:** detection per look by altitude, person size and day/night; false
    alarms per km² of imaged ground; animals called "person".
-4. **Not yet tested:** real wilderness footage under canopy. Zero-shot tests on AIResQ (real SAR
-   missions, CC BY 4.0) and WiSARD (Washington forests) are planned. Until then, do not assume the
-   numbers above hold in forest, snow or fog.
+4. **Real rescue footage, never trained on (one frozen run):** person AP50 with 320 px tiles,
+   AIResQ 0.342 [0.179, 0.471] and WiSARD 0.387 [0.289, 0.477] for this model; the deployed
+   `hituav_only` scores 0.449 and 0.362. Expect a large drop from the HIT-UAV numbers in forest,
+   snow or fog.
 
 ## Known limits
 
