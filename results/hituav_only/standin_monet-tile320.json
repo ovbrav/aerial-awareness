@@ -1,0 +1,76 @@
+{
+  "weights": "/Users/ai/datasets/aerial-awareness/models/hituav_only-rfdetr-large.pth",
+  "split": "standin_monet",
+  "images": 1886,
+  "tile": 320,
+  "seconds_per_image": 0.2493,
+  "all_classes": {
+    "mAP50_95": 0.2248,
+    "mAP50": 0.429
+  },
+  "per_class": {
+    "person": {
+      "mAP50_95": 0.2248,
+      "mAP50": 0.429
+    }
+  },
+  "per_source": {
+    "standin": {
+      "all": {
+        "mAP50_95": 0.2248,
+        "mAP50": 0.429
+      },
+      "person": {
+        "mAP50_95": 0.2248,
+        "mAP50": 0.429
+      }
+    }
+  },
+  "person": {
+    "mAP50_95": 0.2248,
+    "mAP50": 0.429
+  },
+  "person_field_metrics": {
+    "people_in_test": 3729,
+    "operating_points": [
+      {
+        "false_alarms_per_image": 0.5,
+        "threshold": 0.2216,
+        "recall": 0.4264,
+        "precision": 0.6277,
+        "recall_tiny_lt16px": 0.3371,
+        "recall_small_16_32px": 0.575
+      },
+      {
+        "false_alarms_per_image": 0.1,
+        "threshold": 0.5732,
+        "recall": 0.3481,
+        "precision": 0.8735,
+        "recall_tiny_lt16px": 0.2482,
+        "recall_small_16_32px": 0.5143
+      },
+      {
+        "false_alarms_per_image": 0.05,
+        "threshold": 0.7686,
+        "recall": 0.2556,
+        "precision": 0.9102,
+        "recall_tiny_lt16px": 0.1507,
+        "recall_small_16_32px": 0.43
+      },
+      {
+        "false_alarms_per_image": 0.01,
+        "threshold": 0.8197,
+        "recall": 0.1413,
+        "precision": 0.967,
+        "recall_tiny_lt16px": 0.0511,
+        "recall_small_16_32px": 0.2914
+      }
+    ]
+  },
+  "animal_called_person": {
+    "animals": 0,
+    "called_person": 0,
+    "rate": null,
+    "threshold": 0.5732
+  }
+}
