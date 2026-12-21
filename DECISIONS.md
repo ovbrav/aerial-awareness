@@ -93,3 +93,24 @@ Choices, fixed now:
   and well below the HIT-UAV-only model. Reported as a negative result.
 - Next and last: score all three once on AIResQ and WiSARD, full frame and tiles 320, recall at the
   thresholds above, AP50 and AP25, flight-level intervals. No reruns after looking.
+
+## 2026-12-21: search-operations metrics (written before they are computed)
+
+Run on saved and new detections, no training and no threshold picking:
+
+- **Model and settings, frozen**: the deployed hituav_only settings, tiles 320, thresholds 0.5732
+  (0.1 false boxes per frame on MONET) and 0.2216 (0.5 per frame), both found on MONET for
+  hituav_only.
+- **Date folds A/B/C**: scored with the three fold models (same recipe, each trained without its
+  test days), because hituav_only was trained on every HIT-UAV day. The thresholds come from
+  hituav_only and are not re-tuned per fold. AIResQ and WiSARD are scored with hituav_only.
+- **Metrics**: false alarms per km² of imaged ground, false alarms per frame, false alarms per true
+  find (the main number), and review seconds per true find = false alarms per find x a fixed review
+  time per alarm. **Assumption: 10 s of review per alarm** (also reported at 5 s and 20 s). A false
+  alarm is a person box at or above the threshold with IoU < 0.5 to every unmatched person label.
+- **Ground footprint**: from per-image altitude and camera angle with the camera's thermal field of
+  view, ground beyond 1 km slant range not counted. HIT-UAV: file name, DJI Zenmuse XT2 25 x 20
+  degrees. AIResQ: DJI RelativeAltitude and GimbalPitch from each image, field of view per camera
+  model from DJI's published thermal specs. WiSARD has no altitude, so per-frame rates only.
+- **Intervals**: bootstrap 95% by whole flight or sequence (aerial.bootstrap clusters; AIResQ frames
+  without a time in the name are grouped by camera and capture hour from the image metadata).
