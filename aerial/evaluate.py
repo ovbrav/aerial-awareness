@@ -23,13 +23,14 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import time
 from pathlib import Path
 
 import numpy as np
 from PIL import Image
 
-ROOT = Path.home() / "datasets/aerial-awareness"
+ROOT = Path(os.environ.get("AA_DATA", Path.home() / "datasets/aerial-awareness"))
 FA_RATES = (0.5, 0.1, 0.05, 0.01)  # false person boxes per image
 
 

@@ -6,8 +6,8 @@
 set -u
 NAME=$1; DATA=$2
 ROOT=$HOME/datasets/aerial-awareness
-REPO="$HOME/Library/Mobile Documents/com~apple~CloudDocs/drone test /aerial-awareness"
-PY="$HOME/Library/Mobile Documents/com~apple~CloudDocs/drone test /drone-detector/.venv-rfdetr/bin/python"
+REPO=${REPO:?set REPO to your clone of this repository}
+PY=${PY:-python3}   # a Python with requirements.txt installed
 LOG=$ROOT/_logs/supervise_$NAME.log
 TLOG=$ROOT/_logs/train_$NAME.log
 RUN=$ROOT/runs/$NAME

@@ -4,8 +4,8 @@
 # out-of-memory error. Log: ~/datasets/aerial-awareness/_logs/autostart.log
 set -u
 ROOT=$HOME/datasets/aerial-awareness
-REPO="$HOME/Library/Mobile Documents/com~apple~CloudDocs/drone test /aerial-awareness"
-PY="$HOME/Library/Mobile Documents/com~apple~CloudDocs/drone test /drone-detector/.venv-rfdetr/bin/python"
+REPO=${REPO:?set REPO to your clone of this repository}
+PY=${PY:-python3}   # a Python with requirements.txt installed
 LOG=$ROOT/_logs/autostart.log
 TLOG=$ROOT/_logs/train_core_v1.log
 log() { print -r -- "$(date '+%F %T') $*" >> $LOG; }

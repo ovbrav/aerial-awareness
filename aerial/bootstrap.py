@@ -23,12 +23,13 @@ import contextlib
 import gzip
 import io
 import json
+import os
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
 
-ROOT = Path.home() / "datasets/aerial-awareness"
+ROOT = Path(os.environ.get("AA_DATA", Path.home() / "datasets/aerial-awareness"))
 
 
 def hit_dates():

@@ -36,6 +36,7 @@ import argparse
 import csv
 import gzip
 import json
+import os
 import math
 import random
 from collections import Counter, defaultdict
@@ -45,7 +46,7 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path.home() / "datasets/aerial-awareness"
+ROOT = Path(os.environ.get("AA_DATA", Path.home() / "datasets/aerial-awareness"))
 DAY = ROOT / "raw/adsb/data"
 REPO = Path(__file__).resolve().parents[1]
 

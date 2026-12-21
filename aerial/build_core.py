@@ -31,7 +31,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-ROOT = Path.home() / "datasets/aerial-awareness"
+ROOT = Path(os.environ.get("AA_DATA", Path.home() / "datasets/aerial-awareness"))
 RAW = ROOT / "raw"
 CLASSES = ["person", "bicycle", "motorcycle", "car", "van", "truck", "bus", "other_vehicle", "animal"]
 CID = {n: i for i, n in enumerate(CLASSES)}

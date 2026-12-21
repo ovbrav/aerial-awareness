@@ -2,7 +2,7 @@
 
 Every dataset this project trains or tests on, where it comes from, and what its license allows.
 Raw data lives outside this repo (`~/datasets/aerial-awareness/raw/`) and is never committed.
-`scripts/download.sh` fetches everything below that is marked "downloaded", records a SHA-256 for
+`scripts/download.sh all` fetches everything below that is marked "downloaded", records a SHA-256 for
 each file, and can be re-run safely.
 
 ## License tiers

@@ -19,6 +19,7 @@ negatives) get added to "background" once the thermal model has finished trainin
 from __future__ import annotations
 
 import json
+import os
 import random
 import sys
 from pathlib import Path
@@ -26,7 +27,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-ROOT = Path.home() / "datasets/aerial-awareness"
+ROOT = Path(os.environ.get("AA_DATA", Path.home() / "datasets/aerial-awareness"))
 DATA = ROOT / "coco/core_v1_tierA"
 OUT = ROOT / "crops/v1"
 REPO = Path(__file__).resolve().parents[2]

@@ -2,7 +2,7 @@
 
 Runs in the tracking environment (Roboflow `trackers`, Apache-2.0; not the AGPL Ultralytics tracker):
 
-    ~/datasets/aerial-awareness/.venv-track/bin/python -m aerial.alarms web/missions/<name>
+    python -m aerial.alarms web/missions/<name>
 
 It reads mission.json (written by aerial.replay), re-tracks the person detections, and writes back
 track ids, confirmed flags, alarms and clue areas, plus a scorecard against the hand labels.

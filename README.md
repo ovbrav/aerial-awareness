@@ -45,9 +45,14 @@ ground imaged, animals called "person") are built by `python -m aerial.report` i
 
 ### Reproduce
 
+Python 3.12 or newer. The scripts use zsh (built into macOS; on Ubuntu `sudo apt-get install zsh unzip`).
+
 ```bash
+git clone https://github.com/ovbrav/aerial-awareness && cd aerial-awareness
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt  # or requirements-ci.txt, which is enough for `check`
 scripts/reproduce.sh check       # tests (also run in CI)
-scripts/reproduce.sh data        # download and build the datasets
+scripts/reproduce.sh data        # download (~6 GB) and build the datasets in ~/datasets/aerial-awareness (AA_DATA= to move)
 scripts/reproduce.sh headline    # train and score the date-held-out folds, then write results/HEADLINE.md
 ```
 
@@ -83,11 +88,11 @@ searching. Crowd views show dots only.
 ## Multi-drone search demo
 
 ```bash
-PY=~/datasets/aerial-awareness/.venv-track/bin/python
-$PY -m aerial.search.prior                       # ring check against the published Koester radii
-$PY -m aerial.search.benchmark --runs 50         # planner race -> web/search/planner_race.png
-$PY -m aerial.search.run_demo --drones 3 --planner greedy   # one search -> web/search (review-queue map)
-$PY -m pytest tests                              # georeferencing: under 2 m at 3 altitudes, 2 pitches
+# same environment as above; runs on a laptop CPU, no dataset or model needed
+python -m aerial.search.prior                       # ring check against the published Koester radii
+python -m aerial.search.benchmark --runs 50         # planner race, about 25 min -> web/search/planner_race.png
+python -m aerial.search.run_demo --drones 3 --planner greedy   # one search -> web/search (review-queue map)
+python -m pytest tests                              # georeferencing: under 2 m at 3 altitudes, 2 pitches
 ```
 
 - **Prior:** a log-normal fitted to Koester's temperate-mountain rings (25/50/75/95 % of finds within
@@ -146,6 +151,7 @@ tracks are not in this repository. Other ADS-B sources (OpenSky, ADS-B Exchange,
 adsb.fi) forbid republishing, so fetch them yourself under their terms and do not commit outputs.
 
 ```bash
+zsh scripts/download.sh all              # includes the ADS-B day (~4 GB of ~53 GB extra)
 python -m aerial.adsb_unusual            # writes web/flights/ and a 50-flag review sample
 ```
 
@@ -188,6 +194,9 @@ people found within 5 s.
 All sources, licenses and split rules: [DATASETS.md](DATASETS.md).
 
 ## Reproduce
+
+The trained weights are not published yet, so `MODEL.pth` below is a model you train yourself; the alarm step
+runs from the committed demo mission without one.
 
 ```bash
 python -m aerial.build_core            # merge datasets, leak-check test sets

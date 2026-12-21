@@ -11,7 +11,8 @@
 # eval about 15 min. Outputs: results/<model>/*.json, results/folds/pooled.bootstrap.json, results/HEADLINE.md
 set -eu
 ROOT=${AA_DATA:-$HOME/datasets/aerial-awareness}
-PY=${PY:-python}
+PY=${PY:-python3}
+export AA_DATA=$ROOT
 THERMAL=(--resolution 896 --batch 2 --grad-accum 8 --epochs 60 --patience 10 --scheduler cosine
          --multi-scale off --skip-best 2 --clear-cache-every 200)
 
@@ -20,7 +21,8 @@ case $step in
   check)
     $PY -m pytest -q tests ;;
   data)
-    zsh scripts/download.sh
+    zsh scripts/download.sh core
+    mkdir -p $ROOT/weights   # the first training downloads the public RF-DETR checkpoint here
     $PY -m aerial.build_core
     $PY -m aerial.add_official_tests
     $PY -m aerial.build_thermal ;;

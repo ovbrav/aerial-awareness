@@ -1,10 +1,13 @@
 #!/bin/zsh
 # Aerial awareness platform: data pull, phase 1.
+#   zsh scripts/download.sh          # what the headline numbers need: HIT-UAV, BIRDSAI real, VisDrone (~6 GB)
+#   zsh scripts/download.sh all      # also CaBuAr, one day of ADS-B and BIRDSAI simulated (~53 GB more)
 # Runs at background priority (taskpolicy -b) with a bandwidth cap so it does not
 # starve the RF-DETR retrain running on the same Mac. Safe to re-run: each step
 # resumes or skips when its ".done" marker exists.
 set -u
-ROOT=$HOME/datasets/aerial-awareness
+ROOT=${AA_DATA:-$HOME/datasets/aerial-awareness}
+what=${1:-core}
 RAW=$ROOT/raw
 LOG=$ROOT/_logs/download.log
 RATE=${RATE:-40M}          # per-transfer cap, bytes/s
@@ -17,11 +20,11 @@ fetch() {  # fetch <dir> <url> [expected_bytes]
   mkdir -p $dir/_dl
   if [[ -f $f.ok ]]; then log "skip $1 ${url:t}"; return 0; fi
   log "get  $1 ${url:t}"
-  for i in 1 2 3 4 5; do
+  [[ -n $want && -f $f && $(wc -c < $f | tr -d " ") == $want ]] || for i in 1 2 3 4 5; do
     curl -L --fail -sS -C - --limit-rate $RATE --retry 5 --retry-delay 10 -o $f $url && break
     log "retry $i ${url:t}"; sleep $((i*20))
   done
-  if [[ -n $want ]] && [[ $(stat -f %z $f) != $want ]]; then log "FAIL size ${url:t}"; return 1; fi
+  if [[ -n $want ]] && [[ $(wc -c < $f | tr -d " ") != $want ]]; then log "FAIL size ${url:t}"; return 1; fi
   shasum -a 256 $f | tee -a $dir/_dl/SHA256SUMS >/dev/null
   touch $f.ok; log "ok   $1 ${url:t} $(du -h $f | cut -f1)"
 }
@@ -51,6 +54,8 @@ U=https://github.com/ultralytics/assets/releases/download/v0.0.0
 fetch visdrone $U/VisDrone2019-DET-train.zip 1549875511 && unzip_to visdrone VisDrone2019-DET-train.zip
 fetch visdrone $U/VisDrone2019-DET-val.zip 81638851 && unzip_to visdrone VisDrone2019-DET-val.zip
 fetch visdrone $U/VisDrone2019-DET-test-dev.zip 311251787 && unzip_to visdrone VisDrone2019-DET-test-dev.zip
+
+if [[ $what != all ]]; then log "CORE DONE"; exit 0; fi
 
 # 4. CaBuAr: Sentinel-2 wildfire burn scars, pre/post (CDLA-Permissive 2.0). Patched subset only.
 H=https://huggingface.co/datasets/DarthReca/california_burned_areas/resolve/main

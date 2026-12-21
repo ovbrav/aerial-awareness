@@ -5,8 +5,8 @@
 # Each training step resumes if its run folder already has checkpoints. Log: _logs/queue.log
 set -u
 ROOT=$HOME/datasets/aerial-awareness
-REPO="$HOME/Library/Mobile Documents/com~apple~CloudDocs/drone test /aerial-awareness"
-PY="$HOME/Library/Mobile Documents/com~apple~CloudDocs/drone test /drone-detector/.venv-rfdetr/bin/python"
+REPO=${REPO:?set REPO to your clone of this repository}
+PY=${PY:-python3}   # a Python with requirements.txt installed
 LOG=$ROOT/_logs/queue.log
 log() { print -r -- "$(date '+%F %T') $*" >> $LOG; }
 cd "$REPO" || exit 1

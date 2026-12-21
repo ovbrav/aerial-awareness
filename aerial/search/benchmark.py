@@ -1,7 +1,7 @@
 """Race the planners: N random searches each (new landscape, new lost person every search), same
 seeds for every planner, then plot probability found and people found against minutes.
 
-    ~/datasets/aerial-awareness/.venv-track/bin/python -m aerial.search.benchmark --runs 50
+    python -m aerial.search.benchmark --runs 50
 
 Writes results/search/benchmark.json and web/search/planner_race.png, plus the prior heat map.
 Time-discounted score follows SAREnv: sum of probability found each minute x exp(-lambda t), with

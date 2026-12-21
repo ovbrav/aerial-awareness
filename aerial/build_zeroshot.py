@@ -16,11 +16,12 @@ Uses the same class list as the trained models, so `aerial.evaluate --data coco/
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 from PIL import Image
 
-ROOT = Path.home() / "datasets/aerial-awareness"
+ROOT = Path(os.environ.get("AA_DATA", Path.home() / "datasets/aerial-awareness"))
 CLASSES = ["person", "bicycle", "motorcycle", "car", "van", "truck", "bus", "other_vehicle", "animal"]
 
 

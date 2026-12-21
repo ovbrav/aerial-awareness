@@ -1,6 +1,6 @@
 """One multi-drone search, end to end, written out for the web review-queue map (web/search/index.html).
 
-    ~/datasets/aerial-awareness/.venv-track/bin/python -m aerial.search.run_demo --drones 3 --planner greedy
+    python -m aerial.search.run_demo --drones 3 --planner greedy
 
 Pipeline: Koester prior -> drones search the shared map -> detections in map metres -> DBSCAN fusion
 -> two-look confirmation with revisits -> a review queue of places for a person to Confirm, Dismiss
