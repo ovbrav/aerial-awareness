@@ -12,11 +12,17 @@ project never follows or identifies anyone.
 | Test | Person AP50 [95% interval] | What it means |
 |---|---|---|
 | **HIT-UAV, whole capture days held out (3 folds)** | **0.842 [0.785, 0.880]** pooled; per fold 0.937 / 0.769 / 0.575 | The honest number: no test day was seen in training (HIT-UAV-only model per fold, 2,898 test frames, 264 flight clusters). It swings a lot with which days are held out. No published baseline exists |
-| **Real SAR missions, never trained on (AIResQ, 1,988 frames)** | **0.449 [0.350, 0.633]** (320 px tiles); 0.310 on whole frames | Final one-time score with settings frozen on a separate stand-in set beforehand. Tiling is a test-time choice; the whole-frame score (0.310, same model, scored 12-13 before the frozen run) is the closer match to the AIResQ paper's protocol, which resizes frames to 640x512. At 1 false box per 10 frames about 1 person in 4 is found (0.25). For scale: in the AIResQ paper, detectors trained on HIT-UAV scored 0.12 to 0.22 on this benchmark and the best one trained on any other public dataset 0.38 (a different protocol); trained on AIResQ itself, 0.55 |
-| **Forest, snow and night, never trained on (WiSARD, 4,833 frames)** | **0.362 [0.253, 0.487]** (320 px tiles); 0.427 on whole frames | Same frozen run (tiles were chosen on the stand-in set and hurt here; the whole-frame score is from the earlier 12-13 evaluation of the same model). No published zero-shot baseline exists, so treat this as a stress test. About 2 people in 10 found at 1 false box per 10 frames |
+| **Real SAR missions, never trained on (AIResQ, 1,988 frames)** | **0.449 [0.350, 0.633]** (320 px tiles); 0.310 on whole frames | Settings frozen on a separate stand-in set before this run, but not a blind test: see the note below the table. Tiling is a test-time choice; the whole-frame score (0.310, same model, scored 12-13 before the frozen run) is the closer match to the AIResQ paper's protocol, which resizes frames to 640x512. At 1 false box per 10 frames about 1 person in 4 is found (0.25). For scale: in the AIResQ paper, detectors trained on HIT-UAV scored 0.12 to 0.22 on this benchmark and the best one trained on any other public dataset 0.38 (a different protocol); trained on AIResQ itself, 0.55 |
+| **Forest, snow and night, never trained on (WiSARD, 4,833 frames)** | **0.362 [0.253, 0.487]** (320 px tiles); 0.427 on whole frames | Same frozen run (tiles were chosen on the stand-in set and hurt here; the whole-frame score is from the earlier 12-13 evaluation of the same model). No published baseline without WiSARD training exists, so treat this as a stress test. About 2 people in 10 found at 1 false box per 10 frames |
 | HIT-UAV official split (*optimistic*) | 0.951 [0.920, 0.965]; four classes 0.868 | Test frames come from the same flights as training frames. The deployed model was trained on HIT-UAV only (from the public RF-DETR checkpoint), the same data as the published numbers, but the random split leaks near-duplicate frames, so the day-held-out 0.842 is the headline. Published: YOLOv8-s 0.937 ([arXiv 2611.11735](https://arxiv.org/abs/2611.11735), Table XIII); the dataset paper's YOLOv4 89.88 % person, 84.75 % four classes ([arXiv 2204.03245](https://arxiv.org/abs/2204.03245), Table 4) |
 
-Deployed model `hituav_only` (picked on the MONET stand-in set before the rescue footage was scored;
+**Not a blind test.** The rescue-footage rows are one run with the model and tile size chosen on MONET and committed
+first. But this same model had already been scored on both rescue sets on 2026-12-13, a day before that choice (AIResQ
+0.310 on whole frames and 0.447 with 352 px tiles), so those scores had been seen. MONET decided the choice, and the
+final numbers differ little from the earlier ones, but treat them as a careful stress test, not as unseen data. No
+rescue-footage frame was ever used for training.
+
+Deployed model `hituav_only` (picked on the MONET stand-in set before the final rescue-footage run;
 see [DECISIONS.md](DECISIONS.md)). Intervals are 95 %, from resampling whole flights. On the official
 split at 1 false box per 10 frames it finds 78 % of people per look, with 22 false alarms per km² of
 ground imaged. The models were trained on a campus and on savanna, so a big drop on real wilderness
@@ -143,10 +149,11 @@ adsb.fi) forbid republishing, so fetch them yourself under their terms and do no
 python -m aerial.adsb_unusual            # writes web/flights/ and a 50-flag review sample
 ```
 
-## Final rescue-footage scoring (one run, no reruns)
+## Final rescue-footage scoring (one frozen run)
 
 Settings (320 px tiles, no flip test-time augmentation, deployed model) were picked on the MONET
-stand-in set and committed in [DECISIONS.md](DECISIONS.md) before this run. Person AP50 [95 % interval
+stand-in set and committed in [DECISIONS.md](DECISIONS.md) before this run. Earlier 12-13 scores of `hituav_only` and
+`thermal_v1` on these sets had already been seen (note at the top). Person AP50 [95 % interval
 from resampling whole flights]; recall at 0.1 false boxes per frame (threshold set on each test set).
 
 | Model | AIResQ (1,988 frames, 2,643 people) | WiSARD (4,833 frames, 5,533 people) | MONET stand-in (used to choose) |
@@ -173,8 +180,8 @@ people found within 5 s.
 | Model | Data | License of the weights |
 |---|---|---|
 | `hituav_only` (deployed) | HIT-UAV | Any use, with dataset credit |
-| `thermal_v1` | HIT-UAV + every 10th BIRDSAI frame, thermal only, 896 px | Any use, with dataset credit |
-| `thermal_v2` | thermal_v1 data + RGBTDronePerson thermal + BIRDSAI simulated, tiles, augmentation | Any use, with dataset credit |
+| `thermal_v1` | HIT-UAV + every 10th BIRDSAI frame, thermal only, 896 px; fine-tuned from `core_v1` | Non-commercial only (starts from VisDrone-trained weights) |
+| `thermal_v2` | thermal_v1 data + RGBTDronePerson thermal + BIRDSAI simulated, tiles, augmentation; fine-tuned from `thermal_v1` | Non-commercial only (same reason) |
 | `hituav_fold{A,B,C}` | HIT-UAV minus the held-out days | Any use; exist for the honest score |
 | `core_v1` | + VisDrone (traffic, colour) | Non-commercial only |
 

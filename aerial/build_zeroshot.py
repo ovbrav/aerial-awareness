@@ -1,4 +1,4 @@
-"""Outside test sets the models never train on: real search-and-rescue footage, scored zero-shot.
+"""Outside test sets the models never train on: real search-and-rescue footage.
 
     python -m aerial.build_zeroshot          # writes coco/zeroshot/test_airesq (and test_wisard when present)
 

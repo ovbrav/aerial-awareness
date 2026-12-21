@@ -149,7 +149,9 @@ def main(argv=None):
         res = {"inputs": [str(p) for p in paths], "classes": a.classes, "images": len(images), "clusters": len(clusters),
                "resamples": a.n, "mAP50": round(point[0], 4), "mAP50_ci95": [round(lo[0], 4), round(hi[0], 4)],
                "mAP50_95": round(point[1], 4), "mAP50_95_ci95": [round(lo[1], 4), round(hi[1], 4)]}
-        out = a.out or (paths[0].parent / "pooled.bootstrap.json") if a.pool else paths[0].with_name(paths[0].name.replace(".dets.json.gz", ".bootstrap.json"))
+        default = (paths[0].parent / "pooled.bootstrap.json" if a.pool
+                   else paths[0].with_name(paths[0].name.replace(".dets.json.gz", ".bootstrap.json")))
+        out = a.out or default
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps(res, indent=2) + "\n")
         print(json.dumps(res))

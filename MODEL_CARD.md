@@ -1,21 +1,17 @@
 ---
-license: other  # research use until the HIT-UAV-only fold weights are released; code is MIT
+license: other  # deployed weights: any use with HIT-UAV credit; thermal_v1 and thermal_v2: non-commercial; code: MIT
 base_model: RF-DETR Large (Roboflow, Apache-2.0)
 datasets:
   - HIT-UAV (Zenodo record, "Other (Open)"; description adds CC0)
-  - BIRDSAI (CDLA-Permissive 1.0)
 pipeline_tag: object-detection
 tags: [thermal, search-and-rescue, drone, person-detection]
 ---
 
-# Thermal person detector for drone search and rescue (`thermal_v1`)
+# Thermal person detector for drone search and rescue (`hituav_only`)
 
-> **Update 2026-12-14:** the deployed model is now `hituav_only` (HIT-UAV training data only),
-> chosen on the MONET stand-in set before the rescue-footage tests. This card documents `thermal_v1`,
-> which is kept for comparison. Final scores for all models are in the README.
-
-The first main model of this project. It finds people, animals and vehicles in thermal (long-wave infrared)
-drone images so that a search team can check a short list of places instead of hours of video.
+The deployed model of this project. It finds people and vehicles in thermal (long-wave infrared) drone images so that
+a search team can check a short list of places instead of hours of video. It was chosen on the MONET stand-in set on
+2026-12-14. Two earlier models, `thermal_v1` and `thermal_v2`, are kept for comparison and described below.
 
 ## Intended use
 
@@ -37,13 +33,13 @@ drone images so that a search team can check a short list of places instead of h
 | Data | What | License | Used for |
 |---|---|---|---|
 | HIT-UAV | 2,898 thermal images from 60-130 m over a university campus, persons and vehicles | Zenodo "Other (Open)", description adds CC0 | training (official train split) and testing |
-| BIRDSAI | thermal video from African conservation flights, humans and animals | CDLA-Permissive 1.0 | training (every 10th training frame) and testing |
 
-Fine-tuned from this project's mixed model `core_v1`, whose training also included VisDrone (colour
-traffic images, CC BY-NC-SA 3.0). Because of that the released thermal weights are marked
-**research use** until the date-fold models (trained from the public RF-DETR checkpoint on HIT-UAV
-only, no VisDrone) are published; those carry no non-commercial question. The mixed `core_v1` model
-is a documented experiment and is not released as a main model.
+Fine-tuned from the public RF-DETR Large checkpoint at 896 px. No other drone data was used.
+
+**Comparison models.** `thermal_v1` adds every 10th BIRDSAI training frame (CDLA-Permissive 1.0) and was fine-tuned
+from this project's mixed model `core_v1`, whose training included VisDrone (colour traffic images, research and
+non-commercial use). `thermal_v2` was fine-tuned from `thermal_v1`. Both therefore carry VisDrone's **non-commercial**
+limit. The deployed model does not.
 
 ## Evaluation
 
@@ -57,14 +53,13 @@ Reported in `results/HEADLINE.md`, built by `python -m aerial.report`:
    four-class mAP50 (arXiv 2204.03245, Table 4).
 3. **Search-and-rescue numbers:** detection per look by altitude, person size and day/night; false
    alarms per km² of imaged ground; animals called "person".
-4. **Real rescue footage, never trained on (one frozen run):** person AP50 with 320 px tiles,
-   AIResQ 0.342 [0.179, 0.471] and WiSARD 0.387 [0.289, 0.477] for this model; the deployed
-   `hituav_only` scores 0.449 and 0.362. Expect a large drop from the HIT-UAV numbers in forest,
-   snow or fog.
+4. **Real rescue footage, never trained on:** person AP50 with 320 px tiles, AIResQ 0.449 [0.350, 0.633] and WiSARD
+   0.362 [0.253, 0.487]; on whole frames 0.310 and 0.427. Settings were frozen before the final run, but earlier scores
+   on both sets had been seen (see the README note), so this is a stress test, not a blind test.
 
 ## Known limits
 
-- Trained on campus and savanna scenes; canopy, thermal crossover (ground as warm as a person around
+- Trained on scenes from one university campus; canopy, thermal crossover (ground as warm as a person around
   dusk and dawn) and hot rocks are the expected failures.
 - People under about 10 pixels tall are found much less often; fly lower or use the tiled mode.
 - Results are per frame. In the field, the alarm layer's several-look rule changes both misses and
@@ -77,7 +72,7 @@ Reported in `results/HEADLINE.md`, built by `python -m aerial.report`:
 | This repository's code | MIT (LICENSE) |
 | RF-DETR Large (base model) | Apache-2.0 (Nano to Large only; other sizes use a different license and are not used) |
 | Roboflow `trackers` (BoT-SORT) | Apache-2.0. Ultralytics (AGPL-3.0) is not used |
-| HIT-UAV / BIRDSAI | see Training data |
+| HIT-UAV | see Training data |
 | adsb.lol flight data (separate flight layer) | ODbL 1.0 |
 
 ## Export and dual use
@@ -89,5 +84,5 @@ intended use is search and rescue; the out-of-scope list above is part of the re
 
 ## Citation
 
-Please cite HIT-UAV (Suo et al., Scientific Data 2023), BIRDSAI (Bondi et al., WACV 2020) and RF-DETR
+Please cite HIT-UAV (Suo et al., Scientific Data 2023) and RF-DETR
 (Roboflow) alongside this repository.
