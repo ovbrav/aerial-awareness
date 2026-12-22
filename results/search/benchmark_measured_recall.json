@@ -1,0 +1,553 @@
+{
+ "setup": {
+  "runs": 50,
+  "minutes": 120,
+  "drones": 3,
+  "terrain_power": 1.0,
+  "everything else": "as results/search/benchmark.json",
+  "rates_from": "results/sar_ops_metrics.json, 0.1 false boxes/frame on MONET"
+ },
+ "caveat": "Same worlds, seeds, planners and settings as aerial/search/benchmark.py (50 runs, 120 minutes, 3 drones); only the recall passed to run_search changes. Rates come from results/sar_ops_metrics.json at the deployed setting (0.1 false boxes per frame on MONET), with their 95% interval ends; 0.8 is kept as the reference row.",
+ "rows": {
+  "assumed 0.8 (reference, as in benchmark.json)": {
+   "recall_per_look": 0.8,
+   "lawnmower": {
+    "pos_at_min": {
+     "15": 0.059,
+     "30": 0.124,
+     "60": 0.225,
+     "90": 0.302,
+     "120": 0.357
+    },
+    "people_found_share": {
+     "15": 0.08,
+     "30": 0.16,
+     "60": 0.22,
+     "90": 0.3,
+     "120": 0.32
+    },
+    "median_minutes_to_find": null
+   },
+   "spiral": {
+    "pos_at_min": {
+     "15": 0.179,
+     "30": 0.283,
+     "60": 0.42,
+     "90": 0.515,
+     "120": 0.588
+    },
+    "people_found_share": {
+     "15": 0.2,
+     "30": 0.38,
+     "60": 0.5,
+     "90": 0.58,
+     "120": 0.64
+    },
+    "median_minutes_to_find": 60.1
+   },
+   "greedy": {
+    "pos_at_min": {
+     "15": 0.186,
+     "30": 0.284,
+     "60": 0.412,
+     "90": 0.499,
+     "120": 0.566
+    },
+    "people_found_share": {
+     "15": 0.2,
+     "30": 0.28,
+     "60": 0.4,
+     "90": 0.46,
+     "120": 0.46
+    },
+    "median_minutes_to_find": null
+   }
+  },
+  "HIT-UAV date folds pooled, measured": {
+   "recall_per_look": 0.8282,
+   "lawnmower": {
+    "pos_at_min": {
+     "15": 0.059,
+     "30": 0.124,
+     "60": 0.227,
+     "90": 0.304,
+     "120": 0.359
+    },
+    "people_found_share": {
+     "15": 0.08,
+     "30": 0.16,
+     "60": 0.24,
+     "90": 0.32,
+     "120": 0.34
+    },
+    "median_minutes_to_find": null
+   },
+   "spiral": {
+    "pos_at_min": {
+     "15": 0.18,
+     "30": 0.284,
+     "60": 0.422,
+     "90": 0.517,
+     "120": 0.59
+    },
+    "people_found_share": {
+     "15": 0.2,
+     "30": 0.38,
+     "60": 0.5,
+     "90": 0.58,
+     "120": 0.66
+    },
+    "median_minutes_to_find": 60.0
+   },
+   "greedy": {
+    "pos_at_min": {
+     "15": 0.187,
+     "30": 0.286,
+     "60": 0.414,
+     "90": 0.502,
+     "120": 0.569
+    },
+    "people_found_share": {
+     "15": 0.22,
+     "30": 0.26,
+     "60": 0.36,
+     "90": 0.54,
+     "120": 0.56
+    },
+    "median_minutes_to_find": 78.1
+   }
+  },
+  "HIT-UAV date folds pooled, 95% low": {
+   "recall_per_look": 0.779,
+   "lawnmower": {
+    "pos_at_min": {
+     "15": 0.058,
+     "30": 0.123,
+     "60": 0.224,
+     "90": 0.301,
+     "120": 0.355
+    },
+    "people_found_share": {
+     "15": 0.08,
+     "30": 0.16,
+     "60": 0.24,
+     "90": 0.32,
+     "120": 0.34
+    },
+    "median_minutes_to_find": null
+   },
+   "spiral": {
+    "pos_at_min": {
+     "15": 0.179,
+     "30": 0.282,
+     "60": 0.419,
+     "90": 0.514,
+     "120": 0.587
+    },
+    "people_found_share": {
+     "15": 0.2,
+     "30": 0.38,
+     "60": 0.48,
+     "90": 0.56,
+     "120": 0.62
+    },
+    "median_minutes_to_find": 64.0
+   },
+   "greedy": {
+    "pos_at_min": {
+     "15": 0.185,
+     "30": 0.283,
+     "60": 0.409,
+     "90": 0.497,
+     "120": 0.564
+    },
+    "people_found_share": {
+     "15": 0.2,
+     "30": 0.32,
+     "60": 0.52,
+     "90": 0.6,
+     "120": 0.6
+    },
+    "median_minutes_to_find": 59.6
+   }
+  },
+  "HIT-UAV date folds pooled, 95% high": {
+   "recall_per_look": 0.8559,
+   "lawnmower": {
+    "pos_at_min": {
+     "15": 0.059,
+     "30": 0.125,
+     "60": 0.228,
+     "90": 0.306,
+     "120": 0.361
+    },
+    "people_found_share": {
+     "15": 0.08,
+     "30": 0.16,
+     "60": 0.24,
+     "90": 0.32,
+     "120": 0.34
+    },
+    "median_minutes_to_find": null
+   },
+   "spiral": {
+    "pos_at_min": {
+     "15": 0.18,
+     "30": 0.285,
+     "60": 0.423,
+     "90": 0.519,
+     "120": 0.592
+    },
+    "people_found_share": {
+     "15": 0.2,
+     "30": 0.38,
+     "60": 0.5,
+     "90": 0.58,
+     "120": 0.66
+    },
+    "median_minutes_to_find": 60.0
+   },
+   "greedy": {
+    "pos_at_min": {
+     "15": 0.188,
+     "30": 0.287,
+     "60": 0.416,
+     "90": 0.504,
+     "120": 0.572
+    },
+    "people_found_share": {
+     "15": 0.24,
+     "30": 0.32,
+     "60": 0.46,
+     "90": 0.56,
+     "120": 0.6
+    },
+    "median_minutes_to_find": 68.8
+   }
+  },
+  "AIResQ, measured": {
+   "recall_per_look": 0.4408,
+   "lawnmower": {
+    "pos_at_min": {
+     "15": 0.05,
+     "30": 0.104,
+     "60": 0.188,
+     "90": 0.252,
+     "120": 0.296
+    },
+    "people_found_share": {
+     "15": 0.06,
+     "30": 0.14,
+     "60": 0.24,
+     "90": 0.3,
+     "120": 0.34
+    },
+    "median_minutes_to_find": null
+   },
+   "spiral": {
+    "pos_at_min": {
+     "15": 0.158,
+     "30": 0.249,
+     "60": 0.37,
+     "90": 0.453,
+     "120": 0.517
+    },
+    "people_found_share": {
+     "15": 0.18,
+     "30": 0.34,
+     "60": 0.46,
+     "90": 0.5,
+     "120": 0.54
+    },
+    "median_minutes_to_find": 86.5
+   },
+   "greedy": {
+    "pos_at_min": {
+     "15": 0.157,
+     "30": 0.242,
+     "60": 0.354,
+     "90": 0.433,
+     "120": 0.495
+    },
+    "people_found_share": {
+     "15": 0.12,
+     "30": 0.28,
+     "60": 0.44,
+     "90": 0.5,
+     "120": 0.54
+    },
+    "median_minutes_to_find": 88.8
+   }
+  },
+  "AIResQ, 95% low": {
+   "recall_per_look": 0.2446,
+   "lawnmower": {
+    "pos_at_min": {
+     "15": 0.038,
+     "30": 0.077,
+     "60": 0.137,
+     "90": 0.183,
+     "120": 0.215
+    },
+    "people_found_share": {
+     "15": 0.04,
+     "30": 0.1,
+     "60": 0.14,
+     "90": 0.18,
+     "120": 0.18
+    },
+    "median_minutes_to_find": null
+   },
+   "spiral": {
+    "pos_at_min": {
+     "15": 0.12,
+     "30": 0.189,
+     "60": 0.281,
+     "90": 0.343,
+     "120": 0.392
+    },
+    "people_found_share": {
+     "15": 0.16,
+     "30": 0.24,
+     "60": 0.32,
+     "90": 0.36,
+     "120": 0.44
+    },
+    "median_minutes_to_find": null
+   },
+   "greedy": {
+    "pos_at_min": {
+     "15": 0.119,
+     "30": 0.186,
+     "60": 0.279,
+     "90": 0.346,
+     "120": 0.4
+    },
+    "people_found_share": {
+     "15": 0.1,
+     "30": 0.18,
+     "60": 0.22,
+     "90": 0.28,
+     "120": 0.32
+    },
+    "median_minutes_to_find": null
+   }
+  },
+  "AIResQ, 95% high": {
+   "recall_per_look": 0.7125,
+   "lawnmower": {
+    "pos_at_min": {
+     "15": 0.057,
+     "30": 0.121,
+     "60": 0.22,
+     "90": 0.295,
+     "120": 0.348
+    },
+    "people_found_share": {
+     "15": 0.08,
+     "30": 0.16,
+     "60": 0.22,
+     "90": 0.3,
+     "120": 0.32
+    },
+    "median_minutes_to_find": null
+   },
+   "spiral": {
+    "pos_at_min": {
+     "15": 0.177,
+     "30": 0.279,
+     "60": 0.415,
+     "90": 0.508,
+     "120": 0.58
+    },
+    "people_found_share": {
+     "15": 0.2,
+     "30": 0.38,
+     "60": 0.5,
+     "90": 0.58,
+     "120": 0.64
+    },
+    "median_minutes_to_find": 60.0
+   },
+   "greedy": {
+    "pos_at_min": {
+     "15": 0.182,
+     "30": 0.278,
+     "60": 0.403,
+     "90": 0.489,
+     "120": 0.555
+    },
+    "people_found_share": {
+     "15": 0.22,
+     "30": 0.36,
+     "60": 0.44,
+     "90": 0.48,
+     "120": 0.5
+    },
+    "median_minutes_to_find": null
+   }
+  },
+  "WiSARD, measured": {
+   "recall_per_look": 0.4106,
+   "lawnmower": {
+    "pos_at_min": {
+     "15": 0.049,
+     "30": 0.101,
+     "60": 0.182,
+     "90": 0.244,
+     "120": 0.287
+    },
+    "people_found_share": {
+     "15": 0.06,
+     "30": 0.14,
+     "60": 0.22,
+     "90": 0.28,
+     "120": 0.32
+    },
+    "median_minutes_to_find": null
+   },
+   "spiral": {
+    "pos_at_min": {
+     "15": 0.154,
+     "30": 0.243,
+     "60": 0.361,
+     "90": 0.442,
+     "120": 0.504
+    },
+    "people_found_share": {
+     "15": 0.16,
+     "30": 0.32,
+     "60": 0.44,
+     "90": 0.48,
+     "120": 0.52
+    },
+    "median_minutes_to_find": 98.9
+   },
+   "greedy": {
+    "pos_at_min": {
+     "15": 0.153,
+     "30": 0.235,
+     "60": 0.346,
+     "90": 0.423,
+     "120": 0.484
+    },
+    "people_found_share": {
+     "15": 0.12,
+     "30": 0.22,
+     "60": 0.38,
+     "90": 0.46,
+     "120": 0.48
+    },
+    "median_minutes_to_find": null
+   }
+  },
+  "WiSARD, 95% low": {
+   "recall_per_look": 0.3178,
+   "lawnmower": {
+    "pos_at_min": {
+     "15": 0.043,
+     "30": 0.089,
+     "60": 0.16,
+     "90": 0.214,
+     "120": 0.251
+    },
+    "people_found_share": {
+     "15": 0.06,
+     "30": 0.14,
+     "60": 0.22,
+     "90": 0.28,
+     "120": 0.3
+    },
+    "median_minutes_to_find": null
+   },
+   "spiral": {
+    "pos_at_min": {
+     "15": 0.138,
+     "30": 0.218,
+     "60": 0.323,
+     "90": 0.395,
+     "120": 0.451
+    },
+    "people_found_share": {
+     "15": 0.16,
+     "30": 0.3,
+     "60": 0.4,
+     "90": 0.46,
+     "120": 0.5
+    },
+    "median_minutes_to_find": null
+   },
+   "greedy": {
+    "pos_at_min": {
+     "15": 0.136,
+     "30": 0.211,
+     "60": 0.313,
+     "90": 0.386,
+     "120": 0.443
+    },
+    "people_found_share": {
+     "15": 0.14,
+     "30": 0.26,
+     "60": 0.34,
+     "90": 0.42,
+     "120": 0.44
+    },
+    "median_minutes_to_find": null
+   }
+  },
+  "WiSARD, 95% high": {
+   "recall_per_look": 0.5207,
+   "lawnmower": {
+    "pos_at_min": {
+     "15": 0.053,
+     "30": 0.111,
+     "60": 0.201,
+     "90": 0.269,
+     "120": 0.317
+    },
+    "people_found_share": {
+     "15": 0.06,
+     "30": 0.16,
+     "60": 0.22,
+     "90": 0.28,
+     "120": 0.32
+    },
+    "median_minutes_to_find": null
+   },
+   "spiral": {
+    "pos_at_min": {
+     "15": 0.166,
+     "30": 0.262,
+     "60": 0.389,
+     "90": 0.477,
+     "120": 0.545
+    },
+    "people_found_share": {
+     "15": 0.16,
+     "30": 0.34,
+     "60": 0.46,
+     "90": 0.52,
+     "120": 0.58
+    },
+    "median_minutes_to_find": 72.1
+   },
+   "greedy": {
+    "pos_at_min": {
+     "15": 0.167,
+     "30": 0.256,
+     "60": 0.373,
+     "90": 0.455,
+     "120": 0.518
+    },
+    "people_found_share": {
+     "15": 0.14,
+     "30": 0.28,
+     "60": 0.44,
+     "90": 0.48,
+     "120": 0.54
+    },
+    "median_minutes_to_find": 102.4
+   }
+  }
+ }
+}
