@@ -1,0 +1,83 @@
+{
+ "near_duplicate_rule": "64-bit DCT pHash, Hamming <= 6",
+ "folds": {
+  "A": {
+   "train_images": 2149,
+   "test_images": 749,
+   "train_people": 5671,
+   "test_people": 6641,
+   "test_images_with_people": 746,
+   "train_dates": [
+    "20210115",
+    "20210116",
+    "20210118",
+    "20210119",
+    "20210120",
+    "20210121",
+    "20210123"
+   ],
+   "test_dates": [
+    "20201217",
+    "20210114"
+   ],
+   "shared_file_names": [],
+   "shared_file_contents": 0,
+   "shared_dates": [],
+   "images_without_date": 0,
+   "near_duplicates": 0,
+   "near_duplicate_pairs": []
+  },
+  "B": {
+   "train_images": 1854,
+   "test_images": 1044,
+   "train_people": 7209,
+   "test_people": 5103,
+   "test_images_with_people": 679,
+   "train_dates": [
+    "20201217",
+    "20210114",
+    "20210119",
+    "20210120",
+    "20210121"
+   ],
+   "test_dates": [
+    "20210115",
+    "20210116",
+    "20210118",
+    "20210123"
+   ],
+   "shared_file_names": [],
+   "shared_file_contents": 0,
+   "shared_dates": [],
+   "images_without_date": 0,
+   "near_duplicates": 0,
+   "near_duplicate_pairs": []
+  },
+  "C": {
+   "train_images": 1793,
+   "test_images": 1105,
+   "train_people": 11744,
+   "test_people": 568,
+   "test_images_with_people": 266,
+   "train_dates": [
+    "20201217",
+    "20210114",
+    "20210115",
+    "20210116",
+    "20210118",
+    "20210123"
+   ],
+   "test_dates": [
+    "20210119",
+    "20210120",
+    "20210121"
+   ],
+   "shared_file_names": [],
+   "shared_file_contents": 0,
+   "shared_dates": [],
+   "images_without_date": 0,
+   "near_duplicates": 0,
+   "near_duplicate_pairs": []
+  }
+ }
+}
