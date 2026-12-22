@@ -185,7 +185,7 @@ people found within 5 s.
 
 | Model | Data | License of the weights |
 |---|---|---|
-| `hituav_only` (deployed) | HIT-UAV | Any use, with dataset credit |
+| `hituav_only` (deployed, [download](https://huggingface.co/ovbrav/aerial-awareness)) | HIT-UAV | Any use (Apache-2.0; keep the NOTICE that credits HIT-UAV) |
 | `thermal_v1` | HIT-UAV + every 10th BIRDSAI frame, thermal only, 896 px; fine-tuned from `core_v1` | Non-commercial only (starts from VisDrone-trained weights) |
 | `thermal_v2` | thermal_v1 data + RGBTDronePerson thermal + BIRDSAI simulated, tiles, augmentation; fine-tuned from `thermal_v1` | Non-commercial only (same reason) |
 | `hituav_fold{A,B,C}` | HIT-UAV minus the held-out days | Any use; exist for the honest score |
@@ -195,8 +195,9 @@ All sources, licenses and split rules: [DATASETS.md](DATASETS.md).
 
 ## Reproduce
 
-The trained weights are not published yet, so `MODEL.pth` below is a model you train yourself; the alarm step
-runs from the committed demo mission without one.
+Download the deployed model from [Hugging Face](https://huggingface.co/ovbrav/aerial-awareness) (Apache-2.0) and use its
+path as `MODEL.pth` below, adding `--resolution 896` to `evaluate` and `persistence`, or train your own. The alarm step runs from the
+committed demo mission without a model.
 
 ```bash
 python -m aerial.build_core            # merge datasets, leak-check test sets
