@@ -41,7 +41,7 @@ def main():
     folds = {f: load(RES / f"hituav_fold{f}/fold{f}_test.json") for f in "ABC"}
     per_fold = ", ".join(f"{f} {r['person']['mAP50']:.3f}" for f, r in folds.items() if r and r.get("person")) or "pending"
     rows.append(("**HIT-UAV held out by capture day** (headline; 3 folds pooled)", "person AP50 [95% CI]",
-                 ci(pooled) or "pending", f"per fold: {per_fold}", "none published"))
+                 ci(pooled) or "pending", f"per fold: {per_fold}", "held-out HIT-UAV splits also in arXiv 2611.20127 and thermal-uav-detection (different folds)"))
     for model in ("thermal_v1", "hituav_only"):
         r = load(RES / model / "test_hituav_official.json")
         b = load(RES / model / "test_hituav_official.bootstrap.json")
@@ -58,7 +58,7 @@ def main():
             rows.append((f"False alarms per km² imaged ({model})", f"threshold {s['threshold']}",
                          f"{s['false_alarms_per_km2']}", f"{s['imaged_km2']} km² in {s['frames']} frames", "no standard exists"))
     for model in ("hituav_only", "thermal_v1", "thermal_v2", "core_v1"):
-        for split, what in (("test_airesq", "AIResQ, real SAR missions"), ("test_wisard", "WiSARD, Washington forest/snow/night")):
+        for split, what in (("test_airesq", "AIResQ, rescue-organization footage"), ("test_wisard", "WiSARD, Washington forest/snow/night")):
             for tile in ("", "-tile352", "-tile320"):
                 r = load(RES / model / f"{split}{tile}.json")
                 if not r:

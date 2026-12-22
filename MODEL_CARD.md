@@ -53,7 +53,7 @@ Reported in `results/HEADLINE.md`, built by `python -m aerial.report`:
    four-class mAP50 (arXiv 2204.03245, Table 4).
 3. **Search-and-rescue numbers:** detection per look by altitude, person size and day/night; false
    alarms per km² of imaged ground; animals called "person".
-4. **Real rescue footage, never trained on:** person AP50 with 320 px tiles, AIResQ 0.449 [0.350, 0.633] and WiSARD
+4. **Outside search footage, never trained on (AIResQ and WiSARD):** person AP50 with 320 px tiles, AIResQ 0.449 [0.350, 0.633] and WiSARD
    0.362 [0.253, 0.487]; on whole frames 0.310 and 0.427. Settings were frozen before the final run, but earlier scores
    on both sets had been seen (see the README note), so this is a stress test, not a blind test.
 

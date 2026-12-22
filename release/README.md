@@ -16,7 +16,7 @@ datasets:
 # Thermal person detector for drone search and rescue (RF-DETR Large)
 
 Finds people and vehicles in thermal (infrared) images taken from a drone, so a search team can check a
-short list of places instead of hours of video. It is a helper for a human reviewer: **on real rescue
+short list of places instead of hours of video. It is a helper for a human reviewer: **on outside search
 footage it misses most people at a low false-alarm setting**, so an empty result never means an area is clear.
 
 It is the deployed model (`hituav_only`) of
@@ -38,7 +38,7 @@ Person AP50 (average precision at 50% box overlap; 1.0 is perfect), with 95% int
 
 | Test | Person AP50 | How to read it |
 |---|---|---|
-| **AIResQ**, frames from real search and rescue missions (1,988 frames) | **0.449** [0.350, 0.633] tiled; 0.310 [0.152, 0.520] whole frame | Never trained on |
+| **AIResQ**, footage collected with rescue organizations in missions and exercises (1,988 frames) | **0.449** [0.350, 0.633] tiled; 0.310 [0.152, 0.520] whole frame | Never trained on |
 | **WiSARD**, forest, snow and night flights in Washington (4,833 frames) | **0.362** [0.253, 0.487] tiled; 0.427 [0.324, 0.540] whole frame | Never trained on; not real rescue footage |
 | HIT-UAV official test split (579 images) | 0.951 [0.920, 0.965] whole frame | **Optimistic:** test images come from the same flights as training images |
 
