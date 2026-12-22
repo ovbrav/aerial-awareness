@@ -1,0 +1,854 @@
+{
+ "doc": "Two analyses of the frozen deployed detector, from saved detections only (no inference, no tuning).      python -m aerial.sar_extra misses   -> results/sar_misses.json     python -m aerial.sar_extra curves   -> results/sar_operating_curves.json  Sets: HIT-UAV date folds A/B/C (each fold's model on its held-out days, as in sar_ops.py), AIResQ and WiSARD (hituav_only), tiles 320. Matching as aerial/sar_ops.py: greedy by score, IoU >= 0.5. Intervals: 95% percentile bootstrap over flights or sequences (aerial.bootstrap clusters), 2,000 draws.  misses: recall at the frozen threshold 0.5732 (0.1 false boxes/frame on MONET) by person size in pixels   (sqrt of label box area), altitude and camera angle where known (HIT-UAV file name; AIResQ DJI metadata),   time of day where known (HIT-UAV day/night flag; AIResQ EXIF hour), and site (WiSARD folder). No set   records temperature, so there is no temperature breakdown. Every bin says how many people, frames and   flights it holds; bins with under 30 people are marked thin. curves: recall, false alarms per frame and per km2 (where the footprint is known) at every threshold from   0.05 to 0.95 in steps of 0.01, with bands, as data for a figure. The frozen 0.5732 stays the headline;   nothing here picks a threshold. ",
+ "hituav fold A": {
+  "person size (px, sqrt of box area)": {
+   "0-8": {
+    "people": 24,
+    "flights": 2,
+    "recall": 0.2917,
+    "ci95": [
+     0.0,
+     0.3043
+    ],
+    "thin": true
+   },
+   "12-16": {
+    "people": 2513,
+    "flights": 26,
+    "recall": 0.8981,
+    "ci95": [
+     0.8155,
+     0.932
+    ]
+   },
+   "16-24": {
+    "people": 2810,
+    "flights": 26,
+    "recall": 0.9274,
+    "ci95": [
+     0.9033,
+     0.9523
+    ]
+   },
+   "24-32": {
+    "people": 455,
+    "flights": 18,
+    "recall": 0.8813,
+    "ci95": [
+     0.8143,
+     0.9342
+    ]
+   },
+   "32-64": {
+    "people": 23,
+    "flights": 6,
+    "recall": 0.7826,
+    "ci95": [
+     0.25,
+     1.0
+    ],
+    "thin": true
+   },
+   "8-12": {
+    "people": 816,
+    "flights": 20,
+    "recall": 0.7574,
+    "ci95": [
+     0.4733,
+     0.7986
+    ]
+   }
+  },
+  "altitude (m)": {
+   "60-80": {
+    "people": 5578,
+    "flights": 12,
+    "recall": 0.8896,
+    "ci95": [
+     0.8695,
+     0.913
+    ]
+   },
+   "80-100": {
+    "people": 1063,
+    "flights": 14,
+    "recall": 0.889,
+    "ci95": [
+     0.8586,
+     0.9167
+    ]
+   }
+  },
+  "camera angle below horizon (deg)": {
+   "30-45": {
+    "people": 2557,
+    "flights": 7,
+    "recall": 0.8889,
+    "ci95": [
+     0.8031,
+     0.896
+    ]
+   },
+   "45-60": {
+    "people": 800,
+    "flights": 4,
+    "recall": 0.9113,
+    "ci95": [
+     0.7692,
+     0.9309
+    ]
+   },
+   "60-75": {
+    "people": 1257,
+    "flights": 8,
+    "recall": 0.891,
+    "ci95": [
+     0.8645,
+     0.9345
+    ]
+   },
+   "75-91": {
+    "people": 2027,
+    "flights": 7,
+    "recall": 0.8806,
+    "ci95": [
+     0.8647,
+     0.9397
+    ]
+   }
+  },
+  "time of day": {
+   "HIT-UAV day/night flag 1 (which value is night is not stated in the dataset README)": {
+    "people": 6641,
+    "flights": 26,
+    "recall": 0.8895,
+    "ci95": [
+     0.8735,
+     0.9082
+    ]
+   }
+  },
+  "all": {
+   "all": {
+    "people": 6641,
+    "flights": 26,
+    "recall": 0.8895,
+    "ci95": [
+     0.8735,
+     0.9082
+    ]
+   }
+  },
+  "not available": [
+   "site",
+   "temperature (no set records it)"
+  ]
+ },
+ "hituav fold B": {
+  "person size (px, sqrt of box area)": {
+   "0-8": {
+    "people": 39,
+    "flights": 10,
+    "recall": 0.5641,
+    "ci95": [
+     0.3077,
+     0.7714
+    ]
+   },
+   "12-16": {
+    "people": 2154,
+    "flights": 85,
+    "recall": 0.7874,
+    "ci95": [
+     0.7275,
+     0.8388
+    ]
+   },
+   "16-24": {
+    "people": 1376,
+    "flights": 62,
+    "recall": 0.7805,
+    "ci95": [
+     0.7271,
+     0.8276
+    ]
+   },
+   "24-32": {
+    "people": 137,
+    "flights": 24,
+    "recall": 0.6423,
+    "ci95": [
+     0.568,
+     0.7124
+    ]
+   },
+   "32-64": {
+    "people": 1,
+    "flights": 1,
+    "recall": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "thin": true
+   },
+   "8-12": {
+    "people": 1396,
+    "flights": 67,
+    "recall": 0.745,
+    "ci95": [
+     0.6432,
+     0.8141
+    ]
+   }
+  },
+  "altitude (m)": {
+   "100-130": {
+    "people": 2041,
+    "flights": 42,
+    "recall": 0.8231,
+    "ci95": [
+     0.7549,
+     0.874
+    ]
+   },
+   "130+": {
+    "people": 910,
+    "flights": 16,
+    "recall": 0.8813,
+    "ci95": [
+     0.777,
+     0.9299
+    ]
+   },
+   "60-80": {
+    "people": 1541,
+    "flights": 14,
+    "recall": 0.6866,
+    "ci95": [
+     0.609,
+     0.7482
+    ]
+   },
+   "80-100": {
+    "people": 611,
+    "flights": 18,
+    "recall": 0.6219,
+    "ci95": [
+     0.4317,
+     0.7606
+    ]
+   }
+  },
+  "camera angle below horizon (deg)": {
+   "30-45": {
+    "people": 1569,
+    "flights": 25,
+    "recall": 0.6877,
+    "ci95": [
+     0.5691,
+     0.7804
+    ]
+   },
+   "45-60": {
+    "people": 788,
+    "flights": 14,
+    "recall": 0.8211,
+    "ci95": [
+     0.7294,
+     0.872
+    ]
+   },
+   "60-75": {
+    "people": 1447,
+    "flights": 28,
+    "recall": 0.8141,
+    "ci95": [
+     0.7413,
+     0.8832
+    ]
+   },
+   "75-91": {
+    "people": 1299,
+    "flights": 23,
+    "recall": 0.7821,
+    "ci95": [
+     0.6859,
+     0.8568
+    ]
+   }
+  },
+  "time of day": {
+   "HIT-UAV day/night flag 0 (which value is night is not stated in the dataset README)": {
+    "people": 2564,
+    "flights": 45,
+    "recall": 0.6474,
+    "ci95": [
+     0.5767,
+     0.7069
+    ]
+   },
+   "HIT-UAV day/night flag 1 (which value is night is not stated in the dataset README)": {
+    "people": 2539,
+    "flights": 45,
+    "recall": 0.8901,
+    "ci95": [
+     0.8593,
+     0.9149
+    ]
+   }
+  },
+  "all": {
+   "all": {
+    "people": 5103,
+    "flights": 90,
+    "recall": 0.7682,
+    "ci95": [
+     0.7162,
+     0.8115
+    ]
+   }
+  },
+  "not available": [
+   "site",
+   "temperature (no set records it)"
+  ]
+ },
+ "hituav fold C": {
+  "person size (px, sqrt of box area)": {
+   "0-8": {
+    "people": 1,
+    "flights": 1,
+    "recall": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "thin": true
+   },
+   "12-16": {
+    "people": 198,
+    "flights": 41,
+    "recall": 0.6667,
+    "ci95": [
+     0.4839,
+     0.7807
+    ]
+   },
+   "16-24": {
+    "people": 222,
+    "flights": 51,
+    "recall": 0.6622,
+    "ci95": [
+     0.5638,
+     0.75
+    ]
+   },
+   "24-32": {
+    "people": 52,
+    "flights": 21,
+    "recall": 0.6346,
+    "ci95": [
+     0.439,
+     0.7967
+    ]
+   },
+   "32-64": {
+    "people": 6,
+    "flights": 6,
+    "recall": 0.1667,
+    "ci95": [
+     0.0,
+     0.5
+    ],
+    "thin": true
+   },
+   "64+": {
+    "people": 1,
+    "flights": 1,
+    "recall": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "thin": true
+   },
+   "8-12": {
+    "people": 88,
+    "flights": 24,
+    "recall": 0.6477,
+    "ci95": [
+     0.5,
+     0.7723
+    ]
+   }
+  },
+  "altitude (m)": {
+   "100-130": {
+    "people": 266,
+    "flights": 33,
+    "recall": 0.5376,
+    "ci95": [
+     0.4475,
+     0.6159
+    ]
+   },
+   "130+": {
+    "people": 88,
+    "flights": 4,
+    "recall": 0.875,
+    "ci95": [
+     0.1667,
+     0.927
+    ]
+   },
+   "60-80": {
+    "people": 143,
+    "flights": 19,
+    "recall": 0.6993,
+    "ci95": [
+     0.5957,
+     0.7748
+    ]
+   },
+   "80-100": {
+    "people": 71,
+    "flights": 11,
+    "recall": 0.7042,
+    "ci95": [
+     0.4493,
+     0.8701
+    ]
+   }
+  },
+  "camera angle below horizon (deg)": {
+   "30-45": {
+    "people": 162,
+    "flights": 18,
+    "recall": 0.642,
+    "ci95": [
+     0.5351,
+     0.75
+    ]
+   },
+   "45-60": {
+    "people": 150,
+    "flights": 12,
+    "recall": 0.7933,
+    "ci95": [
+     0.5854,
+     0.8875
+    ]
+   },
+   "60-75": {
+    "people": 154,
+    "flights": 23,
+    "recall": 0.6558,
+    "ci95": [
+     0.5526,
+     0.7458
+    ]
+   },
+   "75-91": {
+    "people": 102,
+    "flights": 14,
+    "recall": 0.451,
+    "ci95": [
+     0.2605,
+     0.6329
+    ]
+   }
+  },
+  "time of day": {
+   "HIT-UAV day/night flag 0 (which value is night is not stated in the dataset README)": {
+    "people": 175,
+    "flights": 27,
+    "recall": 0.6229,
+    "ci95": [
+     0.4967,
+     0.7235
+    ]
+   },
+   "HIT-UAV day/night flag 1 (which value is night is not stated in the dataset README)": {
+    "people": 393,
+    "flights": 40,
+    "recall": 0.6641,
+    "ci95": [
+     0.5476,
+     0.7607
+    ]
+   }
+  },
+  "all": {
+   "all": {
+    "people": 568,
+    "flights": 67,
+    "recall": 0.6514,
+    "ci95": [
+     0.5649,
+     0.7291
+    ]
+   }
+  },
+  "not available": [
+   "site",
+   "temperature (no set records it)"
+  ]
+ },
+ "airesq": {
+  "person size (px, sqrt of box area)": {
+   "0-8": {
+    "people": 1049,
+    "flights": 4,
+    "recall": 0.1907,
+    "ci95": [
+     0.0,
+     0.2445
+    ]
+   },
+   "12-16": {
+    "people": 456,
+    "flights": 7,
+    "recall": 0.6798,
+    "ci95": [
+     0.4833,
+     0.7748
+    ]
+   },
+   "16-24": {
+    "people": 420,
+    "flights": 4,
+    "recall": 0.6714,
+    "ci95": [
+     0.5274,
+     0.7526
+    ]
+   },
+   "24-32": {
+    "people": 106,
+    "flights": 3,
+    "recall": 0.7925,
+    "ci95": [
+     0.0,
+     0.8451
+    ]
+   },
+   "32-64": {
+    "people": 34,
+    "flights": 2,
+    "recall": 0.3529,
+    "ci95": [
+     0.2632,
+     0.4667
+    ]
+   },
+   "64+": {
+    "people": 19,
+    "flights": 2,
+    "recall": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "thin": true
+   },
+   "8-12": {
+    "people": 559,
+    "flights": 6,
+    "recall": 0.4955,
+    "ci95": [
+     0.3114,
+     0.6993
+    ]
+   }
+  },
+  "altitude (m)": {
+   "0-40": {
+    "people": 142,
+    "flights": 1,
+    "recall": 0.7113,
+    "ci95": [
+     0.7113,
+     0.7113
+    ]
+   },
+   "100-130": {
+    "people": 368,
+    "flights": 5,
+    "recall": 0.6332,
+    "ci95": [
+     0.3978,
+     0.8397
+    ]
+   },
+   "130+": {
+    "people": 1629,
+    "flights": 4,
+    "recall": 0.3051,
+    "ci95": [
+     0.1543,
+     0.6728
+    ]
+   },
+   "40-60": {
+    "people": 133,
+    "flights": 4,
+    "recall": 0.6316,
+    "ci95": [
+     0.4643,
+     1.0
+    ]
+   },
+   "60-80": {
+    "people": 66,
+    "flights": 3,
+    "recall": 0.803,
+    "ci95": [
+     0.7097,
+     1.0
+    ]
+   },
+   "80-100": {
+    "people": 305,
+    "flights": 3,
+    "recall": 0.6459,
+    "ci95": [
+     0.5044,
+     1.0
+    ]
+   }
+  },
+  "camera angle below horizon (deg)": {
+   "0-30": {
+    "people": 459,
+    "flights": 6,
+    "recall": 0.2527,
+    "ci95": [
+     0.1199,
+     0.7818
+    ]
+   },
+   "30-45": {
+    "people": 374,
+    "flights": 6,
+    "recall": 0.5642,
+    "ci95": [
+     0.3276,
+     0.774
+    ]
+   },
+   "45-60": {
+    "people": 579,
+    "flights": 5,
+    "recall": 0.4957,
+    "ci95": [
+     0.3445,
+     0.7344
+    ]
+   },
+   "60-75": {
+    "people": 719,
+    "flights": 4,
+    "recall": 0.4854,
+    "ci95": [
+     0.3273,
+     0.7597
+    ]
+   },
+   "75-91": {
+    "people": 485,
+    "flights": 4,
+    "recall": 0.4165,
+    "ci95": [
+     0.1301,
+     0.6096
+    ]
+   },
+   "None": {
+    "people": 27,
+    "flights": 2,
+    "recall": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "thin": true
+   }
+  },
+  "time of day": {
+   "day (06-20 h)": {
+    "people": 1621,
+    "flights": 4,
+    "recall": 0.3004,
+    "ci95": [
+     0.1601,
+     0.6429
+    ]
+   },
+   "night (20-06 h)": {
+    "people": 1022,
+    "flights": 4,
+    "recall": 0.6634,
+    "ci95": [
+     0.3333,
+     0.7482
+    ]
+   }
+  },
+  "all": {
+   "all": {
+    "people": 2643,
+    "flights": 8,
+    "recall": 0.4408,
+    "ci95": [
+     0.2486,
+     0.7001
+    ]
+   }
+  },
+  "not available": [
+   "site",
+   "temperature (no set records it)"
+  ]
+ },
+ "wisard": {
+  "person size (px, sqrt of box area)": {
+   "0-8": {
+    "people": 177,
+    "flights": 8,
+    "recall": 0.6328,
+    "ci95": [
+     0.0192,
+     0.7815
+    ]
+   },
+   "12-16": {
+    "people": 608,
+    "flights": 21,
+    "recall": 0.5329,
+    "ci95": [
+     0.2963,
+     0.6727
+    ]
+   },
+   "16-24": {
+    "people": 1578,
+    "flights": 29,
+    "recall": 0.5196,
+    "ci95": [
+     0.3849,
+     0.6519
+    ]
+   },
+   "24-32": {
+    "people": 878,
+    "flights": 27,
+    "recall": 0.4351,
+    "ci95": [
+     0.2793,
+     0.569
+    ]
+   },
+   "32-64": {
+    "people": 1446,
+    "flights": 20,
+    "recall": 0.2773,
+    "ci95": [
+     0.144,
+     0.5277
+    ]
+   },
+   "64+": {
+    "people": 284,
+    "flights": 6,
+    "recall": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "8-12": {
+    "people": 562,
+    "flights": 15,
+    "recall": 0.4146,
+    "ci95": [
+     0.3156,
+     0.4873
+    ]
+   }
+  },
+  "site": {
+   "Airfield": {
+    "people": 329,
+    "flights": 8,
+    "recall": 0.5927,
+    "ci95": [
+     0.4089,
+     0.8022
+    ]
+   },
+   "Baker": {
+    "people": 1660,
+    "flights": 3,
+    "recall": 0.2693,
+    "ci95": [
+     0.2188,
+     0.5176
+    ]
+   },
+   "Carnation": {
+    "people": 778,
+    "flights": 8,
+    "recall": 0.599,
+    "ci95": [
+     0.3889,
+     0.7186
+    ]
+   },
+   "FHL": {
+    "people": 1625,
+    "flights": 6,
+    "recall": 0.4794,
+    "ci95": [
+     0.2478,
+     0.5844
+    ]
+   },
+   "Karen": {
+    "people": 772,
+    "flights": 6,
+    "recall": 0.2642,
+    "ci95": [
+     0.1102,
+     0.3789
+    ]
+   },
+   "MtErie": {
+    "people": 369,
+    "flights": 3,
+    "recall": 0.4905,
+    "ci95": [
+     0.1034,
+     0.734
+    ]
+   }
+  },
+  "all": {
+   "all": {
+    "people": 5533,
+    "flights": 34,
+    "recall": 0.4106,
+    "ci95": [
+     0.3137,
+     0.5203
+    ]
+   }
+  },
+  "not available": [
+   "altitude (m)",
+   "camera angle below horizon (deg)",
+   "time of day",
+   "temperature (no set records it)"
+  ]
+ }
+}
