@@ -114,3 +114,29 @@ Run on saved and new detections, no training and no threshold picking:
   model from DJI's published thermal specs. WiSARD has no altitude, so per-frame rates only.
 - **Intervals**: bootstrap 95% by whole flight or sequence (aerial.bootstrap clusters; AIResQ frames
   without a time in the name are grouped by camera and capture hour from the image metadata).
+
+## 2026-12-22: search simulation with correlated repeat looks (written before it runs)
+
+The simulator treats every one-second look as an independent chance of detection, which is optimistic:
+saved AIResQ and WiSARD detections show repeat looks at the same person are strongly correlated
+(results/search/repeat_look_correlation.json: latent rho about 0.6-0.75 at 5-10 s, 0.25-0.45 at
+30 s or 300 frames).
+
+- **Model** (aerial/search/sim.py, CorrelatedLooks, off by default): Gaussian copula. A look detects the
+  person when z = sqrt(rho) u + sqrt(1 - rho) e < Phi^-1(p_eff), p_eff = rate x canopy visibility. Each
+  look keeps probability p_eff; only the dependence changes. e comes from the same uniform draw the
+  independent model uses and u from a separate stream, so worlds and paths stay the same, and rho = 0
+  must reproduce results/search/benchmark_measured_recall.json exactly (the run stops otherwise).
+- **Modes**: "person", one u per person for the whole search, shared by all drones (the pessimistic end);
+  "pass", u redrawn when the person has not been looked at for 60 s or a different drone looks.
+- **Grid, all rows reported**: rates 0.80 (reference), 0.4408 (AIResQ) and 0.4106 (WiSARD), the measured
+  recalls at 0.1 false boxes/frame on MONET; rho 0, 0.25, 0.5, 0.75, 0.9, 1.0; "person" with lawnmower,
+  spiral and greedy, "pass" with spiral only; 50 seeds, 120 min, 3 drones, everything else as
+  benchmark.py.
+- **Reported**: share of people found by 15/30/60/90/120 min with 95% bootstrap intervals over seeds
+  (10,000 draws), and mean POS at 120 min. Output results/search/benchmark_correlated_looks.json.
+- **Unchanged**: decoys and noise, and the planners' own map update, which still assumes independent looks.
+- **Check done before the run** (2026-12-22): rho 0 in both modes gave identical POS curves and find times
+  to the independent model for all three planners (seeds 0 and 7, rates 0.8 and 0.4408), with one math
+  thread. With several threads the greedy planner's k-means differs slightly from run to run even
+  without this change, so every simulation runs with one thread per worker.
