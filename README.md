@@ -27,7 +27,9 @@ rescue-footage frame was ever used for training.
 Deployed model `hituav_only` (picked on the MONET stand-in set before the final rescue-footage run;
 see [DECISIONS.md](DECISIONS.md)). Intervals are 95 %, from resampling whole flights. On the official
 split at 1 false box per 10 frames it finds 78 % of people per look, with 22 false alarms per km² of
-ground imaged. The deployed model was trained on one campus (HIT-UAV); two comparison models also used savanna
+ground imaged. That setting was picked on the test images. **With the threshold fixed beforehand on MONET** and 320 px
+tiles, on held-out days it finds 83 % [78, 86] of people with 204 [144, 272] false alarms per km² (0.91 false boxes per
+frame, about nine times the rate the threshold gave on MONET): see [results/sar_ops_metrics.json](results/sar_ops_metrics.json). The deployed model was trained on one campus (HIT-UAV); two comparison models also used savanna
 footage (BIRDSAI). A big drop on wilderness footage was expected; closing it is open work, not a claim.
 The diagnosis behind that sentence (two thirds of AIResQ's people are under 16 px; WiSARD's misses
 are oblique close-range views) and the fix list frozen before any rerun are in
