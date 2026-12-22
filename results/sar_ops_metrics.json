@@ -1,0 +1,755 @@
+{
+ "settings": "Frozen in DECISIONS.md 2026-12-21: tiles 320; thresholds 0.5732 and 0.2216 come from hituav_only on MONET and are not re-tuned per fold; IoU 0.5; ground beyond 1 km slant range not counted.",
+ "review_seconds_note": "Review seconds per true find = false alarms per find x seconds per alarm; the seconds per alarm are an assumption (10 s, with 5 s and 20 s), not a measurement.",
+ "cameras": {
+  "hituav (DJI Zenmuse XT2)": {
+   "hfov_deg": 25.0
+  },
+  "ZH20T": {
+   "hfov_deg": 31.76,
+   "source": "https://enterprise.dji.com/zenmuse-h20-series/specs (thermal: focal length 13.5 mm, DFOV 40.6 deg, 640x512, 12 um); HFOV = 2 atan(3.84 mm / 13.5 mm)"
+  },
+  "M3T": {
+   "hfov_deg": 49.4,
+   "source": "https://enterprise.dji.com/mavic-3-enterprise/specs (Mavic 3T thermal: DFOV 61 deg, 640x512); HFOV from the diagonal"
+  },
+  "MAVIC2-ENTERPRISE-ADVANCED": {
+   "hfov_deg": 46.21,
+   "source": "DJI Mavic 2 Enterprise Advanced thermal: 9 mm lens, 640x512, 12 um (DJI spec; the spec page could not be read automatically, so this value is not checked against the page); HFOV = 2 atan(3.84 / 9)"
+  }
+ },
+ "sets": {
+  "hituav_foldA (fold model, held-out days A)": {
+   "input": "/Users/ai/Projects/aerial-awareness-d7nfak/results/hituav_foldA/foldA_test-tile320.dets.json.gz",
+   "frames": 749,
+   "frames_without_footprint": 0,
+   "cameras": {},
+   "by_threshold": {
+    "0.1 false boxes/frame on MONET": {
+     "threshold": 0.5732,
+     "frames": 749,
+     "flights_or_sequences": 26,
+     "false_alarms": 910,
+     "true_finds": 5907,
+     "people": 6641,
+     "imaged_km2": 1.679,
+     "false_alarms_per_frame": {
+      "value": 1.215,
+      "ci95": [
+       0.9037,
+       1.572
+      ]
+     },
+     "false_alarms_per_find": {
+      "value": 0.1541,
+      "ci95": [
+       0.1029,
+       0.2807
+      ]
+     },
+     "recall": {
+      "value": 0.8895,
+      "ci95": [
+       0.8734,
+       0.909
+      ]
+     },
+     "false_alarms_per_km2": {
+      "value": 541.9807,
+      "ci95": [
+       273.2637,
+       1245.2801
+      ]
+     },
+     "review_seconds_per_find, assumed (10 s per alarm)": {
+      "value": 1.5405,
+      "ci95": [
+       1.0288,
+       2.8067
+      ]
+     },
+     "review_seconds_per_find, low (5 s)": {
+      "value": 0.7703,
+      "ci95": [
+       0.5144,
+       1.4034
+      ]
+     },
+     "review_seconds_per_find, high (20 s)": {
+      "value": 3.0811,
+      "ci95": [
+       2.0575,
+       5.6134
+      ]
+     }
+    },
+    "0.5 false boxes/frame on MONET": {
+     "threshold": 0.2216,
+     "frames": 749,
+     "flights_or_sequences": 26,
+     "false_alarms": 2587,
+     "true_finds": 6384,
+     "people": 6641,
+     "imaged_km2": 1.679,
+     "false_alarms_per_frame": {
+      "value": 3.4539,
+      "ci95": [
+       2.6661,
+       4.4296
+      ]
+     },
+     "false_alarms_per_find": {
+      "value": 0.4052,
+      "ci95": [
+       0.2836,
+       0.7045
+      ]
+     },
+     "recall": {
+      "value": 0.9613,
+      "ci95": [
+       0.9505,
+       0.9659
+      ]
+     },
+     "false_alarms_per_km2": {
+      "value": 1540.7736,
+      "ci95": [
+       807.0158,
+       3489.73
+      ]
+     },
+     "review_seconds_per_find, assumed (10 s per alarm)": {
+      "value": 4.0523,
+      "ci95": [
+       2.8362,
+       7.0451
+      ]
+     },
+     "review_seconds_per_find, low (5 s)": {
+      "value": 2.0262,
+      "ci95": [
+       1.4181,
+       3.5226
+      ]
+     },
+     "review_seconds_per_find, high (20 s)": {
+      "value": 8.1046,
+      "ci95": [
+       5.6724,
+       14.0902
+      ]
+     }
+    }
+   }
+  },
+  "hituav_foldB (fold model, held-out days B)": {
+   "input": "/Users/ai/Projects/aerial-awareness-d7nfak/results/hituav_foldB/foldB_test-tile320.dets.json.gz",
+   "frames": 1044,
+   "frames_without_footprint": 0,
+   "cameras": {},
+   "by_threshold": {
+    "0.1 false boxes/frame on MONET": {
+     "threshold": 0.5732,
+     "frames": 1044,
+     "flights_or_sequences": 119,
+     "false_alarms": 1462,
+     "true_finds": 3920,
+     "people": 5103,
+     "imaged_km2": 5.588,
+     "false_alarms_per_frame": {
+      "value": 1.4004,
+      "ci95": [
+       1.0872,
+       1.7406
+      ]
+     },
+     "false_alarms_per_find": {
+      "value": 0.373,
+      "ci95": [
+       0.2938,
+       0.4648
+      ]
+     },
+     "recall": {
+      "value": 0.7682,
+      "ci95": [
+       0.7163,
+       0.8121
+      ]
+     },
+     "false_alarms_per_km2": {
+      "value": 261.6488,
+      "ci95": [
+       186.0783,
+       365.7296
+      ]
+     },
+     "review_seconds_per_find, assumed (10 s per alarm)": {
+      "value": 3.7296,
+      "ci95": [
+       2.9376,
+       4.6483
+      ]
+     },
+     "review_seconds_per_find, low (5 s)": {
+      "value": 1.8648,
+      "ci95": [
+       1.4688,
+       2.3242
+      ]
+     },
+     "review_seconds_per_find, high (20 s)": {
+      "value": 7.4592,
+      "ci95": [
+       5.8752,
+       9.2966
+      ]
+     }
+    },
+    "0.5 false boxes/frame on MONET": {
+     "threshold": 0.2216,
+     "frames": 1044,
+     "flights_or_sequences": 119,
+     "false_alarms": 3525,
+     "true_finds": 4357,
+     "people": 5103,
+     "imaged_km2": 5.588,
+     "false_alarms_per_frame": {
+      "value": 3.3764,
+      "ci95": [
+       2.7736,
+       4.0021
+      ]
+     },
+     "false_alarms_per_find": {
+      "value": 0.809,
+      "ci95": [
+       0.6635,
+       0.9775
+      ]
+     },
+     "recall": {
+      "value": 0.8538,
+      "ci95": [
+       0.8185,
+       0.8829
+      ]
+     },
+     "false_alarms_per_km2": {
+      "value": 630.8564,
+      "ci95": [
+       472.1495,
+       861.4333
+      ]
+     },
+     "review_seconds_per_find, assumed (10 s per alarm)": {
+      "value": 8.0904,
+      "ci95": [
+       6.6348,
+       9.7746
+      ]
+     },
+     "review_seconds_per_find, low (5 s)": {
+      "value": 4.0452,
+      "ci95": [
+       3.3174,
+       4.8873
+      ]
+     },
+     "review_seconds_per_find, high (20 s)": {
+      "value": 16.1809,
+      "ci95": [
+       13.2697,
+       19.5491
+      ]
+     }
+    }
+   }
+  },
+  "hituav_foldC (fold model, held-out days C)": {
+   "input": "/Users/ai/Projects/aerial-awareness-d7nfak/results/hituav_foldC/foldC_test-tile320.dets.json.gz",
+   "frames": 1105,
+   "frames_without_footprint": 0,
+   "cameras": {},
+   "by_threshold": {
+    "0.1 false boxes/frame on MONET": {
+     "threshold": 0.5732,
+     "frames": 1105,
+     "flights_or_sequences": 119,
+     "false_alarms": 274,
+     "true_finds": 370,
+     "people": 568,
+     "imaged_km2": 5.732,
+     "false_alarms_per_frame": {
+      "value": 0.248,
+      "ci95": [
+       0.1752,
+       0.3294
+      ]
+     },
+     "false_alarms_per_find": {
+      "value": 0.7405,
+      "ci95": [
+       0.5035,
+       1.0577
+      ]
+     },
+     "recall": {
+      "value": 0.6514,
+      "ci95": [
+       0.5678,
+       0.7316
+      ]
+     },
+     "false_alarms_per_km2": {
+      "value": 47.8059,
+      "ci95": [
+       32.2469,
+       73.0324
+      ]
+     },
+     "review_seconds_per_find, assumed (10 s per alarm)": {
+      "value": 7.4054,
+      "ci95": [
+       5.0353,
+       10.5774
+      ]
+     },
+     "review_seconds_per_find, low (5 s)": {
+      "value": 3.7027,
+      "ci95": [
+       2.5177,
+       5.2887
+      ]
+     },
+     "review_seconds_per_find, high (20 s)": {
+      "value": 14.8108,
+      "ci95": [
+       10.0706,
+       21.1549
+      ]
+     }
+    },
+    "0.5 false boxes/frame on MONET": {
+     "threshold": 0.2216,
+     "frames": 1105,
+     "flights_or_sequences": 119,
+     "false_alarms": 1213,
+     "true_finds": 460,
+     "people": 568,
+     "imaged_km2": 5.732,
+     "false_alarms_per_frame": {
+      "value": 1.0977,
+      "ci95": [
+       0.9169,
+       1.2882
+      ]
+     },
+     "false_alarms_per_find": {
+      "value": 2.637,
+      "ci95": [
+       2.0018,
+       3.6055
+      ]
+     },
+     "recall": {
+      "value": 0.8099,
+      "ci95": [
+       0.758,
+       0.8548
+      ]
+     },
+     "false_alarms_per_km2": {
+      "value": 211.6373,
+      "ci95": [
+       155.7456,
+       289.32
+      ]
+     },
+     "review_seconds_per_find, assumed (10 s per alarm)": {
+      "value": 26.3696,
+      "ci95": [
+       20.0177,
+       36.0547
+      ]
+     },
+     "review_seconds_per_find, low (5 s)": {
+      "value": 13.1848,
+      "ci95": [
+       10.0088,
+       18.0274
+      ]
+     },
+     "review_seconds_per_find, high (20 s)": {
+      "value": 52.7391,
+      "ci95": [
+       40.0354,
+       72.1094
+      ]
+     }
+    }
+   }
+  },
+  "airesq (hituav_only)": {
+   "input": "/Users/ai/Projects/aerial-awareness-d7nfak/results/hituav_only/test_airesq-tile320.dets.json.gz",
+   "frames": 1988,
+   "frames_without_footprint": 0,
+   "cameras": {
+    "MAVIC2-ENTERPRISE-ADVANCED": 12,
+    "M3T": 1221,
+    "ZH20T": 755
+   },
+   "by_threshold": {
+    "0.1 false boxes/frame on MONET": {
+     "threshold": 0.5732,
+     "frames": 1988,
+     "flights_or_sequences": 18,
+     "false_alarms": 1013,
+     "true_finds": 1165,
+     "people": 2643,
+     "imaged_km2": 131.387,
+     "false_alarms_per_frame": {
+      "value": 0.5096,
+      "ci95": [
+       0.2602,
+       0.7818
+      ]
+     },
+     "false_alarms_per_find": {
+      "value": 0.8695,
+      "ci95": [
+       0.5367,
+       1.1207
+      ]
+     },
+     "recall": {
+      "value": 0.4408,
+      "ci95": [
+       0.2446,
+       0.7125
+      ]
+     },
+     "false_alarms_per_km2": {
+      "value": 7.71,
+      "ci95": [
+       2.3243,
+       17.0095
+      ]
+     },
+     "review_seconds_per_find, assumed (10 s per alarm)": {
+      "value": 8.6953,
+      "ci95": [
+       5.3674,
+       11.207
+      ]
+     },
+     "review_seconds_per_find, low (5 s)": {
+      "value": 4.3476,
+      "ci95": [
+       2.6837,
+       5.6035
+      ]
+     },
+     "review_seconds_per_find, high (20 s)": {
+      "value": 17.3906,
+      "ci95": [
+       10.7347,
+       22.414
+      ]
+     }
+    },
+    "0.5 false boxes/frame on MONET": {
+     "threshold": 0.2216,
+     "frames": 1988,
+     "flights_or_sequences": 18,
+     "false_alarms": 5442,
+     "true_finds": 1721,
+     "people": 2643,
+     "imaged_km2": 131.387,
+     "false_alarms_per_frame": {
+      "value": 2.7374,
+      "ci95": [
+       1.2616,
+       3.9388
+      ]
+     },
+     "false_alarms_per_find": {
+      "value": 3.1621,
+      "ci95": [
+       1.3376,
+       4.6752
+      ]
+     },
+     "recall": {
+      "value": 0.6512,
+      "ci95": [
+       0.4774,
+       0.8708
+      ]
+     },
+     "false_alarms_per_km2": {
+      "value": 41.4196,
+      "ci95": [
+       9.2023,
+       97.5477
+      ]
+     },
+     "review_seconds_per_find, assumed (10 s per alarm)": {
+      "value": 31.6212,
+      "ci95": [
+       13.3763,
+       46.7516
+      ]
+     },
+     "review_seconds_per_find, low (5 s)": {
+      "value": 15.8106,
+      "ci95": [
+       6.6881,
+       23.3758
+      ]
+     },
+     "review_seconds_per_find, high (20 s)": {
+      "value": 63.2423,
+      "ci95": [
+       26.7526,
+       93.5032
+      ]
+     }
+    }
+   }
+  },
+  "wisard (hituav_only)": {
+   "input": "/Users/ai/Projects/aerial-awareness-d7nfak/results/hituav_only/test_wisard-tile320.dets.json.gz",
+   "frames": 4833,
+   "frames_without_footprint": 4833,
+   "cameras": {},
+   "by_threshold": {
+    "0.1 false boxes/frame on MONET": {
+     "threshold": 0.5732,
+     "frames": 4833,
+     "flights_or_sequences": 35,
+     "false_alarms": 2151,
+     "true_finds": 2272,
+     "people": 5533,
+     "imaged_km2": null,
+     "false_alarms_per_frame": {
+      "value": 0.4451,
+      "ci95": [
+       0.2943,
+       0.6443
+      ]
+     },
+     "false_alarms_per_find": {
+      "value": 0.9467,
+      "ci95": [
+       0.5443,
+       1.6458
+      ]
+     },
+     "recall": {
+      "value": 0.4106,
+      "ci95": [
+       0.3178,
+       0.5207
+      ]
+     },
+     "review_seconds_per_find, assumed (10 s per alarm)": {
+      "value": 9.4674,
+      "ci95": [
+       5.4426,
+       16.4583
+      ]
+     },
+     "review_seconds_per_find, low (5 s)": {
+      "value": 4.7337,
+      "ci95": [
+       2.7213,
+       8.2292
+      ]
+     },
+     "review_seconds_per_find, high (20 s)": {
+      "value": 18.9349,
+      "ci95": [
+       10.8851,
+       32.9167
+      ]
+     }
+    },
+    "0.5 false boxes/frame on MONET": {
+     "threshold": 0.2216,
+     "frames": 4833,
+     "flights_or_sequences": 35,
+     "false_alarms": 7660,
+     "true_finds": 2955,
+     "people": 5533,
+     "imaged_km2": null,
+     "false_alarms_per_frame": {
+      "value": 1.5849,
+      "ci95": [
+       1.2794,
+       2.0011
+      ]
+     },
+     "false_alarms_per_find": {
+      "value": 2.5922,
+      "ci95": [
+       1.7483,
+       4.1418
+      ]
+     },
+     "recall": {
+      "value": 0.5341,
+      "ci95": [
+       0.4272,
+       0.6598
+      ]
+     },
+     "review_seconds_per_find, assumed (10 s per alarm)": {
+      "value": 25.9222,
+      "ci95": [
+       17.4825,
+       41.4177
+      ]
+     },
+     "review_seconds_per_find, low (5 s)": {
+      "value": 12.9611,
+      "ci95": [
+       8.7413,
+       20.7088
+      ]
+     },
+     "review_seconds_per_find, high (20 s)": {
+      "value": 51.8443,
+      "ci95": [
+       34.965,
+       82.8354
+      ]
+     }
+    }
+   }
+  },
+  "hituav folds A+B+C pooled": {
+   "frames": 2898,
+   "by_threshold": {
+    "0.1 false boxes/frame on MONET": {
+     "threshold": 0.5732,
+     "frames": 2898,
+     "flights_or_sequences": 264,
+     "false_alarms": 2646,
+     "true_finds": 10197,
+     "people": 12312,
+     "imaged_km2": 12.998,
+     "false_alarms_per_frame": {
+      "value": 0.913,
+      "ci95": [
+       0.7352,
+       1.0902
+      ]
+     },
+     "false_alarms_per_find": {
+      "value": 0.2595,
+      "ci95": [
+       0.1888,
+       0.3816
+      ]
+     },
+     "recall": {
+      "value": 0.8282,
+      "ci95": [
+       0.779,
+       0.8559
+      ]
+     },
+     "false_alarms_per_km2": {
+      "value": 203.5671,
+      "ci95": [
+       144.4006,
+       272.3423
+      ]
+     },
+     "review_seconds_per_find, assumed (10 s per alarm)": {
+      "value": 2.5949,
+      "ci95": [
+       1.8884,
+       3.8158
+      ]
+     },
+     "review_seconds_per_find, low (5 s)": {
+      "value": 1.2974,
+      "ci95": [
+       0.9442,
+       1.9079
+      ]
+     },
+     "review_seconds_per_find, high (20 s)": {
+      "value": 5.1898,
+      "ci95": [
+       3.7769,
+       7.6316
+      ]
+     }
+    },
+    "0.5 false boxes/frame on MONET": {
+     "threshold": 0.2216,
+     "frames": 2898,
+     "flights_or_sequences": 264,
+     "false_alarms": 7325,
+     "true_finds": 11201,
+     "people": 12312,
+     "imaged_km2": 12.998,
+     "false_alarms_per_frame": {
+      "value": 2.5276,
+      "ci95": [
+       2.161,
+       2.9051
+      ]
+     },
+     "false_alarms_per_find": {
+      "value": 0.654,
+      "ci95": [
+       0.491,
+       0.9105
+      ]
+     },
+     "recall": {
+      "value": 0.9098,
+      "ci95": [
+       0.8681,
+       0.9326
+      ]
+     },
+     "false_alarms_per_km2": {
+      "value": 563.5407,
+      "ci95": [
+       413.7243,
+       742.4987
+      ]
+     },
+     "review_seconds_per_find, assumed (10 s per alarm)": {
+      "value": 6.5396,
+      "ci95": [
+       4.9105,
+       9.1052
+      ]
+     },
+     "review_seconds_per_find, low (5 s)": {
+      "value": 3.2698,
+      "ci95": [
+       2.4552,
+       4.5526
+      ]
+     },
+     "review_seconds_per_find, high (20 s)": {
+      "value": 13.0792,
+      "ci95": [
+       9.821,
+       18.2104
+      ]
+     }
+    }
+   }
+  }
+ },
+ "missing": []
+}
