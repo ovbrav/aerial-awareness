@@ -2,7 +2,7 @@
 license: other  # deployed weights: any use with HIT-UAV credit; thermal_v1 and thermal_v2: non-commercial; code: MIT
 base_model: RF-DETR Large (Roboflow, Apache-2.0)
 datasets:
-  - HIT-UAV (Zenodo record, "Other (Open)"; description adds CC0)
+  - HIT-UAV (CC BY 4.0 in its GitHub repo; CC0 on its Zenodo record)
 pipeline_tag: object-detection
 tags: [thermal, search-and-rescue, drone, person-detection]
 ---
@@ -32,7 +32,7 @@ a search team can check a short list of places instead of hours of video. It was
 
 | Data | What | License | Used for |
 |---|---|---|---|
-| HIT-UAV | 2,898 thermal images from 60-130 m over a university campus, persons and vehicles | Zenodo "Other (Open)", description adds CC0 | training (official train split) and testing |
+| HIT-UAV | 2,898 thermal images from 60-130 m, persons and vehicles; official split 2,029 train / 290 validation / 579 test | CC BY 4.0 (GitHub repo LICENSE); CC0 on its Zenodo record | training (train split), picking the best epoch (validation split) and testing (test split) |
 
 Fine-tuned from the public RF-DETR Large checkpoint at 896 px. No other drone data was used.
 

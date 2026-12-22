@@ -28,7 +28,7 @@ Code is MIT/Apache-style; RF-DETR base weights are Apache-2.0 (sizes Large and b
 
 | Dataset | Module | What it is | License | Tier | Size |
 |---|---|---|---|---|---|
-| [HIT-UAV](https://github.com/suojiashun/HIT-UAV-Infrared-Thermal-Dataset) | Search & rescue, traffic | 2,898 drone thermal images: people, cars, bicycles, other vehicles, 60-130 m altitude, day and night | CC BY 4.0 (repo LICENSE); its Zenodo record says "Other (Open)" and the description adds CC0. All allow this use with credit | A | ~1.2 GB |
+| [HIT-UAV](https://github.com/suojiashun/HIT-UAV-Infrared-Thermal-Dataset) | Search & rescue, traffic | 2,898 drone thermal images: people, cars, bicycles, other vehicles, 60-130 m altitude, day and night | CC BY 4.0 (repo LICENSE); CC0 1.0 on its Zenodo record (v1.2.1). Both allow this use; credit given | A | ~1.2 GB |
 | [BIRDSAI / Conservation Drones](https://lila.science/datasets/conservationdrones) | Search & rescue, wildlife | ~62k night thermal frames from fixed-wing drones in Southern Africa: humans and animals, with track IDs | CDLA-Permissive 1.0 (LILA page) | A | 4 GB real |
 | BIRDSAI simulated | Synthetic rare cases | AirSim-rendered thermal videos of humans and animals | CDLA-Permissive 1.0 | A | 42 GB |
 | [VisDrone2019-DET](https://github.com/VisDrone/VisDrone-Dataset) | Traffic, crowd, parking | 10k drone images, 10 classes (pedestrian, car, van, truck, bus, motor...) | Research / non-commercial (no LICENSE in repo; mirrors list CC BY-NC-SA 3.0 or CC BY-SA 3.0) | B | 1.9 GB |

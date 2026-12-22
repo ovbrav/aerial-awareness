@@ -1,0 +1,13 @@
+Aerial Awareness thermal person detector (hituav_only)
+https://github.com/ovbrav/aerial-awareness
+
+These weights are a modified version of the RF-DETR Large COCO checkpoint
+(rf-detr-large-2026.pth) by Roboflow, licensed under the Apache License 2.0:
+https://github.com/roboflow/rf-detr
+Change made: fine-tuned on the HIT-UAV training split.
+
+HIT-UAV dataset: Suo, J., Wang, T., Zhang, X., Chen, H., Zhou, W. and Shi, W.,
+"HIT-UAV: A high-altitude infrared thermal dataset for Unmanned Aerial
+Vehicle-based object detection", Scientific Data 10, 227 (2023).
+https://github.com/suojiashun/HIT-UAV-Infrared-Thermal-Dataset
+Licensed under CC BY 4.0. No dataset images are included here.
