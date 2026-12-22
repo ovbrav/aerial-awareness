@@ -4,8 +4,10 @@
 on the ground, and plans where three drones look next.** A person reviews every alarm, and the
 project never follows or identifies anyone.
 
+I set the goals and direct the work; AI coding agents write most of the code.
+
 <p align="center"><img src="docs/demo.gif" width="360" alt="Raw night thermal footage, then the detector's view: each person found becomes a glowing node, then the headline scores"></p>
-<p align="center"><sub>Real night footage the detector never trained on (BIRDSAI, CDLA-Permissive). Full-quality video: <a href="docs/demo_video_pro.mp4">docs/demo_video_pro.mp4</a></sub></p>
+<p align="center"><sub>Real night footage from the BIRDSAI test split, which was kept out of training (CDLA-Permissive). Full-quality video: <a href="docs/demo_video_pro.mp4">docs/demo_video_pro.mp4</a></sub></p>
 
 ### How well, on what data
 
@@ -25,8 +27,8 @@ rescue-footage frame was ever used for training.
 Deployed model `hituav_only` (picked on the MONET stand-in set before the final rescue-footage run;
 see [DECISIONS.md](DECISIONS.md)). Intervals are 95 %, from resampling whole flights. On the official
 split at 1 false box per 10 frames it finds 78 % of people per look, with 22 false alarms per km² of
-ground imaged. The models were trained on a campus and on savanna, so a big drop on real wilderness
-footage was expected; closing it is open work, not a claim.
+ground imaged. The deployed model was trained on one campus (HIT-UAV); two comparison models also used savanna
+footage (BIRDSAI). A big drop on wilderness footage was expected; closing it is open work, not a claim.
 The diagnosis behind that sentence (two thirds of AIResQ's people are under 16 px; WiSARD's misses
 are oblique close-range views) and the fix list frozen before any rerun are in
 [DECISIONS.md](DECISIONS.md).
@@ -60,7 +62,7 @@ Model card, intended use and licenses: [MODEL_CARD.md](MODEL_CARD.md). Datasets:
 
 ## What it does
 
-- **Detects people, animals and vehicles** in thermal (and colour) drone imagery with one RF-DETR
+- **Detects people, cars and bicycles** in thermal (and colour) drone imagery with one RF-DETR
   Large model (Apache-2.0), trained on a Mac Studio.
 - **Zoomed tiling** for people only 5-10 pixels tall: each frame is also scored as overlapping
   2x-zoom tiles, and the boxes are merged.
@@ -171,7 +173,7 @@ from resampling whole flights]; recall at 0.1 false boxes per frame (threshold s
 What this says, plainly:
 - **The fix list was a negative result on the set used to choose.** thermal_v2 barely moved past
   thermal_v1 on MONET and stayed well below the HIT-UAV-only model, so `hituav_only` was kept.
-- **On the real rescue footage the picture is mixed.** `hituav_only` is best on AIResQ; thermal_v2 is
+- **On the outside test footage the picture is mixed.** `hituav_only` is best on AIResQ; thermal_v2 is
   best on WiSARD (0.454 tiled, 0.487 full frame). The intervals overlap heavily, so no model is
   clearly better there, and the choice is not changed after looking.
 - All three are level on the HIT-UAV official split (about 0.95).
