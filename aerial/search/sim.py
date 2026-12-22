@@ -116,14 +116,56 @@ def place_targets(world: World, rng, n_people=1, off_prior=0.2, animals_per_km2=
     return out
 
 
-def sense_fast(drone: Drone, targets, shared: SharedMap, t, rng, recall=0.8, fa_rate=0.05, loc_err_m=3.0):
+class CorrelatedLooks:
+    """Optional dependence between repeat looks at the same person (Gaussian copula); default off.
+
+    A look detects the person when z = sqrt(rho)*u + sqrt(1-rho)*e < Phi^-1(p), where p is the usual
+    recall x visibility, e = Phi^-1(r) with r the same uniform draw the independent model uses (so the main
+    random stream, and with it the worlds and the paths, is consumed exactly as before), and u comes from a
+    separate stream. Each look keeps detection probability p; only the dependence changes. rho = 0 gives
+    the independent model exactly. Modes: "person" draws one u per person for the whole search, shared by
+    all drones (the pessimistic end); "pass" redraws u when the person has not been looked at for gap_s
+    seconds or a different drone looks. Only people are correlated; decoys and noise are unchanged, and the
+    planners' map update still assumes independent looks.
+    """
+
+    def __init__(self, mode: str, rho: float, seed: int, gap_s: float = 60.0):
+        from statistics import NormalDist
+
+        assert mode in ("person", "pass") and 0.0 <= rho <= 1.0
+        self.mode, self.rho, self.gap_s = mode, rho, gap_s
+        self.a, self.b = float(np.sqrt(rho)), float(np.sqrt(1.0 - rho))
+        self.rng = np.random.default_rng([seed, 7_919])    # separate stream for the shared component u
+        self.nd = NormalDist()
+        self.state = {}                                     # id(target) -> [u, last look t, last drone]
+
+    def detect(self, tg, drone_id, t, r, p):
+        if p <= 0.0:
+            return False
+        if p >= 1.0:
+            return True
+        st = self.state.get(id(tg))
+        if st is None or (self.mode == "pass" and (t - st[1] > self.gap_s or drone_id != st[2])):
+            st = [float(self.rng.standard_normal()), t, drone_id]
+            self.state[id(tg)] = st
+        st[1], st[2] = t, drone_id
+        if self.rho == 0.0:
+            return r < p
+        e = self.nd.inv_cdf(min(max(r, 1e-12), 1 - 1e-12))
+        return self.a * st[0] + self.b * e < self.nd.inv_cdf(p)
+
+
+def sense_fast(drone: Drone, targets, shared: SharedMap, t, rng, recall=0.8, fa_rate=0.05, loc_err_m=3.0,
+               corr: CorrelatedLooks | None = None):
     """One look: update the shared map and return detections (in map metres, with a few metres of error)."""
     shared.look(drone.xy, drone.half_w, recall)
     dets = []
     for tg in targets:
         if np.all(np.abs(tg.xy - drone.xy) < drone.half_w):
             p = recall * tg.visibility * DECOY_RATE[tg.kind]
-            if rng.random() < p:
+            r = rng.random()
+            hit = corr.detect(tg, drone.id, t, r, p) if (corr is not None and tg.kind == "person") else r < p
+            if hit:
                 dets.append(Detection(t, drone.id, drone.pass_id, tg.xy + rng.normal(0, loc_err_m, 2),
                                       float(rng.uniform(0.4, 0.95)), tg.kind))
                 if tg.kind == "person" and tg.found_at is None:
@@ -148,9 +190,12 @@ def fly(drone: Drone, dt):
 
 
 def run_search(world: World, planner, n_drones=3, minutes=120, seed=0, dt=1.0, recall=0.8,
-               fa_rate=0.05, record_every=60, on_step=None, off_prior=0.2):
-    """Simulate one search. Returns a curve of POS and people found over time, plus the shared map."""
+               fa_rate=0.05, record_every=60, on_step=None, off_prior=0.2, look_corr=None):
+    """Simulate one search. Returns a curve of POS and people found over time, plus the shared map.
+
+    look_corr: None (independent looks, the default) or (mode, rho) for CorrelatedLooks."""
     rng = np.random.default_rng(seed)
+    corr = None if look_corr is None else CorrelatedLooks(look_corr[0], look_corr[1], seed)
     targets = place_targets(world, rng, off_prior=off_prior)
     shared = SharedMap(world)
     drones = [Drone(i, np.zeros(2)) for i in range(n_drones)]   # all launch at the IPP
@@ -162,7 +207,7 @@ def run_search(world: World, planner, n_drones=3, minutes=120, seed=0, dt=1.0, r
                 d.route = [np.asarray(p, float) for p in planner.next_leg(d, t)]
                 d.pass_id += 1
             fly(d, dt)
-            sense_fast(d, targets, shared, t, rng, recall, fa_rate)
+            sense_fast(d, targets, shared, t, rng, recall, fa_rate, corr=corr)
         if on_step:
             on_step(t, drones, shared)
         if int(t) % record_every == 0:
