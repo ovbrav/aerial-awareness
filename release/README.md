@@ -23,9 +23,9 @@ It is the deployed model (`hituav_only`) of
 [github.com/ovbrav/aerial-awareness](https://github.com/ovbrav/aerial-awareness), which adds zoomed tiling,
 alarms grouped by place on the ground, and multi-drone search planning.
 
-* **File:** `aerial-awareness-rfdetr-large.pth` (@@MB@@ MB, inference only, no optimizer state)
-* **sha256:** `@@SHA@@`
-* **Architecture:** RF-DETR Large, input resolution @@RES@@
+* **File:** `aerial-awareness-rfdetr-large.pth` (136.6 MB, inference only, no optimizer state)
+* **sha256:** `34fed7e71ababb7fb18aca00509edd8264897eff747653f5c05c8fe8d185d9fd`
+* **Architecture:** RF-DETR Large, input resolution 896
 * **Started from:** the public COCO-pretrained RF-DETR Large checkpoint (Apache-2.0)
 * **Trained on:** the official HIT-UAV training split only: 2,029 thermal images with 8,533 labelled people,
   taken from 60 to 130 m. Its 290 validation images picked the best epoch. No other drone data.
@@ -64,7 +64,7 @@ from huggingface_hub import hf_hub_download
 from rfdetr import RFDETRLarge
 
 weights = hf_hub_download("ovbrav/aerial-awareness", "aerial-awareness-rfdetr-large.pth")
-model = RFDETRLarge(pretrain_weights=weights, resolution=@@RES@@, num_classes=9)
+model = RFDETRLarge(pretrain_weights=weights, resolution=896, num_classes=9)
 found = model.predict("thermal_frame.jpg", threshold=0.57)
 people = found[found.class_id == 0]  # 0 = person
 print(people.xyxy, people.confidence)
