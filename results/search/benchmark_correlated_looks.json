@@ -1,0 +1,3321 @@
+{
+ "setup": "Grid, fixed in DECISIONS.md (2026-12-22) before running: per-look rates 0.80 (reference) and the measured AIResQ and WiSARD recalls at 0.1 false boxes/frame on MONET (0.4408, 0.4106); rho 0, 0.25, 0.5, 0.75, 0.9, 1.0; mode \"person\" with all three planners and mode \"pass\" (u redrawn after 60 s unseen or a different drone) with spiral only; 50 seeds, 120 minutes, 3 drones, everything else as benchmark.py. rho 0 must reproduce results/search/benchmark_measured_recall.json exactly; the run stops if it does not. Reported: share of people found within 120 min (and at 15/30/60/90), with 95% bootstrap intervals over seeds (10,000 draws). The planners' own map update still assumes independent looks (unchanged); only the detection draw changes. Resumable: finished runs are kept in ~/local/cpu_work/correlated_looks/rows.jsonl. ",
+ "model": "Gaussian copula: detected if sqrt(rho)*u + sqrt(1-rho)*e < Phi^-1(p_eff), p_eff = rate x canopy visibility; e from the same uniform draw the independent model uses, u from a separate stream (aerial/search/sim.py, CorrelatedLooks). Each look keeps probability p_eff.",
+ "planner_belief_update": "unchanged: the planners still update their map as if looks were independent",
+ "rho0_check": [
+  {
+   "rate": 0.8,
+   "mode": "person",
+   "planner": "lawnmower",
+   "matches_benchmark_measured_recall": true
+  },
+  {
+   "rate": 0.8,
+   "mode": "person",
+   "planner": "spiral",
+   "matches_benchmark_measured_recall": true
+  },
+  {
+   "rate": 0.8,
+   "mode": "person",
+   "planner": "greedy",
+   "matches_benchmark_measured_recall": true
+  },
+  {
+   "rate": 0.8,
+   "mode": "pass",
+   "planner": "spiral",
+   "matches_benchmark_measured_recall": true
+  },
+  {
+   "rate": 0.4408,
+   "mode": "person",
+   "planner": "lawnmower",
+   "matches_benchmark_measured_recall": true
+  },
+  {
+   "rate": 0.4408,
+   "mode": "person",
+   "planner": "spiral",
+   "matches_benchmark_measured_recall": true
+  },
+  {
+   "rate": 0.4408,
+   "mode": "person",
+   "planner": "greedy",
+   "matches_benchmark_measured_recall": true
+  },
+  {
+   "rate": 0.4408,
+   "mode": "pass",
+   "planner": "spiral",
+   "matches_benchmark_measured_recall": true
+  },
+  {
+   "rate": 0.4106,
+   "mode": "person",
+   "planner": "lawnmower",
+   "matches_benchmark_measured_recall": true
+  },
+  {
+   "rate": 0.4106,
+   "mode": "person",
+   "planner": "spiral",
+   "matches_benchmark_measured_recall": true
+  },
+  {
+   "rate": 0.4106,
+   "mode": "person",
+   "planner": "greedy",
+   "matches_benchmark_measured_recall": true
+  },
+  {
+   "rate": 0.4106,
+   "mode": "pass",
+   "planner": "spiral",
+   "matches_benchmark_measured_recall": true
+  }
+ ],
+ "rows": [
+  {
+   "rate_label": "assumed 0.8 (reference)",
+   "recall_per_look": 0.8,
+   "mode": "person",
+   "rho": 0.0,
+   "planner": "lawnmower",
+   "people_found": {
+    "15": {
+     "share": 0.08,
+     "ci95": [
+      0.02,
+      0.16
+     ]
+    },
+    "30": {
+     "share": 0.16,
+     "ci95": [
+      0.06,
+      0.26
+     ]
+    },
+    "60": {
+     "share": 0.22,
+     "ci95": [
+      0.1,
+      0.34
+     ]
+    },
+    "90": {
+     "share": 0.3,
+     "ci95": [
+      0.18,
+      0.44
+     ]
+    },
+    "120": {
+     "share": 0.32,
+     "ci95": [
+      0.2,
+      0.44
+     ]
+    }
+   },
+   "mean_pos_120": 0.357
+  },
+  {
+   "rate_label": "assumed 0.8 (reference)",
+   "recall_per_look": 0.8,
+   "mode": "person",
+   "rho": 0.0,
+   "planner": "spiral",
+   "people_found": {
+    "15": {
+     "share": 0.2,
+     "ci95": [
+      0.1,
+      0.32
+     ]
+    },
+    "30": {
+     "share": 0.38,
+     "ci95": [
+      0.24,
+      0.52
+     ]
+    },
+    "60": {
+     "share": 0.5,
+     "ci95": [
+      0.36,
+      0.64
+     ]
+    },
+    "90": {
+     "share": 0.58,
+     "ci95": [
+      0.44,
+      0.72
+     ]
+    },
+    "120": {
+     "share": 0.64,
+     "ci95": [
+      0.5,
+      0.78
+     ]
+    }
+   },
+   "mean_pos_120": 0.588
+  },
+  {
+   "rate_label": "assumed 0.8 (reference)",
+   "recall_per_look": 0.8,
+   "mode": "person",
+   "rho": 0.0,
+   "planner": "greedy",
+   "people_found": {
+    "15": {
+     "share": 0.2,
+     "ci95": [
+      0.1,
+      0.32
+     ]
+    },
+    "30": {
+     "share": 0.28,
+     "ci95": [
+      0.16,
+      0.4
+     ]
+    },
+    "60": {
+     "share": 0.4,
+     "ci95": [
+      0.26,
+      0.54
+     ]
+    },
+    "90": {
+     "share": 0.46,
+     "ci95": [
+      0.32,
+      0.6
+     ]
+    },
+    "120": {
+     "share": 0.46,
+     "ci95": [
+      0.32,
+      0.6
+     ]
+    }
+   },
+   "mean_pos_120": 0.566
+  },
+  {
+   "rate_label": "assumed 0.8 (reference)",
+   "recall_per_look": 0.8,
+   "mode": "person",
+   "rho": 0.25,
+   "planner": "lawnmower",
+   "people_found": {
+    "15": {
+     "share": 0.06,
+     "ci95": [
+      0.0,
+      0.14
+     ]
+    },
+    "30": {
+     "share": 0.14,
+     "ci95": [
+      0.06,
+      0.24
+     ]
+    },
+    "60": {
+     "share": 0.22,
+     "ci95": [
+      0.12,
+      0.34
+     ]
+    },
+    "90": {
+     "share": 0.3,
+     "ci95": [
+      0.18,
+      0.44
+     ]
+    },
+    "120": {
+     "share": 0.32,
+     "ci95": [
+      0.2,
+      0.46
+     ]
+    }
+   },
+   "mean_pos_120": 0.357
+  },
+  {
+   "rate_label": "assumed 0.8 (reference)",
+   "recall_per_look": 0.8,
+   "mode": "person",
+   "rho": 0.25,
+   "planner": "spiral",
+   "people_found": {
+    "15": {
+     "share": 0.2,
+     "ci95": [
+      0.1,
+      0.32
+     ]
+    },
+    "30": {
+     "share": 0.38,
+     "ci95": [
+      0.24,
+      0.52
+     ]
+    },
+    "60": {
+     "share": 0.48,
+     "ci95": [
+      0.34,
+      0.62
+     ]
+    },
+    "90": {
+     "share": 0.54,
+     "ci95": [
+      0.4,
+      0.68
+     ]
+    },
+    "120": {
+     "share": 0.62,
+     "ci95": [
+      0.48,
+      0.76
+     ]
+    }
+   },
+   "mean_pos_120": 0.588
+  },
+  {
+   "rate_label": "assumed 0.8 (reference)",
+   "recall_per_look": 0.8,
+   "mode": "person",
+   "rho": 0.25,
+   "planner": "greedy",
+   "people_found": {
+    "15": {
+     "share": 0.14,
+     "ci95": [
+      0.06,
+      0.24
+     ]
+    },
+    "30": {
+     "share": 0.24,
+     "ci95": [
+      0.12,
+      0.36
+     ]
+    },
+    "60": {
+     "share": 0.3,
+     "ci95": [
+      0.18,
+      0.44
+     ]
+    },
+    "90": {
+     "share": 0.4,
+     "ci95": [
+      0.26,
+      0.54
+     ]
+    },
+    "120": {
+     "share": 0.44,
+     "ci95": [
+      0.3,
+      0.58
+     ]
+    }
+   },
+   "mean_pos_120": 0.566
+  },
+  {
+   "rate_label": "assumed 0.8 (reference)",
+   "recall_per_look": 0.8,
+   "mode": "person",
+   "rho": 0.5,
+   "planner": "lawnmower",
+   "people_found": {
+    "15": {
+     "share": 0.06,
+     "ci95": [
+      0.0,
+      0.14
+     ]
+    },
+    "30": {
+     "share": 0.14,
+     "ci95": [
+      0.06,
+      0.24
+     ]
+    },
+    "60": {
+     "share": 0.22,
+     "ci95": [
+      0.12,
+      0.34
+     ]
+    },
+    "90": {
+     "share": 0.28,
+     "ci95": [
+      0.16,
+      0.4
+     ]
+    },
+    "120": {
+     "share": 0.3,
+     "ci95": [
+      0.18,
+      0.42
+     ]
+    }
+   },
+   "mean_pos_120": 0.357
+  },
+  {
+   "rate_label": "assumed 0.8 (reference)",
+   "recall_per_look": 0.8,
+   "mode": "person",
+   "rho": 0.5,
+   "planner": "spiral",
+   "people_found": {
+    "15": {
+     "share": 0.18,
+     "ci95": [
+      0.08,
+      0.3
+     ]
+    },
+    "30": {
+     "share": 0.34,
+     "ci95": [
+      0.22,
+      0.48
+     ]
+    },
+    "60": {
+     "share": 0.38,
+     "ci95": [
+      0.26,
+      0.52
+     ]
+    },
+    "90": {
+     "share": 0.44,
+     "ci95": [
+      0.3,
+      0.58
+     ]
+    },
+    "120": {
+     "share": 0.52,
+     "ci95": [
+      0.38,
+      0.66
+     ]
+    }
+   },
+   "mean_pos_120": 0.588
+  },
+  {
+   "rate_label": "assumed 0.8 (reference)",
+   "recall_per_look": 0.8,
+   "mode": "person",
+   "rho": 0.5,
+   "planner": "greedy",
+   "people_found": {
+    "15": {
+     "share": 0.14,
+     "ci95": [
+      0.06,
+      0.24
+     ]
+    },
+    "30": {
+     "share": 0.2,
+     "ci95": [
+      0.1,
+      0.32
+     ]
+    },
+    "60": {
+     "share": 0.26,
+     "ci95": [
+      0.14,
+      0.38
+     ]
+    },
+    "90": {
+     "share": 0.32,
+     "ci95": [
+      0.2,
+      0.44
+     ]
+    },
+    "120": {
+     "share": 0.34,
+     "ci95": [
+      0.22,
+      0.48
+     ]
+    }
+   },
+   "mean_pos_120": 0.566
+  },
+  {
+   "rate_label": "assumed 0.8 (reference)",
+   "recall_per_look": 0.8,
+   "mode": "person",
+   "rho": 0.75,
+   "planner": "lawnmower",
+   "people_found": {
+    "15": {
+     "share": 0.02,
+     "ci95": [
+      0.0,
+      0.06
+     ]
+    },
+    "30": {
+     "share": 0.12,
+     "ci95": [
+      0.04,
+      0.22
+     ]
+    },
+    "60": {
+     "share": 0.18,
+     "ci95": [
+      0.08,
+      0.3
+     ]
+    },
+    "90": {
+     "share": 0.24,
+     "ci95": [
+      0.12,
+      0.36
+     ]
+    },
+    "120": {
+     "share": 0.26,
+     "ci95": [
+      0.14,
+      0.38
+     ]
+    }
+   },
+   "mean_pos_120": 0.357
+  },
+  {
+   "rate_label": "assumed 0.8 (reference)",
+   "recall_per_look": 0.8,
+   "mode": "person",
+   "rho": 0.75,
+   "planner": "spiral",
+   "people_found": {
+    "15": {
+     "share": 0.12,
+     "ci95": [
+      0.04,
+      0.22
+     ]
+    },
+    "30": {
+     "share": 0.26,
+     "ci95": [
+      0.14,
+      0.38
+     ]
+    },
+    "60": {
+     "share": 0.3,
+     "ci95": [
+      0.18,
+      0.44
+     ]
+    },
+    "90": {
+     "share": 0.36,
+     "ci95": [
+      0.24,
+      0.5
+     ]
+    },
+    "120": {
+     "share": 0.44,
+     "ci95": [
+      0.3,
+      0.58
+     ]
+    }
+   },
+   "mean_pos_120": 0.588
+  },
+  {
+   "rate_label": "assumed 0.8 (reference)",
+   "recall_per_look": 0.8,
+   "mode": "person",
+   "rho": 0.75,
+   "planner": "greedy",
+   "people_found": {
+    "15": {
+     "share": 0.08,
+     "ci95": [
+      0.02,
+      0.16
+     ]
+    },
+    "30": {
+     "share": 0.14,
+     "ci95": [
+      0.06,
+      0.24
+     ]
+    },
+    "60": {
+     "share": 0.2,
+     "ci95": [
+      0.1,
+      0.32
+     ]
+    },
+    "90": {
+     "share": 0.28,
+     "ci95": [
+      0.16,
+      0.4
+     ]
+    },
+    "120": {
+     "share": 0.28,
+     "ci95": [
+      0.16,
+      0.4
+     ]
+    }
+   },
+   "mean_pos_120": 0.566
+  },
+  {
+   "rate_label": "assumed 0.8 (reference)",
+   "recall_per_look": 0.8,
+   "mode": "person",
+   "rho": 0.9,
+   "planner": "lawnmower",
+   "people_found": {
+    "15": {
+     "share": 0.02,
+     "ci95": [
+      0.0,
+      0.06
+     ]
+    },
+    "30": {
+     "share": 0.1,
+     "ci95": [
+      0.02,
+      0.18
+     ]
+    },
+    "60": {
+     "share": 0.18,
+     "ci95": [
+      0.08,
+      0.3
+     ]
+    },
+    "90": {
+     "share": 0.24,
+     "ci95": [
+      0.12,
+      0.36
+     ]
+    },
+    "120": {
+     "share": 0.26,
+     "ci95": [
+      0.14,
+      0.38
+     ]
+    }
+   },
+   "mean_pos_120": 0.357
+  },
+  {
+   "rate_label": "assumed 0.8 (reference)",
+   "recall_per_look": 0.8,
+   "mode": "person",
+   "rho": 0.9,
+   "planner": "spiral",
+   "people_found": {
+    "15": {
+     "share": 0.1,
+     "ci95": [
+      0.02,
+      0.18
+     ]
+    },
+    "30": {
+     "share": 0.22,
+     "ci95": [
+      0.12,
+      0.34
+     ]
+    },
+    "60": {
+     "share": 0.26,
+     "ci95": [
+      0.14,
+      0.38
+     ]
+    },
+    "90": {
+     "share": 0.32,
+     "ci95": [
+      0.2,
+      0.44
+     ]
+    },
+    "120": {
+     "share": 0.4,
+     "ci95": [
+      0.26,
+      0.54
+     ]
+    }
+   },
+   "mean_pos_120": 0.588
+  },
+  {
+   "rate_label": "assumed 0.8 (reference)",
+   "recall_per_look": 0.8,
+   "mode": "person",
+   "rho": 0.9,
+   "planner": "greedy",
+   "people_found": {
+    "15": {
+     "share": 0.08,
+     "ci95": [
+      0.02,
+      0.16
+     ]
+    },
+    "30": {
+     "share": 0.14,
+     "ci95": [
+      0.06,
+      0.24
+     ]
+    },
+    "60": {
+     "share": 0.2,
+     "ci95": [
+      0.1,
+      0.32
+     ]
+    },
+    "90": {
+     "share": 0.26,
+     "ci95": [
+      0.14,
+      0.38
+     ]
+    },
+    "120": {
+     "share": 0.26,
+     "ci95": [
+      0.14,
+      0.38
+     ]
+    }
+   },
+   "mean_pos_120": 0.566
+  },
+  {
+   "rate_label": "assumed 0.8 (reference)",
+   "recall_per_look": 0.8,
+   "mode": "person",
+   "rho": 1.0,
+   "planner": "lawnmower",
+   "people_found": {
+    "15": {
+     "share": 0.02,
+     "ci95": [
+      0.0,
+      0.06
+     ]
+    },
+    "30": {
+     "share": 0.08,
+     "ci95": [
+      0.02,
+      0.16
+     ]
+    },
+    "60": {
+     "share": 0.12,
+     "ci95": [
+      0.04,
+      0.22
+     ]
+    },
+    "90": {
+     "share": 0.16,
+     "ci95": [
+      0.06,
+      0.26
+     ]
+    },
+    "120": {
+     "share": 0.18,
+     "ci95": [
+      0.08,
+      0.3
+     ]
+    }
+   },
+   "mean_pos_120": 0.357
+  },
+  {
+   "rate_label": "assumed 0.8 (reference)",
+   "recall_per_look": 0.8,
+   "mode": "person",
+   "rho": 1.0,
+   "planner": "spiral",
+   "people_found": {
+    "15": {
+     "share": 0.1,
+     "ci95": [
+      0.02,
+      0.18
+     ]
+    },
+    "30": {
+     "share": 0.2,
+     "ci95": [
+      0.1,
+      0.32
+     ]
+    },
+    "60": {
+     "share": 0.24,
+     "ci95": [
+      0.12,
+      0.36
+     ]
+    },
+    "90": {
+     "share": 0.28,
+     "ci95": [
+      0.16,
+      0.4
+     ]
+    },
+    "120": {
+     "share": 0.34,
+     "ci95": [
+      0.22,
+      0.48
+     ]
+    }
+   },
+   "mean_pos_120": 0.588
+  },
+  {
+   "rate_label": "assumed 0.8 (reference)",
+   "recall_per_look": 0.8,
+   "mode": "person",
+   "rho": 1.0,
+   "planner": "greedy",
+   "people_found": {
+    "15": {
+     "share": 0.08,
+     "ci95": [
+      0.02,
+      0.16
+     ]
+    },
+    "30": {
+     "share": 0.1,
+     "ci95": [
+      0.02,
+      0.18
+     ]
+    },
+    "60": {
+     "share": 0.14,
+     "ci95": [
+      0.06,
+      0.24
+     ]
+    },
+    "90": {
+     "share": 0.2,
+     "ci95": [
+      0.1,
+      0.32
+     ]
+    },
+    "120": {
+     "share": 0.2,
+     "ci95": [
+      0.1,
+      0.32
+     ]
+    }
+   },
+   "mean_pos_120": 0.566
+  },
+  {
+   "rate_label": "assumed 0.8 (reference)",
+   "recall_per_look": 0.8,
+   "mode": "pass",
+   "rho": 0.0,
+   "planner": "spiral",
+   "people_found": {
+    "15": {
+     "share": 0.2,
+     "ci95": [
+      0.1,
+      0.32
+     ]
+    },
+    "30": {
+     "share": 0.38,
+     "ci95": [
+      0.24,
+      0.52
+     ]
+    },
+    "60": {
+     "share": 0.5,
+     "ci95": [
+      0.36,
+      0.64
+     ]
+    },
+    "90": {
+     "share": 0.58,
+     "ci95": [
+      0.44,
+      0.72
+     ]
+    },
+    "120": {
+     "share": 0.64,
+     "ci95": [
+      0.5,
+      0.78
+     ]
+    }
+   },
+   "mean_pos_120": 0.588
+  },
+  {
+   "rate_label": "assumed 0.8 (reference)",
+   "recall_per_look": 0.8,
+   "mode": "pass",
+   "rho": 0.25,
+   "planner": "spiral",
+   "people_found": {
+    "15": {
+     "share": 0.2,
+     "ci95": [
+      0.1,
+      0.32
+     ]
+    },
+    "30": {
+     "share": 0.38,
+     "ci95": [
+      0.24,
+      0.52
+     ]
+    },
+    "60": {
+     "share": 0.48,
+     "ci95": [
+      0.34,
+      0.62
+     ]
+    },
+    "90": {
+     "share": 0.54,
+     "ci95": [
+      0.4,
+      0.68
+     ]
+    },
+    "120": {
+     "share": 0.62,
+     "ci95": [
+      0.48,
+      0.76
+     ]
+    }
+   },
+   "mean_pos_120": 0.588
+  },
+  {
+   "rate_label": "assumed 0.8 (reference)",
+   "recall_per_look": 0.8,
+   "mode": "pass",
+   "rho": 0.5,
+   "planner": "spiral",
+   "people_found": {
+    "15": {
+     "share": 0.16,
+     "ci95": [
+      0.06,
+      0.26
+     ]
+    },
+    "30": {
+     "share": 0.32,
+     "ci95": [
+      0.2,
+      0.46
+     ]
+    },
+    "60": {
+     "share": 0.38,
+     "ci95": [
+      0.26,
+      0.52
+     ]
+    },
+    "90": {
+     "share": 0.44,
+     "ci95": [
+      0.3,
+      0.58
+     ]
+    },
+    "120": {
+     "share": 0.52,
+     "ci95": [
+      0.38,
+      0.66
+     ]
+    }
+   },
+   "mean_pos_120": 0.588
+  },
+  {
+   "rate_label": "assumed 0.8 (reference)",
+   "recall_per_look": 0.8,
+   "mode": "pass",
+   "rho": 0.75,
+   "planner": "spiral",
+   "people_found": {
+    "15": {
+     "share": 0.12,
+     "ci95": [
+      0.04,
+      0.22
+     ]
+    },
+    "30": {
+     "share": 0.26,
+     "ci95": [
+      0.14,
+      0.38
+     ]
+    },
+    "60": {
+     "share": 0.3,
+     "ci95": [
+      0.18,
+      0.44
+     ]
+    },
+    "90": {
+     "share": 0.36,
+     "ci95": [
+      0.24,
+      0.5
+     ]
+    },
+    "120": {
+     "share": 0.44,
+     "ci95": [
+      0.3,
+      0.58
+     ]
+    }
+   },
+   "mean_pos_120": 0.588
+  },
+  {
+   "rate_label": "assumed 0.8 (reference)",
+   "recall_per_look": 0.8,
+   "mode": "pass",
+   "rho": 0.9,
+   "planner": "spiral",
+   "people_found": {
+    "15": {
+     "share": 0.1,
+     "ci95": [
+      0.02,
+      0.18
+     ]
+    },
+    "30": {
+     "share": 0.22,
+     "ci95": [
+      0.12,
+      0.34
+     ]
+    },
+    "60": {
+     "share": 0.26,
+     "ci95": [
+      0.14,
+      0.38
+     ]
+    },
+    "90": {
+     "share": 0.32,
+     "ci95": [
+      0.2,
+      0.44
+     ]
+    },
+    "120": {
+     "share": 0.4,
+     "ci95": [
+      0.26,
+      0.54
+     ]
+    }
+   },
+   "mean_pos_120": 0.588
+  },
+  {
+   "rate_label": "assumed 0.8 (reference)",
+   "recall_per_look": 0.8,
+   "mode": "pass",
+   "rho": 1.0,
+   "planner": "spiral",
+   "people_found": {
+    "15": {
+     "share": 0.1,
+     "ci95": [
+      0.02,
+      0.18
+     ]
+    },
+    "30": {
+     "share": 0.22,
+     "ci95": [
+      0.12,
+      0.34
+     ]
+    },
+    "60": {
+     "share": 0.26,
+     "ci95": [
+      0.14,
+      0.38
+     ]
+    },
+    "90": {
+     "share": 0.3,
+     "ci95": [
+      0.18,
+      0.42
+     ]
+    },
+    "120": {
+     "share": 0.36,
+     "ci95": [
+      0.22,
+      0.5
+     ]
+    }
+   },
+   "mean_pos_120": 0.588
+  },
+  {
+   "rate_label": "AIResQ, measured",
+   "recall_per_look": 0.4408,
+   "mode": "person",
+   "rho": 0.0,
+   "planner": "lawnmower",
+   "people_found": {
+    "15": {
+     "share": 0.06,
+     "ci95": [
+      0.0,
+      0.14
+     ]
+    },
+    "30": {
+     "share": 0.14,
+     "ci95": [
+      0.06,
+      0.24
+     ]
+    },
+    "60": {
+     "share": 0.24,
+     "ci95": [
+      0.12,
+      0.36
+     ]
+    },
+    "90": {
+     "share": 0.3,
+     "ci95": [
+      0.18,
+      0.44
+     ]
+    },
+    "120": {
+     "share": 0.34,
+     "ci95": [
+      0.22,
+      0.46
+     ]
+    }
+   },
+   "mean_pos_120": 0.296
+  },
+  {
+   "rate_label": "AIResQ, measured",
+   "recall_per_look": 0.4408,
+   "mode": "person",
+   "rho": 0.0,
+   "planner": "spiral",
+   "people_found": {
+    "15": {
+     "share": 0.18,
+     "ci95": [
+      0.08,
+      0.3
+     ]
+    },
+    "30": {
+     "share": 0.34,
+     "ci95": [
+      0.22,
+      0.48
+     ]
+    },
+    "60": {
+     "share": 0.46,
+     "ci95": [
+      0.32,
+      0.6
+     ]
+    },
+    "90": {
+     "share": 0.5,
+     "ci95": [
+      0.36,
+      0.64
+     ]
+    },
+    "120": {
+     "share": 0.54,
+     "ci95": [
+      0.4,
+      0.68
+     ]
+    }
+   },
+   "mean_pos_120": 0.517
+  },
+  {
+   "rate_label": "AIResQ, measured",
+   "recall_per_look": 0.4408,
+   "mode": "person",
+   "rho": 0.0,
+   "planner": "greedy",
+   "people_found": {
+    "15": {
+     "share": 0.12,
+     "ci95": [
+      0.04,
+      0.22
+     ]
+    },
+    "30": {
+     "share": 0.28,
+     "ci95": [
+      0.16,
+      0.4
+     ]
+    },
+    "60": {
+     "share": 0.44,
+     "ci95": [
+      0.3,
+      0.58
+     ]
+    },
+    "90": {
+     "share": 0.5,
+     "ci95": [
+      0.36,
+      0.64
+     ]
+    },
+    "120": {
+     "share": 0.54,
+     "ci95": [
+      0.4,
+      0.68
+     ]
+    }
+   },
+   "mean_pos_120": 0.495
+  },
+  {
+   "rate_label": "AIResQ, measured",
+   "recall_per_look": 0.4408,
+   "mode": "person",
+   "rho": 0.25,
+   "planner": "lawnmower",
+   "people_found": {
+    "15": {
+     "share": 0.04,
+     "ci95": [
+      0.0,
+      0.1
+     ]
+    },
+    "30": {
+     "share": 0.1,
+     "ci95": [
+      0.02,
+      0.2
+     ]
+    },
+    "60": {
+     "share": 0.16,
+     "ci95": [
+      0.06,
+      0.26
+     ]
+    },
+    "90": {
+     "share": 0.18,
+     "ci95": [
+      0.08,
+      0.3
+     ]
+    },
+    "120": {
+     "share": 0.22,
+     "ci95": [
+      0.12,
+      0.34
+     ]
+    }
+   },
+   "mean_pos_120": 0.296
+  },
+  {
+   "rate_label": "AIResQ, measured",
+   "recall_per_look": 0.4408,
+   "mode": "person",
+   "rho": 0.25,
+   "planner": "spiral",
+   "people_found": {
+    "15": {
+     "share": 0.14,
+     "ci95": [
+      0.06,
+      0.24
+     ]
+    },
+    "30": {
+     "share": 0.32,
+     "ci95": [
+      0.2,
+      0.46
+     ]
+    },
+    "60": {
+     "share": 0.38,
+     "ci95": [
+      0.24,
+      0.52
+     ]
+    },
+    "90": {
+     "share": 0.44,
+     "ci95": [
+      0.3,
+      0.58
+     ]
+    },
+    "120": {
+     "share": 0.5,
+     "ci95": [
+      0.36,
+      0.64
+     ]
+    }
+   },
+   "mean_pos_120": 0.517
+  },
+  {
+   "rate_label": "AIResQ, measured",
+   "recall_per_look": 0.4408,
+   "mode": "person",
+   "rho": 0.25,
+   "planner": "greedy",
+   "people_found": {
+    "15": {
+     "share": 0.1,
+     "ci95": [
+      0.02,
+      0.18
+     ]
+    },
+    "30": {
+     "share": 0.18,
+     "ci95": [
+      0.08,
+      0.3
+     ]
+    },
+    "60": {
+     "share": 0.32,
+     "ci95": [
+      0.2,
+      0.46
+     ]
+    },
+    "90": {
+     "share": 0.38,
+     "ci95": [
+      0.26,
+      0.52
+     ]
+    },
+    "120": {
+     "share": 0.44,
+     "ci95": [
+      0.3,
+      0.58
+     ]
+    }
+   },
+   "mean_pos_120": 0.495
+  },
+  {
+   "rate_label": "AIResQ, measured",
+   "recall_per_look": 0.4408,
+   "mode": "person",
+   "rho": 0.5,
+   "planner": "lawnmower",
+   "people_found": {
+    "15": {
+     "share": 0.02,
+     "ci95": [
+      0.0,
+      0.06
+     ]
+    },
+    "30": {
+     "share": 0.08,
+     "ci95": [
+      0.02,
+      0.16
+     ]
+    },
+    "60": {
+     "share": 0.12,
+     "ci95": [
+      0.04,
+      0.22
+     ]
+    },
+    "90": {
+     "share": 0.14,
+     "ci95": [
+      0.06,
+      0.24
+     ]
+    },
+    "120": {
+     "share": 0.18,
+     "ci95": [
+      0.08,
+      0.3
+     ]
+    }
+   },
+   "mean_pos_120": 0.296
+  },
+  {
+   "rate_label": "AIResQ, measured",
+   "recall_per_look": 0.4408,
+   "mode": "person",
+   "rho": 0.5,
+   "planner": "spiral",
+   "people_found": {
+    "15": {
+     "share": 0.1,
+     "ci95": [
+      0.02,
+      0.18
+     ]
+    },
+    "30": {
+     "share": 0.26,
+     "ci95": [
+      0.14,
+      0.38
+     ]
+    },
+    "60": {
+     "share": 0.32,
+     "ci95": [
+      0.2,
+      0.46
+     ]
+    },
+    "90": {
+     "share": 0.36,
+     "ci95": [
+      0.24,
+      0.5
+     ]
+    },
+    "120": {
+     "share": 0.42,
+     "ci95": [
+      0.28,
+      0.56
+     ]
+    }
+   },
+   "mean_pos_120": 0.517
+  },
+  {
+   "rate_label": "AIResQ, measured",
+   "recall_per_look": 0.4408,
+   "mode": "person",
+   "rho": 0.5,
+   "planner": "greedy",
+   "people_found": {
+    "15": {
+     "share": 0.08,
+     "ci95": [
+      0.02,
+      0.16
+     ]
+    },
+    "30": {
+     "share": 0.14,
+     "ci95": [
+      0.06,
+      0.24
+     ]
+    },
+    "60": {
+     "share": 0.26,
+     "ci95": [
+      0.14,
+      0.38
+     ]
+    },
+    "90": {
+     "share": 0.3,
+     "ci95": [
+      0.18,
+      0.44
+     ]
+    },
+    "120": {
+     "share": 0.36,
+     "ci95": [
+      0.24,
+      0.5
+     ]
+    }
+   },
+   "mean_pos_120": 0.495
+  },
+  {
+   "rate_label": "AIResQ, measured",
+   "recall_per_look": 0.4408,
+   "mode": "person",
+   "rho": 0.75,
+   "planner": "lawnmower",
+   "people_found": {
+    "15": {
+     "share": 0.02,
+     "ci95": [
+      0.0,
+      0.06
+     ]
+    },
+    "30": {
+     "share": 0.08,
+     "ci95": [
+      0.02,
+      0.16
+     ]
+    },
+    "60": {
+     "share": 0.12,
+     "ci95": [
+      0.04,
+      0.22
+     ]
+    },
+    "90": {
+     "share": 0.14,
+     "ci95": [
+      0.06,
+      0.24
+     ]
+    },
+    "120": {
+     "share": 0.16,
+     "ci95": [
+      0.06,
+      0.26
+     ]
+    }
+   },
+   "mean_pos_120": 0.296
+  },
+  {
+   "rate_label": "AIResQ, measured",
+   "recall_per_look": 0.4408,
+   "mode": "person",
+   "rho": 0.75,
+   "planner": "spiral",
+   "people_found": {
+    "15": {
+     "share": 0.1,
+     "ci95": [
+      0.02,
+      0.18
+     ]
+    },
+    "30": {
+     "share": 0.22,
+     "ci95": [
+      0.12,
+      0.34
+     ]
+    },
+    "60": {
+     "share": 0.26,
+     "ci95": [
+      0.14,
+      0.38
+     ]
+    },
+    "90": {
+     "share": 0.3,
+     "ci95": [
+      0.18,
+      0.42
+     ]
+    },
+    "120": {
+     "share": 0.36,
+     "ci95": [
+      0.24,
+      0.5
+     ]
+    }
+   },
+   "mean_pos_120": 0.517
+  },
+  {
+   "rate_label": "AIResQ, measured",
+   "recall_per_look": 0.4408,
+   "mode": "person",
+   "rho": 0.75,
+   "planner": "greedy",
+   "people_found": {
+    "15": {
+     "share": 0.04,
+     "ci95": [
+      0.0,
+      0.1
+     ]
+    },
+    "30": {
+     "share": 0.12,
+     "ci95": [
+      0.04,
+      0.22
+     ]
+    },
+    "60": {
+     "share": 0.2,
+     "ci95": [
+      0.1,
+      0.32
+     ]
+    },
+    "90": {
+     "share": 0.24,
+     "ci95": [
+      0.12,
+      0.36
+     ]
+    },
+    "120": {
+     "share": 0.3,
+     "ci95": [
+      0.18,
+      0.44
+     ]
+    }
+   },
+   "mean_pos_120": 0.495
+  },
+  {
+   "rate_label": "AIResQ, measured",
+   "recall_per_look": 0.4408,
+   "mode": "person",
+   "rho": 0.9,
+   "planner": "lawnmower",
+   "people_found": {
+    "15": {
+     "share": 0.02,
+     "ci95": [
+      0.0,
+      0.06
+     ]
+    },
+    "30": {
+     "share": 0.06,
+     "ci95": [
+      0.0,
+      0.14
+     ]
+    },
+    "60": {
+     "share": 0.1,
+     "ci95": [
+      0.02,
+      0.18
+     ]
+    },
+    "90": {
+     "share": 0.12,
+     "ci95": [
+      0.04,
+      0.22
+     ]
+    },
+    "120": {
+     "share": 0.14,
+     "ci95": [
+      0.06,
+      0.24
+     ]
+    }
+   },
+   "mean_pos_120": 0.296
+  },
+  {
+   "rate_label": "AIResQ, measured",
+   "recall_per_look": 0.4408,
+   "mode": "person",
+   "rho": 0.9,
+   "planner": "spiral",
+   "people_found": {
+    "15": {
+     "share": 0.06,
+     "ci95": [
+      0.0,
+      0.14
+     ]
+    },
+    "30": {
+     "share": 0.16,
+     "ci95": [
+      0.06,
+      0.26
+     ]
+    },
+    "60": {
+     "share": 0.2,
+     "ci95": [
+      0.1,
+      0.32
+     ]
+    },
+    "90": {
+     "share": 0.24,
+     "ci95": [
+      0.14,
+      0.36
+     ]
+    },
+    "120": {
+     "share": 0.26,
+     "ci95": [
+      0.14,
+      0.38
+     ]
+    }
+   },
+   "mean_pos_120": 0.517
+  },
+  {
+   "rate_label": "AIResQ, measured",
+   "recall_per_look": 0.4408,
+   "mode": "person",
+   "rho": 0.9,
+   "planner": "greedy",
+   "people_found": {
+    "15": {
+     "share": 0.04,
+     "ci95": [
+      0.0,
+      0.1
+     ]
+    },
+    "30": {
+     "share": 0.1,
+     "ci95": [
+      0.02,
+      0.18
+     ]
+    },
+    "60": {
+     "share": 0.18,
+     "ci95": [
+      0.08,
+      0.3
+     ]
+    },
+    "90": {
+     "share": 0.22,
+     "ci95": [
+      0.12,
+      0.34
+     ]
+    },
+    "120": {
+     "share": 0.26,
+     "ci95": [
+      0.14,
+      0.38
+     ]
+    }
+   },
+   "mean_pos_120": 0.495
+  },
+  {
+   "rate_label": "AIResQ, measured",
+   "recall_per_look": 0.4408,
+   "mode": "person",
+   "rho": 1.0,
+   "planner": "lawnmower",
+   "people_found": {
+    "15": {
+     "share": 0.02,
+     "ci95": [
+      0.0,
+      0.06
+     ]
+    },
+    "30": {
+     "share": 0.04,
+     "ci95": [
+      0.0,
+      0.1
+     ]
+    },
+    "60": {
+     "share": 0.08,
+     "ci95": [
+      0.02,
+      0.16
+     ]
+    },
+    "90": {
+     "share": 0.1,
+     "ci95": [
+      0.02,
+      0.18
+     ]
+    },
+    "120": {
+     "share": 0.1,
+     "ci95": [
+      0.02,
+      0.18
+     ]
+    }
+   },
+   "mean_pos_120": 0.296
+  },
+  {
+   "rate_label": "AIResQ, measured",
+   "recall_per_look": 0.4408,
+   "mode": "person",
+   "rho": 1.0,
+   "planner": "spiral",
+   "people_found": {
+    "15": {
+     "share": 0.04,
+     "ci95": [
+      0.0,
+      0.1
+     ]
+    },
+    "30": {
+     "share": 0.12,
+     "ci95": [
+      0.04,
+      0.22
+     ]
+    },
+    "60": {
+     "share": 0.14,
+     "ci95": [
+      0.06,
+      0.24
+     ]
+    },
+    "90": {
+     "share": 0.16,
+     "ci95": [
+      0.06,
+      0.26
+     ]
+    },
+    "120": {
+     "share": 0.2,
+     "ci95": [
+      0.1,
+      0.32
+     ]
+    }
+   },
+   "mean_pos_120": 0.517
+  },
+  {
+   "rate_label": "AIResQ, measured",
+   "recall_per_look": 0.4408,
+   "mode": "person",
+   "rho": 1.0,
+   "planner": "greedy",
+   "people_found": {
+    "15": {
+     "share": 0.04,
+     "ci95": [
+      0.0,
+      0.1
+     ]
+    },
+    "30": {
+     "share": 0.08,
+     "ci95": [
+      0.02,
+      0.16
+     ]
+    },
+    "60": {
+     "share": 0.14,
+     "ci95": [
+      0.06,
+      0.24
+     ]
+    },
+    "90": {
+     "share": 0.14,
+     "ci95": [
+      0.06,
+      0.24
+     ]
+    },
+    "120": {
+     "share": 0.18,
+     "ci95": [
+      0.08,
+      0.3
+     ]
+    }
+   },
+   "mean_pos_120": 0.495
+  },
+  {
+   "rate_label": "AIResQ, measured",
+   "recall_per_look": 0.4408,
+   "mode": "pass",
+   "rho": 0.0,
+   "planner": "spiral",
+   "people_found": {
+    "15": {
+     "share": 0.18,
+     "ci95": [
+      0.08,
+      0.3
+     ]
+    },
+    "30": {
+     "share": 0.34,
+     "ci95": [
+      0.22,
+      0.48
+     ]
+    },
+    "60": {
+     "share": 0.46,
+     "ci95": [
+      0.32,
+      0.6
+     ]
+    },
+    "90": {
+     "share": 0.5,
+     "ci95": [
+      0.36,
+      0.64
+     ]
+    },
+    "120": {
+     "share": 0.54,
+     "ci95": [
+      0.4,
+      0.68
+     ]
+    }
+   },
+   "mean_pos_120": 0.517
+  },
+  {
+   "rate_label": "AIResQ, measured",
+   "recall_per_look": 0.4408,
+   "mode": "pass",
+   "rho": 0.25,
+   "planner": "spiral",
+   "people_found": {
+    "15": {
+     "share": 0.14,
+     "ci95": [
+      0.06,
+      0.24
+     ]
+    },
+    "30": {
+     "share": 0.32,
+     "ci95": [
+      0.2,
+      0.46
+     ]
+    },
+    "60": {
+     "share": 0.4,
+     "ci95": [
+      0.26,
+      0.54
+     ]
+    },
+    "90": {
+     "share": 0.46,
+     "ci95": [
+      0.32,
+      0.6
+     ]
+    },
+    "120": {
+     "share": 0.52,
+     "ci95": [
+      0.38,
+      0.66
+     ]
+    }
+   },
+   "mean_pos_120": 0.517
+  },
+  {
+   "rate_label": "AIResQ, measured",
+   "recall_per_look": 0.4408,
+   "mode": "pass",
+   "rho": 0.5,
+   "planner": "spiral",
+   "people_found": {
+    "15": {
+     "share": 0.1,
+     "ci95": [
+      0.02,
+      0.18
+     ]
+    },
+    "30": {
+     "share": 0.26,
+     "ci95": [
+      0.14,
+      0.38
+     ]
+    },
+    "60": {
+     "share": 0.32,
+     "ci95": [
+      0.2,
+      0.46
+     ]
+    },
+    "90": {
+     "share": 0.36,
+     "ci95": [
+      0.24,
+      0.5
+     ]
+    },
+    "120": {
+     "share": 0.42,
+     "ci95": [
+      0.28,
+      0.56
+     ]
+    }
+   },
+   "mean_pos_120": 0.517
+  },
+  {
+   "rate_label": "AIResQ, measured",
+   "recall_per_look": 0.4408,
+   "mode": "pass",
+   "rho": 0.75,
+   "planner": "spiral",
+   "people_found": {
+    "15": {
+     "share": 0.1,
+     "ci95": [
+      0.02,
+      0.18
+     ]
+    },
+    "30": {
+     "share": 0.22,
+     "ci95": [
+      0.12,
+      0.34
+     ]
+    },
+    "60": {
+     "share": 0.26,
+     "ci95": [
+      0.14,
+      0.38
+     ]
+    },
+    "90": {
+     "share": 0.3,
+     "ci95": [
+      0.18,
+      0.42
+     ]
+    },
+    "120": {
+     "share": 0.36,
+     "ci95": [
+      0.24,
+      0.5
+     ]
+    }
+   },
+   "mean_pos_120": 0.517
+  },
+  {
+   "rate_label": "AIResQ, measured",
+   "recall_per_look": 0.4408,
+   "mode": "pass",
+   "rho": 0.9,
+   "planner": "spiral",
+   "people_found": {
+    "15": {
+     "share": 0.06,
+     "ci95": [
+      0.0,
+      0.14
+     ]
+    },
+    "30": {
+     "share": 0.16,
+     "ci95": [
+      0.06,
+      0.26
+     ]
+    },
+    "60": {
+     "share": 0.2,
+     "ci95": [
+      0.1,
+      0.32
+     ]
+    },
+    "90": {
+     "share": 0.24,
+     "ci95": [
+      0.14,
+      0.36
+     ]
+    },
+    "120": {
+     "share": 0.26,
+     "ci95": [
+      0.14,
+      0.38
+     ]
+    }
+   },
+   "mean_pos_120": 0.517
+  },
+  {
+   "rate_label": "AIResQ, measured",
+   "recall_per_look": 0.4408,
+   "mode": "pass",
+   "rho": 1.0,
+   "planner": "spiral",
+   "people_found": {
+    "15": {
+     "share": 0.04,
+     "ci95": [
+      0.0,
+      0.1
+     ]
+    },
+    "30": {
+     "share": 0.12,
+     "ci95": [
+      0.04,
+      0.22
+     ]
+    },
+    "60": {
+     "share": 0.14,
+     "ci95": [
+      0.06,
+      0.24
+     ]
+    },
+    "90": {
+     "share": 0.16,
+     "ci95": [
+      0.06,
+      0.26
+     ]
+    },
+    "120": {
+     "share": 0.2,
+     "ci95": [
+      0.1,
+      0.32
+     ]
+    }
+   },
+   "mean_pos_120": 0.517
+  },
+  {
+   "rate_label": "WiSARD, measured",
+   "recall_per_look": 0.4106,
+   "mode": "person",
+   "rho": 0.0,
+   "planner": "lawnmower",
+   "people_found": {
+    "15": {
+     "share": 0.06,
+     "ci95": [
+      0.0,
+      0.14
+     ]
+    },
+    "30": {
+     "share": 0.14,
+     "ci95": [
+      0.06,
+      0.24
+     ]
+    },
+    "60": {
+     "share": 0.22,
+     "ci95": [
+      0.1,
+      0.34
+     ]
+    },
+    "90": {
+     "share": 0.28,
+     "ci95": [
+      0.16,
+      0.4
+     ]
+    },
+    "120": {
+     "share": 0.32,
+     "ci95": [
+      0.2,
+      0.44
+     ]
+    }
+   },
+   "mean_pos_120": 0.287
+  },
+  {
+   "rate_label": "WiSARD, measured",
+   "recall_per_look": 0.4106,
+   "mode": "person",
+   "rho": 0.0,
+   "planner": "spiral",
+   "people_found": {
+    "15": {
+     "share": 0.16,
+     "ci95": [
+      0.06,
+      0.26
+     ]
+    },
+    "30": {
+     "share": 0.32,
+     "ci95": [
+      0.2,
+      0.46
+     ]
+    },
+    "60": {
+     "share": 0.44,
+     "ci95": [
+      0.3,
+      0.58
+     ]
+    },
+    "90": {
+     "share": 0.48,
+     "ci95": [
+      0.34,
+      0.62
+     ]
+    },
+    "120": {
+     "share": 0.52,
+     "ci95": [
+      0.38,
+      0.66
+     ]
+    }
+   },
+   "mean_pos_120": 0.504
+  },
+  {
+   "rate_label": "WiSARD, measured",
+   "recall_per_look": 0.4106,
+   "mode": "person",
+   "rho": 0.0,
+   "planner": "greedy",
+   "people_found": {
+    "15": {
+     "share": 0.12,
+     "ci95": [
+      0.04,
+      0.22
+     ]
+    },
+    "30": {
+     "share": 0.22,
+     "ci95": [
+      0.12,
+      0.34
+     ]
+    },
+    "60": {
+     "share": 0.38,
+     "ci95": [
+      0.26,
+      0.52
+     ]
+    },
+    "90": {
+     "share": 0.46,
+     "ci95": [
+      0.32,
+      0.6
+     ]
+    },
+    "120": {
+     "share": 0.48,
+     "ci95": [
+      0.34,
+      0.62
+     ]
+    }
+   },
+   "mean_pos_120": 0.484
+  },
+  {
+   "rate_label": "WiSARD, measured",
+   "recall_per_look": 0.4106,
+   "mode": "person",
+   "rho": 0.25,
+   "planner": "lawnmower",
+   "people_found": {
+    "15": {
+     "share": 0.04,
+     "ci95": [
+      0.0,
+      0.1
+     ]
+    },
+    "30": {
+     "share": 0.1,
+     "ci95": [
+      0.02,
+      0.2
+     ]
+    },
+    "60": {
+     "share": 0.14,
+     "ci95": [
+      0.06,
+      0.24
+     ]
+    },
+    "90": {
+     "share": 0.16,
+     "ci95": [
+      0.06,
+      0.26
+     ]
+    },
+    "120": {
+     "share": 0.2,
+     "ci95": [
+      0.1,
+      0.32
+     ]
+    }
+   },
+   "mean_pos_120": 0.287
+  },
+  {
+   "rate_label": "WiSARD, measured",
+   "recall_per_look": 0.4106,
+   "mode": "person",
+   "rho": 0.25,
+   "planner": "spiral",
+   "people_found": {
+    "15": {
+     "share": 0.12,
+     "ci95": [
+      0.04,
+      0.22
+     ]
+    },
+    "30": {
+     "share": 0.28,
+     "ci95": [
+      0.16,
+      0.4
+     ]
+    },
+    "60": {
+     "share": 0.32,
+     "ci95": [
+      0.2,
+      0.46
+     ]
+    },
+    "90": {
+     "share": 0.38,
+     "ci95": [
+      0.26,
+      0.52
+     ]
+    },
+    "120": {
+     "share": 0.42,
+     "ci95": [
+      0.28,
+      0.56
+     ]
+    }
+   },
+   "mean_pos_120": 0.504
+  },
+  {
+   "rate_label": "WiSARD, measured",
+   "recall_per_look": 0.4106,
+   "mode": "person",
+   "rho": 0.25,
+   "planner": "greedy",
+   "people_found": {
+    "15": {
+     "share": 0.1,
+     "ci95": [
+      0.02,
+      0.18
+     ]
+    },
+    "30": {
+     "share": 0.16,
+     "ci95": [
+      0.06,
+      0.26
+     ]
+    },
+    "60": {
+     "share": 0.24,
+     "ci95": [
+      0.12,
+      0.36
+     ]
+    },
+    "90": {
+     "share": 0.34,
+     "ci95": [
+      0.22,
+      0.48
+     ]
+    },
+    "120": {
+     "share": 0.38,
+     "ci95": [
+      0.24,
+      0.52
+     ]
+    }
+   },
+   "mean_pos_120": 0.484
+  },
+  {
+   "rate_label": "WiSARD, measured",
+   "recall_per_look": 0.4106,
+   "mode": "person",
+   "rho": 0.5,
+   "planner": "lawnmower",
+   "people_found": {
+    "15": {
+     "share": 0.02,
+     "ci95": [
+      0.0,
+      0.06
+     ]
+    },
+    "30": {
+     "share": 0.08,
+     "ci95": [
+      0.02,
+      0.16
+     ]
+    },
+    "60": {
+     "share": 0.12,
+     "ci95": [
+      0.04,
+      0.22
+     ]
+    },
+    "90": {
+     "share": 0.14,
+     "ci95": [
+      0.06,
+      0.24
+     ]
+    },
+    "120": {
+     "share": 0.18,
+     "ci95": [
+      0.08,
+      0.3
+     ]
+    }
+   },
+   "mean_pos_120": 0.287
+  },
+  {
+   "rate_label": "WiSARD, measured",
+   "recall_per_look": 0.4106,
+   "mode": "person",
+   "rho": 0.5,
+   "planner": "spiral",
+   "people_found": {
+    "15": {
+     "share": 0.1,
+     "ci95": [
+      0.02,
+      0.18
+     ]
+    },
+    "30": {
+     "share": 0.26,
+     "ci95": [
+      0.14,
+      0.38
+     ]
+    },
+    "60": {
+     "share": 0.3,
+     "ci95": [
+      0.18,
+      0.44
+     ]
+    },
+    "90": {
+     "share": 0.34,
+     "ci95": [
+      0.22,
+      0.48
+     ]
+    },
+    "120": {
+     "share": 0.38,
+     "ci95": [
+      0.24,
+      0.52
+     ]
+    }
+   },
+   "mean_pos_120": 0.504
+  },
+  {
+   "rate_label": "WiSARD, measured",
+   "recall_per_look": 0.4106,
+   "mode": "person",
+   "rho": 0.5,
+   "planner": "greedy",
+   "people_found": {
+    "15": {
+     "share": 0.08,
+     "ci95": [
+      0.02,
+      0.16
+     ]
+    },
+    "30": {
+     "share": 0.12,
+     "ci95": [
+      0.04,
+      0.22
+     ]
+    },
+    "60": {
+     "share": 0.2,
+     "ci95": [
+      0.1,
+      0.32
+     ]
+    },
+    "90": {
+     "share": 0.26,
+     "ci95": [
+      0.14,
+      0.38
+     ]
+    },
+    "120": {
+     "share": 0.3,
+     "ci95": [
+      0.18,
+      0.42
+     ]
+    }
+   },
+   "mean_pos_120": 0.484
+  },
+  {
+   "rate_label": "WiSARD, measured",
+   "recall_per_look": 0.4106,
+   "mode": "person",
+   "rho": 0.75,
+   "planner": "lawnmower",
+   "people_found": {
+    "15": {
+     "share": 0.02,
+     "ci95": [
+      0.0,
+      0.06
+     ]
+    },
+    "30": {
+     "share": 0.06,
+     "ci95": [
+      0.0,
+      0.14
+     ]
+    },
+    "60": {
+     "share": 0.1,
+     "ci95": [
+      0.02,
+      0.18
+     ]
+    },
+    "90": {
+     "share": 0.12,
+     "ci95": [
+      0.04,
+      0.22
+     ]
+    },
+    "120": {
+     "share": 0.14,
+     "ci95": [
+      0.06,
+      0.24
+     ]
+    }
+   },
+   "mean_pos_120": 0.287
+  },
+  {
+   "rate_label": "WiSARD, measured",
+   "recall_per_look": 0.4106,
+   "mode": "person",
+   "rho": 0.75,
+   "planner": "spiral",
+   "people_found": {
+    "15": {
+     "share": 0.08,
+     "ci95": [
+      0.02,
+      0.16
+     ]
+    },
+    "30": {
+     "share": 0.2,
+     "ci95": [
+      0.1,
+      0.32
+     ]
+    },
+    "60": {
+     "share": 0.22,
+     "ci95": [
+      0.12,
+      0.34
+     ]
+    },
+    "90": {
+     "share": 0.26,
+     "ci95": [
+      0.14,
+      0.38
+     ]
+    },
+    "120": {
+     "share": 0.3,
+     "ci95": [
+      0.18,
+      0.42
+     ]
+    }
+   },
+   "mean_pos_120": 0.504
+  },
+  {
+   "rate_label": "WiSARD, measured",
+   "recall_per_look": 0.4106,
+   "mode": "person",
+   "rho": 0.75,
+   "planner": "greedy",
+   "people_found": {
+    "15": {
+     "share": 0.06,
+     "ci95": [
+      0.0,
+      0.14
+     ]
+    },
+    "30": {
+     "share": 0.1,
+     "ci95": [
+      0.02,
+      0.18
+     ]
+    },
+    "60": {
+     "share": 0.16,
+     "ci95": [
+      0.06,
+      0.26
+     ]
+    },
+    "90": {
+     "share": 0.22,
+     "ci95": [
+      0.12,
+      0.34
+     ]
+    },
+    "120": {
+     "share": 0.28,
+     "ci95": [
+      0.16,
+      0.4
+     ]
+    }
+   },
+   "mean_pos_120": 0.484
+  },
+  {
+   "rate_label": "WiSARD, measured",
+   "recall_per_look": 0.4106,
+   "mode": "person",
+   "rho": 0.9,
+   "planner": "lawnmower",
+   "people_found": {
+    "15": {
+     "share": 0.02,
+     "ci95": [
+      0.0,
+      0.06
+     ]
+    },
+    "30": {
+     "share": 0.04,
+     "ci95": [
+      0.0,
+      0.1
+     ]
+    },
+    "60": {
+     "share": 0.08,
+     "ci95": [
+      0.02,
+      0.16
+     ]
+    },
+    "90": {
+     "share": 0.1,
+     "ci95": [
+      0.02,
+      0.18
+     ]
+    },
+    "120": {
+     "share": 0.12,
+     "ci95": [
+      0.04,
+      0.22
+     ]
+    }
+   },
+   "mean_pos_120": 0.287
+  },
+  {
+   "rate_label": "WiSARD, measured",
+   "recall_per_look": 0.4106,
+   "mode": "person",
+   "rho": 0.9,
+   "planner": "spiral",
+   "people_found": {
+    "15": {
+     "share": 0.06,
+     "ci95": [
+      0.0,
+      0.14
+     ]
+    },
+    "30": {
+     "share": 0.16,
+     "ci95": [
+      0.06,
+      0.26
+     ]
+    },
+    "60": {
+     "share": 0.18,
+     "ci95": [
+      0.08,
+      0.3
+     ]
+    },
+    "90": {
+     "share": 0.22,
+     "ci95": [
+      0.12,
+      0.34
+     ]
+    },
+    "120": {
+     "share": 0.24,
+     "ci95": [
+      0.12,
+      0.36
+     ]
+    }
+   },
+   "mean_pos_120": 0.504
+  },
+  {
+   "rate_label": "WiSARD, measured",
+   "recall_per_look": 0.4106,
+   "mode": "person",
+   "rho": 0.9,
+   "planner": "greedy",
+   "people_found": {
+    "15": {
+     "share": 0.04,
+     "ci95": [
+      0.0,
+      0.1
+     ]
+    },
+    "30": {
+     "share": 0.08,
+     "ci95": [
+      0.02,
+      0.16
+     ]
+    },
+    "60": {
+     "share": 0.14,
+     "ci95": [
+      0.06,
+      0.24
+     ]
+    },
+    "90": {
+     "share": 0.18,
+     "ci95": [
+      0.08,
+      0.28
+     ]
+    },
+    "120": {
+     "share": 0.24,
+     "ci95": [
+      0.12,
+      0.36
+     ]
+    }
+   },
+   "mean_pos_120": 0.484
+  },
+  {
+   "rate_label": "WiSARD, measured",
+   "recall_per_look": 0.4106,
+   "mode": "person",
+   "rho": 1.0,
+   "planner": "lawnmower",
+   "people_found": {
+    "15": {
+     "share": 0.02,
+     "ci95": [
+      0.0,
+      0.06
+     ]
+    },
+    "30": {
+     "share": 0.04,
+     "ci95": [
+      0.0,
+      0.1
+     ]
+    },
+    "60": {
+     "share": 0.08,
+     "ci95": [
+      0.02,
+      0.16
+     ]
+    },
+    "90": {
+     "share": 0.08,
+     "ci95": [
+      0.02,
+      0.16
+     ]
+    },
+    "120": {
+     "share": 0.08,
+     "ci95": [
+      0.02,
+      0.16
+     ]
+    }
+   },
+   "mean_pos_120": 0.287
+  },
+  {
+   "rate_label": "WiSARD, measured",
+   "recall_per_look": 0.4106,
+   "mode": "person",
+   "rho": 1.0,
+   "planner": "spiral",
+   "people_found": {
+    "15": {
+     "share": 0.04,
+     "ci95": [
+      0.0,
+      0.1
+     ]
+    },
+    "30": {
+     "share": 0.12,
+     "ci95": [
+      0.04,
+      0.22
+     ]
+    },
+    "60": {
+     "share": 0.14,
+     "ci95": [
+      0.06,
+      0.24
+     ]
+    },
+    "90": {
+     "share": 0.16,
+     "ci95": [
+      0.06,
+      0.26
+     ]
+    },
+    "120": {
+     "share": 0.18,
+     "ci95": [
+      0.08,
+      0.3
+     ]
+    }
+   },
+   "mean_pos_120": 0.504
+  },
+  {
+   "rate_label": "WiSARD, measured",
+   "recall_per_look": 0.4106,
+   "mode": "person",
+   "rho": 1.0,
+   "planner": "greedy",
+   "people_found": {
+    "15": {
+     "share": 0.04,
+     "ci95": [
+      0.0,
+      0.1
+     ]
+    },
+    "30": {
+     "share": 0.06,
+     "ci95": [
+      0.0,
+      0.14
+     ]
+    },
+    "60": {
+     "share": 0.12,
+     "ci95": [
+      0.04,
+      0.22
+     ]
+    },
+    "90": {
+     "share": 0.14,
+     "ci95": [
+      0.06,
+      0.24
+     ]
+    },
+    "120": {
+     "share": 0.18,
+     "ci95": [
+      0.08,
+      0.3
+     ]
+    }
+   },
+   "mean_pos_120": 0.484
+  },
+  {
+   "rate_label": "WiSARD, measured",
+   "recall_per_look": 0.4106,
+   "mode": "pass",
+   "rho": 0.0,
+   "planner": "spiral",
+   "people_found": {
+    "15": {
+     "share": 0.16,
+     "ci95": [
+      0.06,
+      0.26
+     ]
+    },
+    "30": {
+     "share": 0.32,
+     "ci95": [
+      0.2,
+      0.46
+     ]
+    },
+    "60": {
+     "share": 0.44,
+     "ci95": [
+      0.3,
+      0.58
+     ]
+    },
+    "90": {
+     "share": 0.48,
+     "ci95": [
+      0.34,
+      0.62
+     ]
+    },
+    "120": {
+     "share": 0.52,
+     "ci95": [
+      0.38,
+      0.66
+     ]
+    }
+   },
+   "mean_pos_120": 0.504
+  },
+  {
+   "rate_label": "WiSARD, measured",
+   "recall_per_look": 0.4106,
+   "mode": "pass",
+   "rho": 0.25,
+   "planner": "spiral",
+   "people_found": {
+    "15": {
+     "share": 0.12,
+     "ci95": [
+      0.04,
+      0.22
+     ]
+    },
+    "30": {
+     "share": 0.28,
+     "ci95": [
+      0.16,
+      0.4
+     ]
+    },
+    "60": {
+     "share": 0.34,
+     "ci95": [
+      0.22,
+      0.48
+     ]
+    },
+    "90": {
+     "share": 0.4,
+     "ci95": [
+      0.26,
+      0.54
+     ]
+    },
+    "120": {
+     "share": 0.44,
+     "ci95": [
+      0.3,
+      0.58
+     ]
+    }
+   },
+   "mean_pos_120": 0.504
+  },
+  {
+   "rate_label": "WiSARD, measured",
+   "recall_per_look": 0.4106,
+   "mode": "pass",
+   "rho": 0.5,
+   "planner": "spiral",
+   "people_found": {
+    "15": {
+     "share": 0.1,
+     "ci95": [
+      0.02,
+      0.18
+     ]
+    },
+    "30": {
+     "share": 0.26,
+     "ci95": [
+      0.14,
+      0.38
+     ]
+    },
+    "60": {
+     "share": 0.3,
+     "ci95": [
+      0.18,
+      0.44
+     ]
+    },
+    "90": {
+     "share": 0.34,
+     "ci95": [
+      0.22,
+      0.48
+     ]
+    },
+    "120": {
+     "share": 0.38,
+     "ci95": [
+      0.24,
+      0.52
+     ]
+    }
+   },
+   "mean_pos_120": 0.504
+  },
+  {
+   "rate_label": "WiSARD, measured",
+   "recall_per_look": 0.4106,
+   "mode": "pass",
+   "rho": 0.75,
+   "planner": "spiral",
+   "people_found": {
+    "15": {
+     "share": 0.08,
+     "ci95": [
+      0.02,
+      0.16
+     ]
+    },
+    "30": {
+     "share": 0.2,
+     "ci95": [
+      0.1,
+      0.32
+     ]
+    },
+    "60": {
+     "share": 0.22,
+     "ci95": [
+      0.12,
+      0.34
+     ]
+    },
+    "90": {
+     "share": 0.26,
+     "ci95": [
+      0.14,
+      0.38
+     ]
+    },
+    "120": {
+     "share": 0.3,
+     "ci95": [
+      0.18,
+      0.42
+     ]
+    }
+   },
+   "mean_pos_120": 0.504
+  },
+  {
+   "rate_label": "WiSARD, measured",
+   "recall_per_look": 0.4106,
+   "mode": "pass",
+   "rho": 0.9,
+   "planner": "spiral",
+   "people_found": {
+    "15": {
+     "share": 0.06,
+     "ci95": [
+      0.0,
+      0.14
+     ]
+    },
+    "30": {
+     "share": 0.14,
+     "ci95": [
+      0.06,
+      0.24
+     ]
+    },
+    "60": {
+     "share": 0.16,
+     "ci95": [
+      0.06,
+      0.26
+     ]
+    },
+    "90": {
+     "share": 0.2,
+     "ci95": [
+      0.1,
+      0.32
+     ]
+    },
+    "120": {
+     "share": 0.22,
+     "ci95": [
+      0.12,
+      0.34
+     ]
+    }
+   },
+   "mean_pos_120": 0.504
+  },
+  {
+   "rate_label": "WiSARD, measured",
+   "recall_per_look": 0.4106,
+   "mode": "pass",
+   "rho": 1.0,
+   "planner": "spiral",
+   "people_found": {
+    "15": {
+     "share": 0.04,
+     "ci95": [
+      0.0,
+      0.1
+     ]
+    },
+    "30": {
+     "share": 0.12,
+     "ci95": [
+      0.04,
+      0.22
+     ]
+    },
+    "60": {
+     "share": 0.14,
+     "ci95": [
+      0.06,
+      0.24
+     ]
+    },
+    "90": {
+     "share": 0.16,
+     "ci95": [
+      0.06,
+      0.26
+     ]
+    },
+    "120": {
+     "share": 0.18,
+     "ci95": [
+      0.08,
+      0.3
+     ]
+    }
+   },
+   "mean_pos_120": 0.504
+  }
+ ]
+}
