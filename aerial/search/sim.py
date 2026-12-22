@@ -190,7 +190,7 @@ def fly(drone: Drone, dt):
 
 
 def run_search(world: World, planner, n_drones=3, minutes=120, seed=0, dt=1.0, recall=0.8,
-               fa_rate=0.05, record_every=60, on_step=None, off_prior=0.2, look_corr=None):
+               fa_rate=0.05, record_every=60, on_step=None, off_prior=0.2, look_corr=None, alt_m=60.0):
     """Simulate one search. Returns a curve of POS and people found over time, plus the shared map.
 
     look_corr: None (independent looks, the default) or (mode, rho) for CorrelatedLooks."""
@@ -198,7 +198,7 @@ def run_search(world: World, planner, n_drones=3, minutes=120, seed=0, dt=1.0, r
     corr = None if look_corr is None else CorrelatedLooks(look_corr[0], look_corr[1], seed)
     targets = place_targets(world, rng, off_prior=off_prior)
     shared = SharedMap(world)
-    drones = [Drone(i, np.zeros(2)) for i in range(n_drones)]   # all launch at the IPP
+    drones = [Drone(i, np.zeros(2), alt=alt_m) for i in range(n_drones)]   # all launch at the IPP
     planner.reset(world, shared, drones, rng)
     curve, t, end = [], 0.0, minutes * 60
     while t <= end:
