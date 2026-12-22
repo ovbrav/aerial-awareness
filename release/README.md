@@ -83,8 +83,9 @@ from aerial.evaluate import predict
 boxes, scores, classes = predict(model, Image.open("thermal_frame.jpg").convert("RGB"), 0.57, 320)
 ```
 
-**Threshold:** 0.57 gave 1 false box per 10 frames on MONET, and 0.22 gave 1 per 2 frames, both with tiles. Your
-camera and terrain will differ, so set it on your own footage. Hot objects must be bright in the image (white-hot).
+**Threshold:** 0.57 gave 1 false box per 10 frames on MONET, and 0.22 gave 1 per 2 frames, both with tiles. On
+AIResQ and WiSARD the same rate needed about 0.75 and 0.78, so expect more false boxes at 0.57 on footage like that, and
+set the threshold on your own. Hot objects must be bright in the image (white-hot).
 
 ## Intended use and limits
 
