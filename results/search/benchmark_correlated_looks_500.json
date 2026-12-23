@@ -1,0 +1,1151 @@
+{
+ "setup": "Grid, fixed in DECISIONS.md (2026-12-22, \"k1\") before running. Mode \"person\" only. Rates: the measured AIResQ and WiSARD recalls at 0.1 false boxes/frame on MONET (0.4408, 0.4106) with rho 0, 0.42, 0.5, 0.6, 0.72, 0.75 and all three planners; plus the ends of each rate's 95% interval (AIResQ 0.2446 / 0.7125, WiSARD 0.3178 / 0.5207, from results/sar_ops_metrics.json) at rho 0.6 with spiral only. Seeds 0-499, 120 minutes, 3 drones, everything else as benchmark.py and correlated_looks.py (same `one`). Check: seeds 0-49 must reproduce ~/local/cpu_work/correlated_looks/rows.jsonl exactly where the grids overlap (rates 0.4408 / 0.4106, rho 0 / 0.5 / 0.75, all planners); the summary stops if not. Reported per cell: share found by 15/30/60/90/120 min with 95% bootstrap intervals over seeds (10,000 draws), mean POS at 120 min; paired differences between planners by seed (found by 120 min, and mean POS at 120), 95% paired bootstrap intervals. Blocks (AIResQ rate, WiSARD rate, interval ends) are summarised and committed as each finishes. Resumable: ~/local/cpu_work/correlated_looks_500/rows.jsonl. ",
+ "seeds": 500,
+ "interval_ends": [
+  [
+   "AIResQ",
+   0.2446
+  ],
+  [
+   "AIResQ",
+   0.7125
+  ],
+  [
+   "WiSARD",
+   0.3178
+  ],
+  [
+   "WiSARD",
+   0.5207
+  ]
+ ],
+ "blocks": {
+  "AIResQ rate 0.4408": {
+   "rows": [
+    {
+     "recall_per_look": 0.4408,
+     "rho": 0.0,
+     "planner": "greedy",
+     "people_found": {
+      "15": {
+       "share": 0.162,
+       "ci95": [
+        0.13,
+        0.194
+       ]
+      },
+      "30": {
+       "share": 0.242,
+       "ci95": [
+        0.206,
+        0.28
+       ]
+      },
+      "60": {
+       "share": 0.336,
+       "ci95": [
+        0.296,
+        0.378
+       ]
+      },
+      "90": {
+       "share": 0.39,
+       "ci95": [
+        0.348,
+        0.432
+       ]
+      },
+      "120": {
+       "share": 0.448,
+       "ci95": [
+        0.404,
+        0.492
+       ]
+      }
+     },
+     "mean_pos_120": 0.4948
+    },
+    {
+     "recall_per_look": 0.4408,
+     "rho": 0.0,
+     "planner": "lawnmower",
+     "people_found": {
+      "15": {
+       "share": 0.062,
+       "ci95": [
+        0.042,
+        0.084
+       ]
+      },
+      "30": {
+       "share": 0.15,
+       "ci95": [
+        0.12,
+        0.182
+       ]
+      },
+      "60": {
+       "share": 0.24,
+       "ci95": [
+        0.204,
+        0.278
+       ]
+      },
+      "90": {
+       "share": 0.298,
+       "ci95": [
+        0.26,
+        0.338
+       ]
+      },
+      "120": {
+       "share": 0.348,
+       "ci95": [
+        0.308,
+        0.39
+       ]
+      }
+     },
+     "mean_pos_120": 0.2944
+    },
+    {
+     "recall_per_look": 0.4408,
+     "rho": 0.0,
+     "planner": "spiral",
+     "people_found": {
+      "15": {
+       "share": 0.168,
+       "ci95": [
+        0.136,
+        0.202
+       ]
+      },
+      "30": {
+       "share": 0.248,
+       "ci95": [
+        0.212,
+        0.286
+       ]
+      },
+      "60": {
+       "share": 0.334,
+       "ci95": [
+        0.292,
+        0.376
+       ]
+      },
+      "90": {
+       "share": 0.398,
+       "ci95": [
+        0.356,
+        0.44
+       ]
+      },
+      "120": {
+       "share": 0.44,
+       "ci95": [
+        0.396,
+        0.482
+       ]
+      }
+     },
+     "mean_pos_120": 0.5171
+    },
+    {
+     "recall_per_look": 0.4408,
+     "rho": 0.42,
+     "planner": "greedy",
+     "people_found": {
+      "15": {
+       "share": 0.12,
+       "ci95": [
+        0.092,
+        0.15
+       ]
+      },
+      "30": {
+       "share": 0.178,
+       "ci95": [
+        0.146,
+        0.212
+       ]
+      },
+      "60": {
+       "share": 0.256,
+       "ci95": [
+        0.218,
+        0.294
+       ]
+      },
+      "90": {
+       "share": 0.31,
+       "ci95": [
+        0.27,
+        0.35
+       ]
+      },
+      "120": {
+       "share": 0.356,
+       "ci95": [
+        0.314,
+        0.398
+       ]
+      }
+     },
+     "mean_pos_120": 0.4948
+    },
+    {
+     "recall_per_look": 0.4408,
+     "rho": 0.42,
+     "planner": "lawnmower",
+     "people_found": {
+      "15": {
+       "share": 0.04,
+       "ci95": [
+        0.024,
+        0.058
+       ]
+      },
+      "30": {
+       "share": 0.112,
+       "ci95": [
+        0.084,
+        0.14
+       ]
+      },
+      "60": {
+       "share": 0.176,
+       "ci95": [
+        0.144,
+        0.21
+       ]
+      },
+      "90": {
+       "share": 0.218,
+       "ci95": [
+        0.182,
+        0.254
+       ]
+      },
+      "120": {
+       "share": 0.262,
+       "ci95": [
+        0.224,
+        0.3
+       ]
+      }
+     },
+     "mean_pos_120": 0.2944
+    },
+    {
+     "recall_per_look": 0.4408,
+     "rho": 0.42,
+     "planner": "spiral",
+     "people_found": {
+      "15": {
+       "share": 0.128,
+       "ci95": [
+        0.1,
+        0.158
+       ]
+      },
+      "30": {
+       "share": 0.198,
+       "ci95": [
+        0.164,
+        0.234
+       ]
+      },
+      "60": {
+       "share": 0.268,
+       "ci95": [
+        0.23,
+        0.306
+       ]
+      },
+      "90": {
+       "share": 0.318,
+       "ci95": [
+        0.278,
+        0.36
+       ]
+      },
+      "120": {
+       "share": 0.36,
+       "ci95": [
+        0.318,
+        0.402
+       ]
+      }
+     },
+     "mean_pos_120": 0.5171
+    },
+    {
+     "recall_per_look": 0.4408,
+     "rho": 0.5,
+     "planner": "greedy",
+     "people_found": {
+      "15": {
+       "share": 0.12,
+       "ci95": [
+        0.092,
+        0.15
+       ]
+      },
+      "30": {
+       "share": 0.176,
+       "ci95": [
+        0.144,
+        0.21
+       ]
+      },
+      "60": {
+       "share": 0.25,
+       "ci95": [
+        0.212,
+        0.288
+       ]
+      },
+      "90": {
+       "share": 0.302,
+       "ci95": [
+        0.262,
+        0.342
+       ]
+      },
+      "120": {
+       "share": 0.344,
+       "ci95": [
+        0.302,
+        0.386
+       ]
+      }
+     },
+     "mean_pos_120": 0.4948
+    },
+    {
+     "recall_per_look": 0.4408,
+     "rho": 0.5,
+     "planner": "lawnmower",
+     "people_found": {
+      "15": {
+       "share": 0.038,
+       "ci95": [
+        0.022,
+        0.056
+       ]
+      },
+      "30": {
+       "share": 0.106,
+       "ci95": [
+        0.08,
+        0.134
+       ]
+      },
+      "60": {
+       "share": 0.164,
+       "ci95": [
+        0.132,
+        0.196
+       ]
+      },
+      "90": {
+       "share": 0.202,
+       "ci95": [
+        0.168,
+        0.238
+       ]
+      },
+      "120": {
+       "share": 0.242,
+       "ci95": [
+        0.206,
+        0.28
+       ]
+      }
+     },
+     "mean_pos_120": 0.2944
+    },
+    {
+     "recall_per_look": 0.4408,
+     "rho": 0.5,
+     "planner": "spiral",
+     "people_found": {
+      "15": {
+       "share": 0.118,
+       "ci95": [
+        0.09,
+        0.146
+       ]
+      },
+      "30": {
+       "share": 0.186,
+       "ci95": [
+        0.154,
+        0.22
+       ]
+      },
+      "60": {
+       "share": 0.252,
+       "ci95": [
+        0.214,
+        0.29
+       ]
+      },
+      "90": {
+       "share": 0.302,
+       "ci95": [
+        0.262,
+        0.342
+       ]
+      },
+      "120": {
+       "share": 0.342,
+       "ci95": [
+        0.3,
+        0.382
+       ]
+      }
+     },
+     "mean_pos_120": 0.5171
+    },
+    {
+     "recall_per_look": 0.4408,
+     "rho": 0.6,
+     "planner": "greedy",
+     "people_found": {
+      "15": {
+       "share": 0.108,
+       "ci95": [
+        0.082,
+        0.136
+       ]
+      },
+      "30": {
+       "share": 0.16,
+       "ci95": [
+        0.13,
+        0.194
+       ]
+      },
+      "60": {
+       "share": 0.226,
+       "ci95": [
+        0.19,
+        0.264
+       ]
+      },
+      "90": {
+       "share": 0.276,
+       "ci95": [
+        0.238,
+        0.314
+       ]
+      },
+      "120": {
+       "share": 0.314,
+       "ci95": [
+        0.274,
+        0.354
+       ]
+      }
+     },
+     "mean_pos_120": 0.4948
+    },
+    {
+     "recall_per_look": 0.4408,
+     "rho": 0.6,
+     "planner": "lawnmower",
+     "people_found": {
+      "15": {
+       "share": 0.036,
+       "ci95": [
+        0.02,
+        0.054
+       ]
+      },
+      "30": {
+       "share": 0.102,
+       "ci95": [
+        0.076,
+        0.13
+       ]
+      },
+      "60": {
+       "share": 0.154,
+       "ci95": [
+        0.124,
+        0.186
+       ]
+      },
+      "90": {
+       "share": 0.19,
+       "ci95": [
+        0.156,
+        0.224
+       ]
+      },
+      "120": {
+       "share": 0.23,
+       "ci95": [
+        0.194,
+        0.266
+       ]
+      }
+     },
+     "mean_pos_120": 0.2944
+    },
+    {
+     "recall_per_look": 0.4408,
+     "rho": 0.6,
+     "planner": "spiral",
+     "people_found": {
+      "15": {
+       "share": 0.11,
+       "ci95": [
+        0.084,
+        0.138
+       ]
+      },
+      "30": {
+       "share": 0.17,
+       "ci95": [
+        0.138,
+        0.204
+       ]
+      },
+      "60": {
+       "share": 0.23,
+       "ci95": [
+        0.194,
+        0.266
+       ]
+      },
+      "90": {
+       "share": 0.28,
+       "ci95": [
+        0.242,
+        0.32
+       ]
+      },
+      "120": {
+       "share": 0.32,
+       "ci95": [
+        0.28,
+        0.36
+       ]
+      }
+     },
+     "mean_pos_120": 0.5171
+    },
+    {
+     "recall_per_look": 0.4408,
+     "rho": 0.72,
+     "planner": "greedy",
+     "people_found": {
+      "15": {
+       "share": 0.09,
+       "ci95": [
+        0.066,
+        0.116
+       ]
+      },
+      "30": {
+       "share": 0.14,
+       "ci95": [
+        0.11,
+        0.172
+       ]
+      },
+      "60": {
+       "share": 0.206,
+       "ci95": [
+        0.17,
+        0.242
+       ]
+      },
+      "90": {
+       "share": 0.252,
+       "ci95": [
+        0.214,
+        0.29
+       ]
+      },
+      "120": {
+       "share": 0.282,
+       "ci95": [
+        0.244,
+        0.322
+       ]
+      }
+     },
+     "mean_pos_120": 0.4948
+    },
+    {
+     "recall_per_look": 0.4408,
+     "rho": 0.72,
+     "planner": "lawnmower",
+     "people_found": {
+      "15": {
+       "share": 0.034,
+       "ci95": [
+        0.02,
+        0.05
+       ]
+      },
+      "30": {
+       "share": 0.098,
+       "ci95": [
+        0.072,
+        0.126
+       ]
+      },
+      "60": {
+       "share": 0.146,
+       "ci95": [
+        0.116,
+        0.178
+       ]
+      },
+      "90": {
+       "share": 0.178,
+       "ci95": [
+        0.146,
+        0.212
+       ]
+      },
+      "120": {
+       "share": 0.206,
+       "ci95": [
+        0.17,
+        0.242
+       ]
+      }
+     },
+     "mean_pos_120": 0.2944
+    },
+    {
+     "recall_per_look": 0.4408,
+     "rho": 0.72,
+     "planner": "spiral",
+     "people_found": {
+      "15": {
+       "share": 0.104,
+       "ci95": [
+        0.078,
+        0.132
+       ]
+      },
+      "30": {
+       "share": 0.158,
+       "ci95": [
+        0.126,
+        0.19
+       ]
+      },
+      "60": {
+       "share": 0.212,
+       "ci95": [
+        0.176,
+        0.248
+       ]
+      },
+      "90": {
+       "share": 0.258,
+       "ci95": [
+        0.22,
+        0.296
+       ]
+      },
+      "120": {
+       "share": 0.286,
+       "ci95": [
+        0.248,
+        0.326
+       ]
+      }
+     },
+     "mean_pos_120": 0.5171
+    },
+    {
+     "recall_per_look": 0.4408,
+     "rho": 0.75,
+     "planner": "greedy",
+     "people_found": {
+      "15": {
+       "share": 0.09,
+       "ci95": [
+        0.066,
+        0.116
+       ]
+      },
+      "30": {
+       "share": 0.136,
+       "ci95": [
+        0.106,
+        0.168
+       ]
+      },
+      "60": {
+       "share": 0.202,
+       "ci95": [
+        0.166,
+        0.236
+       ]
+      },
+      "90": {
+       "share": 0.248,
+       "ci95": [
+        0.21,
+        0.286
+       ]
+      },
+      "120": {
+       "share": 0.274,
+       "ci95": [
+        0.236,
+        0.312
+       ]
+      }
+     },
+     "mean_pos_120": 0.4948
+    },
+    {
+     "recall_per_look": 0.4408,
+     "rho": 0.75,
+     "planner": "lawnmower",
+     "people_found": {
+      "15": {
+       "share": 0.034,
+       "ci95": [
+        0.02,
+        0.05
+       ]
+      },
+      "30": {
+       "share": 0.098,
+       "ci95": [
+        0.072,
+        0.126
+       ]
+      },
+      "60": {
+       "share": 0.146,
+       "ci95": [
+        0.116,
+        0.178
+       ]
+      },
+      "90": {
+       "share": 0.174,
+       "ci95": [
+        0.142,
+        0.208
+       ]
+      },
+      "120": {
+       "share": 0.202,
+       "ci95": [
+        0.166,
+        0.238
+       ]
+      }
+     },
+     "mean_pos_120": 0.2944
+    },
+    {
+     "recall_per_look": 0.4408,
+     "rho": 0.75,
+     "planner": "spiral",
+     "people_found": {
+      "15": {
+       "share": 0.1,
+       "ci95": [
+        0.074,
+        0.126
+       ]
+      },
+      "30": {
+       "share": 0.15,
+       "ci95": [
+        0.12,
+        0.182
+       ]
+      },
+      "60": {
+       "share": 0.204,
+       "ci95": [
+        0.168,
+        0.24
+       ]
+      },
+      "90": {
+       "share": 0.25,
+       "ci95": [
+        0.212,
+        0.288
+       ]
+      },
+      "120": {
+       "share": 0.278,
+       "ci95": [
+        0.24,
+        0.318
+       ]
+      }
+     },
+     "mean_pos_120": 0.5171
+    }
+   ],
+   "paired_planner_differences": [
+    {
+     "recall_per_look": 0.4408,
+     "rho": 0.0,
+     "pair": "spiral - lawnmower",
+     "found_by_120": {
+      "mean_diff": 0.092,
+      "ci95": [
+       0.04,
+       0.144
+      ]
+     },
+     "mean_pos_120": {
+      "mean_diff": 0.2227,
+      "ci95": [
+       0.2216,
+       0.2237
+      ]
+     }
+    },
+    {
+     "recall_per_look": 0.4408,
+     "rho": 0.0,
+     "pair": "greedy - lawnmower",
+     "found_by_120": {
+      "mean_diff": 0.1,
+      "ci95": [
+       0.05,
+       0.15
+      ]
+     },
+     "mean_pos_120": {
+      "mean_diff": 0.2004,
+      "ci95": [
+       0.1994,
+       0.2014
+      ]
+     }
+    },
+    {
+     "recall_per_look": 0.4408,
+     "rho": 0.0,
+     "pair": "greedy - spiral",
+     "found_by_120": {
+      "mean_diff": 0.008,
+      "ci95": [
+       -0.024,
+       0.042
+      ]
+     },
+     "mean_pos_120": {
+      "mean_diff": -0.0223,
+      "ci95": [
+       -0.0226,
+       -0.022
+      ]
+     }
+    },
+    {
+     "recall_per_look": 0.4408,
+     "rho": 0.42,
+     "pair": "spiral - lawnmower",
+     "found_by_120": {
+      "mean_diff": 0.098,
+      "ci95": [
+       0.046,
+       0.148
+      ]
+     },
+     "mean_pos_120": {
+      "mean_diff": 0.2227,
+      "ci95": [
+       0.2216,
+       0.2237
+      ]
+     }
+    },
+    {
+     "recall_per_look": 0.4408,
+     "rho": 0.42,
+     "pair": "greedy - lawnmower",
+     "found_by_120": {
+      "mean_diff": 0.094,
+      "ci95": [
+       0.044,
+       0.144
+      ]
+     },
+     "mean_pos_120": {
+      "mean_diff": 0.2004,
+      "ci95": [
+       0.1994,
+       0.2014
+      ]
+     }
+    },
+    {
+     "recall_per_look": 0.4408,
+     "rho": 0.42,
+     "pair": "greedy - spiral",
+     "found_by_120": {
+      "mean_diff": -0.004,
+      "ci95": [
+       -0.038,
+       0.03
+      ]
+     },
+     "mean_pos_120": {
+      "mean_diff": -0.0223,
+      "ci95": [
+       -0.0226,
+       -0.022
+      ]
+     }
+    },
+    {
+     "recall_per_look": 0.4408,
+     "rho": 0.5,
+     "pair": "spiral - lawnmower",
+     "found_by_120": {
+      "mean_diff": 0.1,
+      "ci95": [
+       0.052,
+       0.148
+      ]
+     },
+     "mean_pos_120": {
+      "mean_diff": 0.2227,
+      "ci95": [
+       0.2216,
+       0.2237
+      ]
+     }
+    },
+    {
+     "recall_per_look": 0.4408,
+     "rho": 0.5,
+     "pair": "greedy - lawnmower",
+     "found_by_120": {
+      "mean_diff": 0.102,
+      "ci95": [
+       0.056,
+       0.15
+      ]
+     },
+     "mean_pos_120": {
+      "mean_diff": 0.2004,
+      "ci95": [
+       0.1994,
+       0.2014
+      ]
+     }
+    },
+    {
+     "recall_per_look": 0.4408,
+     "rho": 0.5,
+     "pair": "greedy - spiral",
+     "found_by_120": {
+      "mean_diff": 0.002,
+      "ci95": [
+       -0.034,
+       0.038
+      ]
+     },
+     "mean_pos_120": {
+      "mean_diff": -0.0223,
+      "ci95": [
+       -0.0226,
+       -0.0219
+      ]
+     }
+    },
+    {
+     "recall_per_look": 0.4408,
+     "rho": 0.6,
+     "pair": "spiral - lawnmower",
+     "found_by_120": {
+      "mean_diff": 0.09,
+      "ci95": [
+       0.044,
+       0.136
+      ]
+     },
+     "mean_pos_120": {
+      "mean_diff": 0.2227,
+      "ci95": [
+       0.2216,
+       0.2237
+      ]
+     }
+    },
+    {
+     "recall_per_look": 0.4408,
+     "rho": 0.6,
+     "pair": "greedy - lawnmower",
+     "found_by_120": {
+      "mean_diff": 0.084,
+      "ci95": [
+       0.038,
+       0.128
+      ]
+     },
+     "mean_pos_120": {
+      "mean_diff": 0.2004,
+      "ci95": [
+       0.1994,
+       0.2014
+      ]
+     }
+    },
+    {
+     "recall_per_look": 0.4408,
+     "rho": 0.6,
+     "pair": "greedy - spiral",
+     "found_by_120": {
+      "mean_diff": -0.006,
+      "ci95": [
+       -0.038,
+       0.028
+      ]
+     },
+     "mean_pos_120": {
+      "mean_diff": -0.0223,
+      "ci95": [
+       -0.0226,
+       -0.0219
+      ]
+     }
+    },
+    {
+     "recall_per_look": 0.4408,
+     "rho": 0.72,
+     "pair": "spiral - lawnmower",
+     "found_by_120": {
+      "mean_diff": 0.08,
+      "ci95": [
+       0.038,
+       0.124
+      ]
+     },
+     "mean_pos_120": {
+      "mean_diff": 0.2227,
+      "ci95": [
+       0.2216,
+       0.2237
+      ]
+     }
+    },
+    {
+     "recall_per_look": 0.4408,
+     "rho": 0.72,
+     "pair": "greedy - lawnmower",
+     "found_by_120": {
+      "mean_diff": 0.076,
+      "ci95": [
+       0.034,
+       0.118
+      ]
+     },
+     "mean_pos_120": {
+      "mean_diff": 0.2004,
+      "ci95": [
+       0.1994,
+       0.2014
+      ]
+     }
+    },
+    {
+     "recall_per_look": 0.4408,
+     "rho": 0.72,
+     "pair": "greedy - spiral",
+     "found_by_120": {
+      "mean_diff": -0.004,
+      "ci95": [
+       -0.036,
+       0.026
+      ]
+     },
+     "mean_pos_120": {
+      "mean_diff": -0.0223,
+      "ci95": [
+       -0.0226,
+       -0.022
+      ]
+     }
+    },
+    {
+     "recall_per_look": 0.4408,
+     "rho": 0.75,
+     "pair": "spiral - lawnmower",
+     "found_by_120": {
+      "mean_diff": 0.076,
+      "ci95": [
+       0.034,
+       0.118
+      ]
+     },
+     "mean_pos_120": {
+      "mean_diff": 0.2227,
+      "ci95": [
+       0.2216,
+       0.2237
+      ]
+     }
+    },
+    {
+     "recall_per_look": 0.4408,
+     "rho": 0.75,
+     "pair": "greedy - lawnmower",
+     "found_by_120": {
+      "mean_diff": 0.072,
+      "ci95": [
+       0.032,
+       0.114
+      ]
+     },
+     "mean_pos_120": {
+      "mean_diff": 0.2004,
+      "ci95": [
+       0.1994,
+       0.2014
+      ]
+     }
+    },
+    {
+     "recall_per_look": 0.4408,
+     "rho": 0.75,
+     "pair": "greedy - spiral",
+     "found_by_120": {
+      "mean_diff": -0.004,
+      "ci95": [
+       -0.032,
+       0.024
+      ]
+     },
+     "mean_pos_120": {
+      "mean_diff": -0.0223,
+      "ci95": [
+       -0.0226,
+       -0.022
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "seed0_49_check": {
+  "old_rows_overlapping": 900,
+  "mismatches": [],
+  "ok": true
+ }
+}
