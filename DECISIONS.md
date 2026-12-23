@@ -147,3 +147,22 @@ saved AIResQ and WiSARD detections show repeat looks at the same person are stro
   to the independent model for all three planners (seeds 0 and 7, rates 0.8 and 0.4408), with one math
   thread. With several threads the greedy planner's k-means differs slightly from run to run even
   without this change, so every simulation runs with one thread per worker.
+
+## 2026-12-22: correlated looks, 500 seeds where it matters (k1, written before it runs)
+
+The 50-seed cells of results/search/benchmark_correlated_looks.json are uncertain by about 14 points,
+too wide for the paper. Same model and code (aerial/search/correlated_looks.py `one`, mode "person");
+only the grid and the seed count change.
+
+- **Grid, all rows reported**: rates 0.4408 (AIResQ) and 0.4106 (WiSARD), the measured recalls at 0.1
+  false boxes/frame on MONET; rho 0, 0.42, 0.5, 0.6, 0.72, 0.75; lawnmower, spiral and greedy; seeds 0-499.
+  Plus the ends of each rate's 95% interval from results/sar_ops_metrics.json (AIResQ 0.2446 and 0.7125,
+  WiSARD 0.3178 and 0.5207; the request rounded them to 0.25/0.70 and 0.31/0.52) at rho 0.6 with spiral
+  only, seeds 0-499. 120 min, 3 drones, everything else as benchmark.py.
+- **Check**: seeds 0-49 run first in each block and must reproduce the 50-seed run's saved rows exactly
+  where the grids overlap (rates 0.4408/0.4106, rho 0/0.5/0.75, all planners); the run stops otherwise.
+- **Reported**: share found by 15/30/60/90/120 min with 95% bootstrap intervals over seeds (10,000
+  draws), mean POS at 120 min; paired differences between planners by seed (spiral - lawnmower, greedy -
+  lawnmower, greedy - spiral) for found by 120 min and mean POS at 120, 95% paired bootstrap intervals.
+- **Output**: results/search/benchmark_correlated_looks_500.json, committed after each block (AIResQ rate,
+  WiSARD rate, interval ends). Resumable from ~/local/cpu_work/correlated_looks_500/rows.jsonl.
