@@ -24,7 +24,10 @@ people per test set.
 
 Correction, 2026-12-24: pixel sizes are measured in the image files as published. In AIResQ, 1,067 of the 1,988
 files are 1280x1024 and look like 2x enlargements of a 640x512 sensor image, so people there are about
-half as tall on the sensor as these numbers say. The 11 px median and the 69 % mix two scales.
+half as tall on the sensor as these numbers say. The 11 px median and the 69 % mix two scales. Halving
+those files gives a median of 8.8 px and 92 % under 16 px (`results/airesq_person_heights.json`). The 2x enlargement
+is inferred from the images, not confirmed by the dataset's authors. The large files are exactly the 2024-06-12
+frames, so this set cannot separate the effect of image size from that of the day.
 
 What it says:
 
