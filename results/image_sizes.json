@@ -1,0 +1,80 @@
+{
+ "airesq": {
+  "images": 1988,
+  "sizes_by_camera": {
+   "M3T": {
+    "640x512": 154,
+    "1280x1024": 1067
+   },
+   "MAVIC2-ENTERPRISE-ADVANCED": {
+    "640x512": 12
+   },
+   "ZH20T": {
+    "640x512": 755
+   }
+  },
+  "exif_orientation": {
+   "1": 1988
+  },
+  "size_if_exif_rotation_applied": {
+   "640x512": 921,
+   "1280x1024": 1067
+  },
+  "tiles320_per_image": {
+   "6": 921,
+   "20": 1067
+  },
+  "coco_mismatch": 0,
+  "coco_mismatch_examples": [],
+  "files_on_disk": 1988
+ },
+ "monet": {
+  "images": 1886,
+  "sizes_by_camera": {
+   "(none)": {
+    "800x600": 1886
+   }
+  },
+  "exif_orientation": {
+   "1": 1886
+  },
+  "size_if_exif_rotation_applied": {
+   "800x600": 1886
+  },
+  "tiles320_per_image": {
+   "9": 1886
+  },
+  "coco_mismatch": 0,
+  "coco_mismatch_examples": [],
+  "files_on_disk": 1886
+ },
+ "hituav_official": {
+  "images": 579,
+  "sizes_by_camera": {
+   "(none)": {
+    "640x512": 579
+   }
+  },
+  "exif_orientation": {
+   "1": 579
+  },
+  "size_if_exif_rotation_applied": {
+   "640x512": 579
+  },
+  "tiles320_per_image": {
+   "6": 579
+  },
+  "coco_mismatch": 0,
+  "coco_mismatch_examples": [],
+  "files_on_disk": 579
+ },
+ "wisard_ir_raw": {
+  "images": 29878,
+  "sizes": {
+   "640x512": 29878
+  },
+  "tiles320_per_image": {
+   "640x512": 6
+  }
+ }
+}
