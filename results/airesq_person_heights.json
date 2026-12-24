@@ -1,0 +1,278 @@
+{
+ "overall": {
+  "published": {
+   "n": 2643,
+   "median": 11.26,
+   "q1": 7.77,
+   "q3": 17.94,
+   "share_under_16": 0.6935
+  },
+  "sensor": {
+   "n": 2643,
+   "median": 8.77,
+   "q1": 7.07,
+   "q3": 11.41,
+   "share_under_16": 0.9202
+  }
+ },
+ "by_image_size": {
+  "1280x1024": {
+   "published": {
+    "n": 1010,
+    "median": 19.59,
+    "q1": 15.17,
+    "q3": 24.44,
+    "share_under_16": 0.299
+   },
+   "sensor": {
+    "n": 1010,
+    "median": 9.79,
+    "q1": 7.59,
+    "q3": 12.22,
+    "share_under_16": 0.8921
+   }
+  },
+  "640x512": {
+   "published": {
+    "n": 1633,
+    "median": 8.35,
+    "q1": 6.86,
+    "q3": 10.71,
+    "share_under_16": 0.9375
+   },
+   "sensor": {
+    "n": 1633,
+    "median": 8.35,
+    "q1": 6.86,
+    "q3": 10.71,
+    "share_under_16": 0.9375
+   }
+  }
+ },
+ "by_date": {
+  "2024-05-28": {
+   "published": {
+    "n": 153,
+    "median": 16.3,
+    "q1": 14.13,
+    "q3": 19.56,
+    "share_under_16": 0.4771
+   },
+   "sensor": {
+    "n": 153,
+    "median": 16.3,
+    "q1": 14.13,
+    "q3": 19.56,
+    "share_under_16": 0.4771
+   }
+  },
+  "2024-06-12": {
+   "published": {
+    "n": 1010,
+    "median": 19.59,
+    "q1": 15.17,
+    "q3": 24.44,
+    "share_under_16": 0.299
+   },
+   "sensor": {
+    "n": 1010,
+    "median": 9.79,
+    "q1": 7.59,
+    "q3": 12.22,
+    "share_under_16": 0.8921
+   }
+  },
+  "2024-07-01": {
+   "published": {
+    "n": 12,
+    "median": 21.55,
+    "q1": 15.47,
+    "q3": 60.48,
+    "share_under_16": 0.3333
+   },
+   "sensor": {
+    "n": 12,
+    "median": 21.55,
+    "q1": 15.47,
+    "q3": 60.48,
+    "share_under_16": 0.3333
+   }
+  },
+  "2024-07-17": {
+   "published": {
+    "n": 1,
+    "median": 13.11,
+    "q1": 13.11,
+    "q3": 13.11,
+    "share_under_16": 1.0
+   },
+   "sensor": {
+    "n": 1,
+    "median": 13.11,
+    "q1": 13.11,
+    "q3": 13.11,
+    "share_under_16": 1.0
+   }
+  },
+  "2024-07-22": {
+   "published": {
+    "n": 1467,
+    "median": 8.02,
+    "q1": 6.69,
+    "q3": 9.68,
+    "share_under_16": 0.9905
+   },
+   "sensor": {
+    "n": 1467,
+    "median": 8.02,
+    "q1": 6.69,
+    "q3": 9.68,
+    "share_under_16": 0.9905
+   }
+  }
+ },
+ "by_group": {
+  "airesq/2024052814": {
+   "published": {
+    "n": 153,
+    "median": 16.3,
+    "q1": 14.13,
+    "q3": 19.56,
+    "share_under_16": 0.4771
+   },
+   "sensor": {
+    "n": 153,
+    "median": 16.3,
+    "q1": 14.13,
+    "q3": 19.56,
+    "share_under_16": 0.4771
+   }
+  },
+  "airesq/2024061221": {
+   "published": {
+    "n": 306,
+    "median": 19.24,
+    "q1": 14.95,
+    "q3": 23.92,
+    "share_under_16": 0.317
+   },
+   "sensor": {
+    "n": 306,
+    "median": 9.62,
+    "q1": 7.47,
+    "q3": 11.96,
+    "share_under_16": 0.8922
+   }
+  },
+  "airesq/2024061222": {
+   "published": {
+    "n": 704,
+    "median": 19.66,
+    "q1": 15.26,
+    "q3": 24.46,
+    "share_under_16": 0.2912
+   },
+   "sensor": {
+    "n": 704,
+    "median": 9.83,
+    "q1": 7.63,
+    "q3": 12.23,
+    "share_under_16": 0.892
+   }
+  },
+  "airesq/2024070120": {
+   "published": {
+    "n": 5,
+    "median": 61.07,
+    "q1": 60.29,
+    "q3": 96.3,
+    "share_under_16": 0.0
+   },
+   "sensor": {
+    "n": 5,
+    "median": 61.07,
+    "q1": 60.29,
+    "q3": 96.3,
+    "share_under_16": 0.0
+   }
+  },
+  "airesq/2024072217": {
+   "published": {
+    "n": 536,
+    "median": 7.94,
+    "q1": 6.47,
+    "q3": 9.48,
+    "share_under_16": 0.9757
+   },
+   "sensor": {
+    "n": 536,
+    "median": 7.94,
+    "q1": 6.47,
+    "q3": 9.48,
+    "share_under_16": 0.9757
+   }
+  },
+  "airesq/2024072218": {
+   "published": {
+    "n": 931,
+    "median": 8.12,
+    "q1": 6.79,
+    "q3": 9.81,
+    "share_under_16": 0.9989
+   },
+   "sensor": {
+    "n": 931,
+    "median": 8.12,
+    "q1": 6.79,
+    "q3": 9.81,
+    "share_under_16": 0.9989
+   }
+  },
+  "airesq/MAVIC2-ENTERPRISE-ADVANCED/2024:07:01 20": {
+   "published": {
+    "n": 7,
+    "median": 15.85,
+    "q1": 13.19,
+    "q3": 20.29,
+    "share_under_16": 0.5714
+   },
+   "sensor": {
+    "n": 7,
+    "median": 15.85,
+    "q1": 13.19,
+    "q3": 20.29,
+    "share_under_16": 0.5714
+   }
+  },
+  "airesq/MAVIC2-ENTERPRISE-ADVANCED/2024:07:17 16": {
+   "published": {
+    "n": 1,
+    "median": 13.11,
+    "q1": 13.11,
+    "q3": 13.11,
+    "share_under_16": 1.0
+   },
+   "sensor": {
+    "n": 1,
+    "median": 13.11,
+    "q1": 13.11,
+    "q3": 13.11,
+    "share_under_16": 1.0
+   }
+  }
+ },
+ "images_per_date": {
+  "2024-05-28": 154,
+  "2024-06-12": 1067,
+  "2024-07-01": 13,
+  "2024-07-17": 5,
+  "2024-07-22": 749
+ },
+ "large_files_vs_2024_06_12": {
+  "large_files": 1067,
+  "frames_2024_06_12": 1067,
+  "same_set": true,
+  "large_not_2024_06_12": [],
+  "2024_06_12_not_large": []
+ }
+}

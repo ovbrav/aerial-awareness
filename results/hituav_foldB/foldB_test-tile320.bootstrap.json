@@ -1,0 +1,19 @@
+{
+  "inputs": [
+    "results/hituav_foldB/foldB_test-tile320.dets.json.gz"
+  ],
+  "classes": "person",
+  "images": 1044,
+  "clusters": 119,
+  "resamples": 1000,
+  "mAP50": 0.7734,
+  "mAP50_ci95": [
+    0.7309,
+    0.8079
+  ],
+  "mAP50_95": 0.3358,
+  "mAP50_95_ci95": [
+    0.3096,
+    0.3598
+  ]
+}
