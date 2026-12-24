@@ -1,0 +1,26 @@
+{
+ "M3T 1280x1024": {
+  "n_all": 1067,
+  "n_checked": 60,
+  "roundtrip_psnr_median": 43.33,
+  "high_freq_energy_share_median": 0.00226
+ },
+ "M3T 640x512": {
+  "n_all": 154,
+  "n_checked": 60,
+  "roundtrip_psnr_median": 30.96,
+  "high_freq_energy_share_median": 0.01156
+ },
+ "MAVIC2-ENTERPRISE-ADVANCED 640x512": {
+  "n_all": 12,
+  "n_checked": 12,
+  "roundtrip_psnr_median": 29.86,
+  "high_freq_energy_share_median": 0.0971
+ },
+ "ZH20T 640x512": {
+  "n_all": 755,
+  "n_checked": 60,
+  "roundtrip_psnr_median": 33.02,
+  "high_freq_energy_share_median": 0.04644
+ }
+}
