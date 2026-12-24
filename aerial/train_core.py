@@ -70,6 +70,9 @@ def main(argv=None) -> None:
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--aug", default=None, choices=(None, "thermal"),
                     help="thermal: flips plus brightness, gamma, contrast, blur, downscale, noise and JPEG (DECISIONS.md)")
+    ap.add_argument("--final", default="best", choices=("best", "last_ema"),
+                    help="best (default): best validation EMA checkpoint, early stopping on. last_ema: no early "
+                    "stopping; the model is last_ema.pth, the averaged (EMA) weights after the last epoch")
     a = ap.parse_args(argv)
 
     import rfdetr
@@ -100,7 +103,7 @@ def main(argv=None) -> None:
         dataset_dir=str(a.data), output_dir=str(run_dir), class_names=classes,
         epochs=a.epochs, batch_size=a.batch, grad_accum_steps=a.grad_accum, lr=a.lr,
         warmup_epochs=1.0, device=device, num_workers=a.workers,
-        early_stopping=True, early_stopping_patience=a.patience, early_stopping_use_ema=True,
+        early_stopping=a.final == "best", early_stopping_patience=a.patience, early_stopping_use_ema=True,
         checkpoint_interval=1, eval_max_dets=500, log_per_class_metrics=True,
         tensorboard=False, progress_bar="tqdm", seed=a.seed,
         multi_scale=a.multi_scale, lr_scheduler=a.scheduler, skip_best_epochs=a.skip_best,
@@ -116,13 +119,18 @@ def main(argv=None) -> None:
     meta = {k: v for k, v in settings.items()} | {
         "architecture": f"RF-DETR {a.size}", "licence": "Apache-2.0 (code and base weights)",
         "resolution": a.resolution, "start_weights": str(a.weights), "torch": torch.__version__,
-        "clear_cache_every": a.clear_cache_every, "started": time.strftime("%F %T"),
+        "clear_cache_every": a.clear_cache_every, "final": a.final, "started": time.strftime("%F %T"),
     }
     (run_dir / "run.json").write_text(json.dumps(meta, indent=2, default=str) + "\n")
     t0 = time.time()
     model.train(**settings)
     hours = round((time.time() - t0) / 3600, 2)
-    best = next((p for p in (run_dir / "checkpoint_best_ema.pth", run_dir / "checkpoint_best_total.pth") if p.exists()), None)
+    if a.final == "last_ema":
+        best = run_dir / "last_ema.pth"
+        if not best.exists():
+            raise SystemExit(f"--final last_ema: {best} was not written")
+    else:
+        best = next((p for p in (run_dir / "checkpoint_best_ema.pth", run_dir / "checkpoint_best_total.pth") if p.exists()), None)
     out = ROOT / "models" / f"{a.name}-rfdetr-{a.size}.pth"
     out.parent.mkdir(parents=True, exist_ok=True)
     if best:
