@@ -22,6 +22,10 @@ people per test set.
 | Image mean grey level (training set: 129) | 127 | 88 | 87 |
 | Person minus surroundings, median | +85 | +93 | +92 |
 
+Correction, 2026-12-24: pixel sizes are measured in the image files as published. In AIResQ, 1,067 of the 1,988
+files are 1280x1024 and look like 2x enlargements of a 640x512 sensor image, so people there are about
+half as tall on the sensor as these numbers say. The 11 px median and the 69 % mix two scales.
+
 What it says:
 
 1. **AIResQ is mainly a size problem.** Two thirds of its people are under 16 px, a size the

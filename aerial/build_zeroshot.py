@@ -2,7 +2,7 @@
 
     python -m aerial.build_zeroshot          # writes coco/zeroshot/test_airesq (and test_wisard when present)
 
-AIResQ Benchmark (Zenodo 17405074, CC BY 4.0, Buettner et al.): 1,988 thermal frames, 640x512, from
+AIResQ Benchmark (Zenodo 17405074, CC BY 4.0, Buettner et al.): 1,988 thermal frames, 1280x1024 or 640x512, from
 real SAR operations, one class (person), YOLO-format labels. Images are linked, not copied, and named
 airesq__<file> so aerial/bootstrap.py can group them by flight (date and hour in the DJI file name).
 WiSARD thermal (MIT-style notice, (c) 2022 Broyles, Hayner, Leung; IROS 2022): forest, snow, dusk and
