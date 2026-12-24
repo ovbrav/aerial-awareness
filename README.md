@@ -13,7 +13,7 @@ I set the goals and direct the work; AI coding agents write most of the code.
 
 | Test | Person AP50 [95% interval] | What it means |
 |---|---|---|
-| **HIT-UAV, whole capture days held out (3 folds)** | **0.842 [0.785, 0.880]** pooled; per fold 0.937 / 0.769 / 0.575 | The honest number: no test day was seen in training (HIT-UAV-only model per fold, 2,898 test frames, 264 flight clusters). It swings a lot with which days are held out, and the pooled interval does not show that spread. Holding out HIT-UAV recordings is not new: a Nov 2026 preprint holds out inferred recording blocks ([arXiv 2611.20127](https://arxiv.org/abs/2611.20127)) and a public project holds out capture dates ([thermal-uav-detection](https://github.com/Devguru-codes/thermal-uav-detection)). Their folds and models differ, so the numbers are not directly comparable |
+| **HIT-UAV, whole capture days held out (3 folds)** | **0.842 [0.785, 0.880]** pooled; per fold 0.937 / 0.769 / 0.575 | The honest number: no test day was seen in training (HIT-UAV-only model per fold, 2,898 test frames, resampled in 264 groups that share a date, day or night, altitude and camera angle; these are not separate flights, so the interval is probably too narrow). The plain average of the three folds is 0.760, lower than the pooled score because fold A holds 6,641 of the 12,312 people. It swings a lot with which days are held out, and the pooled interval does not show that spread. Holding out HIT-UAV recordings is not new: a Nov 2026 preprint holds out inferred recording blocks ([arXiv 2611.20127](https://arxiv.org/abs/2611.20127)) and a public project holds out capture dates ([thermal-uav-detection](https://github.com/Devguru-codes/thermal-uav-detection)). Their folds and models differ, so the numbers are not directly comparable |
 | **Footage from rescue organizations' missions and exercises, never trained on (AIResQ, 1,988 frames)** | **0.449 [0.350, 0.633]** (320 px tiles); 0.310 on whole frames | Settings frozen on a separate stand-in set before this run, but not a blind test: see the note below the table. Tiling is a test-time choice; the whole-frame score (0.310, same model, scored 12-13 before the frozen run) is the closer match to the AIResQ paper, whose benchmark frames are 640x512 and which does not tile. At 1 false box per 10 frames about 1 person in 4 is found (0.25). For scale: in the AIResQ paper ([Büttner et al., Scientific Data 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13338175/)), the best detector not trained on AIResQ scored 0.31 (RT-DETR trained on POP), and detectors trained on AIResQ itself 0.55. Its HIT-UAV-trained scores appear only in a chart (Fig. 7), read by eye as about 0.12 to 0.22. The paper does not give its input size or thresholds, so these are reference points, not a matched comparison. Our 0.310 is from our own scorer and equals the paper's 0.31 by coincidence |
 | **Forest, snow and night, never trained on (WiSARD, 4,833 frames)** | **0.362 [0.253, 0.487]** (320 px tiles); 0.427 on whole frames | Same frozen run (tiles were chosen on the stand-in set and hurt here; the whole-frame score is from the earlier 12-13 evaluation of the same model). No published baseline without WiSARD training exists, so treat this as a stress test. About 2 people in 10 found at 1 false box per 10 frames |
 | HIT-UAV official split (*optimistic*) | 0.951 [0.920, 0.965]; four classes 0.868 | Test frames come from the same flights as training frames. The deployed model was trained on HIT-UAV only (from the public RF-DETR checkpoint), the same data as the published numbers, but the random split leaks near-duplicate frames, so the day-held-out 0.842 is the headline. Published: YOLOv8-s 0.937 ([arXiv 2611.11735](https://arxiv.org/abs/2611.11735), Table XIII); the dataset paper's YOLOv4 89.88 % person, 84.75 % four classes ([arXiv 2204.03245](https://arxiv.org/abs/2204.03245), Table 4) |
@@ -25,7 +25,7 @@ final numbers differ little from the earlier ones, but treat them as a careful s
 rescue-footage frame was ever used for training.
 
 Deployed model `hituav_only` (picked on the MONET stand-in set before the final rescue-footage run;
-see [DECISIONS.md](DECISIONS.md)). Intervals are 95 %, from resampling whole flights. On the official
+see [DECISIONS.md](DECISIONS.md)). Intervals are 95 %, from resampling groups of related frames (see [MODEL_CARD.md](MODEL_CARD.md)), not single images. On the official
 split at 1 false box per 10 frames it finds 78 % of people per look, with 22 false alarms per km² of
 ground imaged. That setting was picked on the test images. **With the threshold fixed beforehand on MONET** and 320 px
 tiles, on held-out days it finds 83 % [78, 86] of people with 204 [144, 272] false alarms per km² (0.91 false boxes per
@@ -45,7 +45,7 @@ ground imaged, animals called "person") are built by `python -m aerial.report` i
   HIT-UAV and BIRDSAI datasets, Koester's lost-person distance rings (via SAREnv, MIT).
 - **Built here:** the place-keyed alarm layer, the shared probability map with POA/POD updates, the
   planner comparison, two-look fusion across drones, the review queue, and the evaluation (date folds,
-  flight-level bootstrap, SAR metrics).
+  grouped bootstrap, SAR metrics).
 
 ### Reproduce
 
@@ -79,7 +79,7 @@ Model card, intended use and licenses: [MODEL_CARD.md](MODEL_CARD.md). Datasets:
   hidden, no aircraft identities, and precision measured by hand.
 - **Field metrics, not just mAP:** person recall at 0.1 and 0.01 false alarms per image, detection
   per look by altitude and person size, false alarms per km² imaged, false alarms per 1,000 video
-  frames, and 95% intervals from resampling whole flights.
+  frames, and 95% intervals from resampling groups of related frames.
 
 ## Design rule: search places, never follow people
 
@@ -164,7 +164,7 @@ python -m aerial.adsb_unusual            # writes web/flights/ and a 50-flag rev
 Settings (320 px tiles, no flip test-time augmentation, deployed model) were picked on the MONET
 stand-in set and committed in [DECISIONS.md](DECISIONS.md) before this run. Earlier 12-13 scores of `hituav_only` and
 `thermal_v1` on these sets had already been seen (note at the top). Person AP50 [95 % interval
-from resampling whole flights]; recall at 0.1 false boxes per frame (threshold set on each test set).
+from resampling groups of related frames]; recall at 0.1 false boxes per frame (threshold set on each test set).
 
 | Model | AIResQ (1,988 frames, 2,643 people) | WiSARD (4,833 frames, 5,533 people) | MONET stand-in (used to choose) |
 |---|---|---|---|

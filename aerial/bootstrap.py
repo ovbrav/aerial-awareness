@@ -1,13 +1,14 @@
-"""95% intervals for a test score, by resampling whole flights rather than single images.
+"""95% intervals for a test score, by resampling groups of related frames rather than single images.
 
     python -m aerial.bootstrap results/thermal_v1/test_hituav_official.dets.json.gz
     python -m aerial.bootstrap results/hituav_fold*/fold*_test.dets.json.gz --pool --out results/folds/pooled.bootstrap.json
 
-Frames from one flight look alike, so resampling single images would make the interval too narrow.
+Frames shot close together look alike, so resampling single images would make the interval too narrow.
 Images are grouped into clusters first and whole clusters are drawn with replacement:
 
   HIT-UAV   capture date + day/night + altitude + camera angle (from the file name and the dataset's
-            own date_captured field): roughly one flight segment
+            own date_captured field). Not a flight: several groups can come from one recording,
+            so the interval is probably still too narrow
   BIRDSAI   one video
   other     one image
 

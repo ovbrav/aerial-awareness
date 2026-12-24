@@ -34,7 +34,7 @@ alarms grouped by place on the ground, and multi-drone search planning.
 
 ## Results
 
-Person AP50 (average precision at 50% box overlap; 1.0 is perfect), with 95% intervals from resampling whole flights.
+Person AP50 (average precision at 50% box overlap; 1.0 is perfect), with 95% intervals from resampling groups of related frames, not single images. AIResQ covers only a few recording dates, so its interval is rough.
 
 | Test | Person AP50 | How to read it |
 |---|---|---|
@@ -47,7 +47,7 @@ Person AP50 (average precision at 50% box overlap; 1.0 is perfect), with 95% int
 * **Not a blind test.** The model and the tile size were chosen on a separate set (MONET) and written down before the
   final AIResQ and WiSARD run, but this model had already been scored on both the day before.
 * **Same recipe, new days.** Three sister models trained with whole HIT-UAV capture days held out score 0.842
-  [0.785, 0.880] pooled (0.937, 0.769 and 0.575 per fold). That is the fairest HIT-UAV number for the method, but it
+  [0.785, 0.880] pooled (0.937, 0.769 and 0.575 per fold, plain average 0.760). That is the fairest HIT-UAV number for the method, but it
   is not a score of this file, which trained on images from every capture day.
 
 Every number, including the false-alarm rates, is in the repo's

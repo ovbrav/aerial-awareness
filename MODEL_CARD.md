@@ -46,7 +46,9 @@ limit. The deployed model does not.
 Reported in `results/HEADLINE.md`, built by `python -m aerial.report`:
 
 1. **Headline:** HIT-UAV with whole capture days held out (three folds), person AP50 with a 95%
-   interval from resampling whole flights.
+   interval from resampling groups of frames that share a date, day or night, altitude and camera angle
+   (264 groups, not separate flights, so the interval is probably too narrow). Per fold: 0.937, 0.769 and
+   0.575, plain average 0.760.
 2. **Optimistic, for comparison only:** the official HIT-UAV split, whose test frames come from the
    same flights as training frames. Published comparison: YOLOv8-s 0.937 person AP50 (arXiv
    2611.11735, Table XIII); the HIT-UAV paper's own best is YOLOv4, 89.88% person AP and 84.75%
@@ -56,6 +58,9 @@ Reported in `results/HEADLINE.md`, built by `python -m aerial.report`:
 4. **Outside search footage, never trained on (AIResQ and WiSARD):** person AP50 with 320 px tiles, AIResQ 0.449 [0.350, 0.633] and WiSARD
    0.362 [0.253, 0.487]; on whole frames 0.310 and 0.427. Settings were frozen before the final run, but earlier scores
    on both sets had been seen (see the README note), so this is a stress test, not a blind test.
+   The WiSARD interval resamples its flight folders. The AIResQ interval resamples 18 groups, 12 of them single
+   images without a time in the file name, and about 94% of its labelled people come from two dates (2024-06-12
+   and 2024-07-22), so it covers a few recording dates, not 18 flights.
 
 ## Known limits
 
