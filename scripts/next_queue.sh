@@ -2,8 +2,9 @@
 # Rescue model experiment, GPU part (DECISIONS.md, 2026-12-24 section): check 5, then the training runs
 #   next_new s0, next_ctrl s0, next_new s1, next_ctrl s1, next_new s2, next_ctrl s2, next_ablA s0, next_ablB s0
 #
-# NOT STARTED. It does nothing until all of these hold:
-#   * $ROOT/_tools/GO_next exists (created only after the build and tests are reviewed),
+# Started after the review of 0e26993 (GO_next created 2026-12-24); autostart.sh starts it again after a restart.
+# It does nothing until all of these hold:
+#   * $ROOT/_tools/GO_next exists,
 #   * the GPU queue is done with RUN 7: "queue_m8: QUEUE DONE" in agent-injection-guard/logs/queue.log,
 #   * no E9 run is going (probes.e9_main) and no $ROOT/_tools/HOLD_next file exists.
 # Resumable: a finished run (models/<name>-rfdetr-large.pth and "finished" in its run.json) is skipped,
@@ -21,6 +22,12 @@ GQ=$HOME/Projects/agent-injection-guard/logs/queue.log
 LOG=$ROOT/_logs/next_queue.log
 W=$ROOT/weights/rf-detr-large-2026.pth
 LIMIT_GB=36; STOP_GB=56; MAX_FAILS=3; MAX_HOURS=85
+# one copy only (autostart starts it again after a restart): pid lock, checked against the live process list
+LOCK=$ROOT/_logs/next_queue.pid
+if [[ -f $LOCK ]] && kill -0 $(cat $LOCK) 2>/dev/null && ps -o command= -p $(cat $LOCK) | grep -q 'next_queue\.sh'; then
+  print "next_queue already running (pid $(cat $LOCK))"; exit 0
+fi
+print $$ > $LOCK
 log() { print -r -- "$(date '+%F %T') $*" | tee -a $LOG; }
 gb() { local m=$(top -l 1 -pid $1 -stats mem | tail -1 | tr -d ' +-'); case $m in *G) print ${m%G} ;; *) print 0 ;; esac; }
 # stop <pid>: TERM, wait up to 120 s, then KILL; return only once the process is gone (never two trainings)
@@ -38,7 +45,9 @@ while pgrep -f 'probes\.e9_main' >/dev/null || [[ -f $ROOT/_tools/HOLD_next ]]; 
 [[ $(shasum -a 256 $W | cut -c1-8) == 0f4e20e1 ]] || { log "STOP: start weights do not match 0f4e20e1"; exit 1; }
 cd $REPO || exit 1
 lms unload --all >/dev/null 2>&1
-T0=${NEXT_T0:-$(date +%s)}; log "queue start (T0 $T0)"
+T0F=$ROOT/_logs/next_queue.T0   # the 85 h limit counts from the first start, across restarts
+[[ -f $T0F ]] || date +%s > $T0F
+T0=$(cat $T0F); log "queue start (T0 $T0)"
 
 train() {  # train <name> <dataset> <seed>
   local name=$1 data=$2 seed=$3 run=$ROOT/runs/$1 fails=0 pid g killed rc
@@ -98,6 +107,7 @@ print(round((t["500"]-t["100"])/400/2,4))')   # steps 100-500, 2 images per step
   mkdir -p $ROOT/_old && mv $run $ROOT/_old/next_speed_$(date +%Y%m%d-%H%M%S)
 fi
 s=$(grep 'check5 seconds_per_image' $LOG | tail -1 | awk '{print $5}')
+[[ $s == <->.<-> || $s == <-> ]] || { log "STOP: check 5 gave no speed (see $ROOT/_logs/train_next_speed.log); ask"; exit 6; }
 
 for k in 0 1 2; do
   train next_new_s$k next_new $k
@@ -109,4 +119,28 @@ if python3 -c "import sys; sys.exit(0 if float('$s') <= 0.25 else 1)"; then
 else
   log "ablations dropped: check 5 gave $s s per image (> 0.25)"
 fi
-log "QUEUE DONE ($(( ($(date +%s) - T0) / 3600 )) h)"
+log "TRAINING DONE ($(( ($(date +%s) - T0) / 3600 )) h)"
+
+# After training (coordinator's approval, 2026-12-24): fingerprint the new weights; score HIT-UAV official (whole
+# image and tile320), AIResQ and MONET (tile320) for every new model; write the go / no-go numbers; push. Then stop.
+# POP is not downloaded or scored here, and no weights are released.
+cd $REPO
+if ! grep -q 'POST DONE' $LOG 2>/dev/null; then
+  (cd $ROOT/models && shasum -a 256 next_*-rfdetr-large.pth) > results/next/weights.sha256
+  for m in $(cd $ROOT/models && ls next_*-rfdetr-large.pth | sed 's/-rfdetr-large\.pth//'); do
+    ev() { [[ -f results/$m/$2.json ]] && return 0
+           $PY -W ignore -m aerial.evaluate --weights $ROOT/models/$m-rfdetr-large.pth --data $ROOT/coco/$1 \
+             --resolution 896 --name $m --split ${2%-tile320} --tile $3 >> $ROOT/_logs/next_score.log 2>&1 \
+             || log "score FAILED $m $2"; }
+    ev hituav_only test_hituav_official 0
+    ev hituav_only test_hituav_official-tile320 320
+    ev zeroshot test_airesq-tile320 320
+    ev standin standin_monet-tile320 320
+  done
+  $PY scripts/next_gonogo.py >> $LOG 2>&1
+  git add results/next/weights.sha256 results/next/gonogo.json results/next_*/*.json
+  git -c user.name=Oliver -c user.email=367268669+ovbrav@users.noreply.github.com commit -q \
+    -m "Rescue model experiment: SHA-256 of the new weights, scores on HIT-UAV official, AIResQ and MONET, go / no-go numbers" \
+    && git push -q && log "POST DONE (pushed)" || log "POST: commit or push failed"
+fi
+log "QUEUE DONE"
