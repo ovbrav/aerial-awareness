@@ -140,3 +140,80 @@ saved AIResQ and WiSARD detections show repeat looks at the same person are stro
   to the independent model for all three planners (seeds 0 and 7, rates 0.8 and 0.4408), with one math
   thread. With several threads the greedy planner's k-means differs slightly from run to run even
   without this change, so every simulation runs with one thread per worker.
+
+## 2026-12-24: rescue model experiment, WiSARD in training, POP as the blind test (written before any check or run)
+
+Locked and pushed before any check or training run. Nothing in it changes because of a score. Approved by Oliver on 2026-12-24.
+
+### Question and rule change
+
+Does replacing half of each training epoch with WiSARD thermal footage improve person detection on POP, a dataset this project has never used?
+
+The rule "WiSARD is a test set only" ends for models whose names start with `next_`. Their WiSARD scores are never reported. The released model, `hituav_only`, never trained on WiSARD, so its WiSARD scores stay valid. AIResQ is still never used for training or for choosing settings. It has one new use, in the go or no-go check below.
+
+### Training data
+
+Every epoch has 8,116 images.
+
+| Run | HIT-UAV official training images | Added images | Seeds |
+| --- | --- | --- | --- |
+| `next_new` | 2,029, each used 2 times | 4,058 from WiSARD | 0, 1, 2 |
+| `next_ctrl` | 2,029, each used 4 times | none | 0, 1, 2 |
+| `next_ablA` | 2,029, each used 2 times | 4,058 from RGBTDronePerson | 0 |
+| `next_ablB` | 2,029, each used 2 times | 4,058 from WiSARD sites Airfield, Baker and Carnation | 0 |
+
+- WiSARD images are split equally between sites, then equally between the labelled flight folders of each site, evenly spaced in time. A folder that is too short gives all its frames, and the others in that site share the shortfall.
+- An empty label file means the image has no person.
+- POP, both AIResQ sets, MONET, BIRDSAI and simulated images are never trained on.
+
+### Training settings
+
+- RF-DETR Large from the public checkpoint `rf-detr-large-2026.pth` (SHA-256 starting 0f4e20e1), with rfdetr 1.13.1 and torch 2.15.0.
+- 896 px, batch 2, gradient accumulation 8, learning rate 1e-4, cosine schedule, 1 warm-up epoch, 15 epochs, no early stopping.
+- Multi-scale is off. Scale jitter and the default augmentation stay as they were for `hituav_only`. No vertical flips.
+- The weights that count are the averaged weights after the last epoch (`last_ema.pth`), never the best epoch.
+
+### Five checks before training
+
+1. **Did extra data help its own starting model?** Compare `thermal_v2` with `thermal_v1` on saved detections (320 px tiles, person AP50) for each WiSARD recording session and each AIResQ date with at least 30 labelled people. Stop if `thermal_v2` is lower in more than half of these groups.
+2. **Are people boxed the same way?** Measure how much of a person's box the warm spot fills, in width and in height, as a median per dataset. If WiSARD differs from HIT-UAV by more than 20 percentage points in either and RGBTDronePerson does not, the two swap roles.
+3. **Shared images.** Compare all sets with the existing near-copy rule. Remove any added training image that matches a MONET or AIResQ image. HIT-UAV's official split is left as published, because all runs share it.
+4. **Merging by size.** Use whole-image boxes of 16 px or more and tile boxes under 16 px. Adopt this for every model only if it beats plain 320 px tiles by at least 0.02 AP50 for `hituav_only` on MONET. AIResQ and WiSARD are reported but do not decide.
+5. **Speed.** Run 500 steps, then delete the result. If one training image takes over 0.25 seconds, drop both ablations.
+
+### Go or no-go before POP is opened
+
+Go only if both hold, averaged over three seeds:
+
+- `next_new` scores at least 0.93 person AP50 on the HIT-UAV official split.
+- `next_new` is no more than 0.03 below `next_ctrl` on the average of AIResQ and MONET.
+
+Otherwise POP stays unopened. The comparison runs repeat HIT-UAV far more often than `hituav_only` did, so their MONET scores are also reported beside `hituav_only` to show if that hurt them.
+
+### Blind test on POP
+
+- Oliver gives a second yes, after the AIAA abstract is submitted.
+- Nobody, including Claude, views an image, label or prediction before the raw scores are pushed. Scripts may print only file names, label format, counts, image sizes and the number of near copies of training images. Near copies are removed from the test.
+- Images are shrunk to 640x512. If labelled people are darker than the ring around them in more than half of the images, all images are inverted.
+- Every new model and `hituav_only` are scored once, with one command. If the script crashes, only the crash is fixed, and that is noted.
+- Recording days: 2023-11-10 (F1 to F3), 2023-11-28 (F4, F5), 2023-12-02 (F6), 2024-01-16 (F7 to F9), 2024-02-01 (F10 to F12), 2024-03-28 (F13, F14), 2024-04-11 (F15, F16), 2024-04-12 (T1), 2024-04-17 (T2), 2024-04-21 (T3). If the files can't be matched to these, stop and ask.
+
+### Pass mark
+
+The gain for a day is person AP50 of `next_new` minus `next_ctrl`, each averaged over three seeds. The experiment passes only if all four hold:
+
+1. The average of the ten day gains is at least 0.05.
+2. Its 95% range (average ± 2.26 × standard deviation ÷ √10) stays above zero.
+3. Each `next_new` run beats the `next_ctrl` run with the same seed.
+4. `next_new` also beats the released `hituav_only`, averaged over the ten days.
+
+If the average gain is above zero but any rule fails, the result is "mixed" and no improvement is claimed. If it is zero or below, the result is "no improvement". The ablations help explain the result and never decide it.
+
+Also reported per day: AP at 25% overlap, recall by size, and recall at 0.1 false alarms per image with the threshold taken from MONET. Hits are counted by 50% overlap and also by box centre inside the label grown by 1.5 px.
+
+### Stops and protections
+
+- The experiment ends after the one POP scoring, whatever it shows.
+- Existing weights and results are fingerprinted before the start and checked again at the end.
+- Stop and ask if a run uses more than 56 GB of memory, a run fails three times, or total Mac time passes 85 hours.
+- No weights trained on WiSARD are released unless the experiment passes and the WiSARD question is settled. The lab has not replied to the December 12 email.
