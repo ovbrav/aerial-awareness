@@ -1,0 +1,426 @@
+{
+ "hituav_only": {
+  "200704_Baker_FLIR_IR_1": {
+   "empty": 8,
+   "empty_hit": 0,
+   "boxed": 175,
+   "boxed_hit": 147
+  },
+  "200704_Baker_FLIR_IR_2": {
+   "empty": 5,
+   "empty_hit": 3,
+   "boxed": 212,
+   "boxed_hit": 181
+  },
+  "200910_Carnation_FLIR_IR_1": {
+   "empty": 19,
+   "empty_hit": 1,
+   "boxed": 18,
+   "boxed_hit": 16
+  },
+  "200910_Carnation_FLIR_IR_2": {
+   "empty": 6,
+   "empty_hit": 0,
+   "boxed": 84,
+   "boxed_hit": 84
+  },
+  "200910_Carnation_FLIR_IR_3": {
+   "empty": 71,
+   "empty_hit": 0,
+   "boxed": 20,
+   "boxed_hit": 10
+  },
+  "200910_Carnation_FLIR_IR_4": {
+   "empty": 79,
+   "empty_hit": 0,
+   "boxed": 12,
+   "boxed_hit": 11
+  },
+  "200910_Carnation_FLIR_IR_5": {
+   "empty": 47,
+   "empty_hit": 0,
+   "boxed": 44,
+   "boxed_hit": 38
+  },
+  "200910_Carnation_FLIR_IR_6": {
+   "empty": 50,
+   "empty_hit": 0,
+   "boxed": 41,
+   "boxed_hit": 9
+  },
+  "200910_Carnation_FLIR_IR_7": {
+   "empty": 58,
+   "empty_hit": 13,
+   "boxed": 24,
+   "boxed_hit": 15
+  },
+  "200929_Karen_FLIR_IR_1": {
+   "empty": 22,
+   "empty_hit": 6,
+   "boxed": 69,
+   "boxed_hit": 8
+  },
+  "200929_Karen_FLIR_IR_2": {
+   "empty": 11,
+   "empty_hit": 5,
+   "boxed": 80,
+   "boxed_hit": 40
+  },
+  "200929_Karen_FLIR_IR_3": {
+   "empty": 5,
+   "empty_hit": 0,
+   "boxed": 86,
+   "boxed_hit": 29
+  },
+  "200929_Karen_FLIR_IR_4": {
+   "empty": 0,
+   "empty_hit": 0,
+   "boxed": 91,
+   "boxed_hit": 37
+  },
+  "200929_Karen_FLIR_IR_5": {
+   "empty": 0,
+   "empty_hit": 0,
+   "boxed": 91,
+   "boxed_hit": 60
+  },
+  "200929_Karen_FLIR_IR_6": {
+   "empty": 0,
+   "empty_hit": 0,
+   "boxed": 91,
+   "boxed_hit": 63
+  },
+  "210327_Airfield_FLIR_IR_1": {
+   "empty": 193,
+   "empty_hit": 20,
+   "boxed": 4,
+   "boxed_hit": 4
+  },
+  "210327_Airfield_FLIR_IR_2": {
+   "empty": 101,
+   "empty_hit": 9,
+   "boxed": 84,
+   "boxed_hit": 76
+  },
+  "210327_Airfield_FLIR_IR_3": {
+   "empty": 153,
+   "empty_hit": 2,
+   "boxed": 60,
+   "boxed_hit": 32
+  },
+  "210327_Airfield_FLIR_IR_4": {
+   "empty": 197,
+   "empty_hit": 14,
+   "boxed": 16,
+   "boxed_hit": 16
+  },
+  "210327_Airfield_FLIR_IR_5": {
+   "empty": 62,
+   "empty_hit": 11,
+   "boxed": 1,
+   "boxed_hit": 1
+  },
+  "210327_Airfield_FLIR_IR_6": {
+   "empty": 172,
+   "empty_hit": 0,
+   "boxed": 40,
+   "boxed_hit": 24
+  },
+  "210327_Airfield_FLIR_IR_7": {
+   "empty": 155,
+   "empty_hit": 5,
+   "boxed": 57,
+   "boxed_hit": 25
+  },
+  "210327_Airfield_FLIR_IR_8": {
+   "empty": 63,
+   "empty_hit": 1,
+   "boxed": 20,
+   "boxed_hit": 14
+  },
+  "210417_MtErie_Enterprise_IR_0004": {
+   "empty": 0,
+   "empty_hit": 0,
+   "boxed": 53,
+   "boxed_hit": 49
+  },
+  "210417_MtErie_Enterprise_IR_0006": {
+   "empty": 0,
+   "empty_hit": 0,
+   "boxed": 55,
+   "boxed_hit": 24
+  },
+  "210417_MtErie_Enterprise_IR_0008": {
+   "empty": 0,
+   "empty_hit": 0,
+   "boxed": 35,
+   "boxed_hit": 15
+  },
+  "210529_Carnation_Enterprise_IR_0024": {
+   "empty": 1,
+   "empty_hit": 1,
+   "boxed": 147,
+   "boxed_hit": 129
+  },
+  "210924_FHL_Enterprise_IR_0135": {
+   "empty": 26,
+   "empty_hit": 3,
+   "boxed": 29,
+   "boxed_hit": 17
+  },
+  "210924_FHL_Enterprise_IR_0402": {
+   "empty": 19,
+   "empty_hit": 0,
+   "boxed": 161,
+   "boxed_hit": 123
+  },
+  "210924_FHL_Enterprise_IR_0404": {
+   "empty": 240,
+   "empty_hit": 144,
+   "boxed": 44,
+   "boxed_hit": 34
+  },
+  "210924_FHL_Enterprise_IR_0406": {
+   "empty": 31,
+   "empty_hit": 0,
+   "boxed": 158,
+   "boxed_hit": 112
+  },
+  "210924_FHL_Enterprise_IR_0565": {
+   "empty": 56,
+   "empty_hit": 1,
+   "boxed": 141,
+   "boxed_hit": 97
+  },
+  "210924_FHL_Enterprise_IR_0567": {
+   "empty": 43,
+   "empty_hit": 0,
+   "boxed": 139,
+   "boxed_hit": 35
+  },
+  "220109_Baker_Enterprise_IR_1": {
+   "empty": 45,
+   "empty_hit": 2,
+   "boxed": 391,
+   "boxed_hit": 183
+  },
+  "220109_Baker_Enterprise_IR_2": {
+   "empty": 122,
+   "empty_hit": 96,
+   "boxed": 0,
+   "boxed_hit": 0
+  }
+ },
+ "thermal_v2": {
+  "200704_Baker_FLIR_IR_1": {
+   "empty": 8,
+   "empty_hit": 0,
+   "boxed": 175,
+   "boxed_hit": 170
+  },
+  "200704_Baker_FLIR_IR_2": {
+   "empty": 5,
+   "empty_hit": 5,
+   "boxed": 212,
+   "boxed_hit": 212
+  },
+  "200910_Carnation_FLIR_IR_1": {
+   "empty": 19,
+   "empty_hit": 3,
+   "boxed": 18,
+   "boxed_hit": 16
+  },
+  "200910_Carnation_FLIR_IR_2": {
+   "empty": 6,
+   "empty_hit": 3,
+   "boxed": 84,
+   "boxed_hit": 84
+  },
+  "200910_Carnation_FLIR_IR_3": {
+   "empty": 71,
+   "empty_hit": 16,
+   "boxed": 20,
+   "boxed_hit": 17
+  },
+  "200910_Carnation_FLIR_IR_4": {
+   "empty": 79,
+   "empty_hit": 4,
+   "boxed": 12,
+   "boxed_hit": 11
+  },
+  "200910_Carnation_FLIR_IR_5": {
+   "empty": 47,
+   "empty_hit": 3,
+   "boxed": 44,
+   "boxed_hit": 39
+  },
+  "200910_Carnation_FLIR_IR_6": {
+   "empty": 50,
+   "empty_hit": 7,
+   "boxed": 41,
+   "boxed_hit": 28
+  },
+  "200910_Carnation_FLIR_IR_7": {
+   "empty": 58,
+   "empty_hit": 4,
+   "boxed": 24,
+   "boxed_hit": 22
+  },
+  "200929_Karen_FLIR_IR_1": {
+   "empty": 22,
+   "empty_hit": 0,
+   "boxed": 69,
+   "boxed_hit": 0
+  },
+  "200929_Karen_FLIR_IR_2": {
+   "empty": 11,
+   "empty_hit": 0,
+   "boxed": 80,
+   "boxed_hit": 5
+  },
+  "200929_Karen_FLIR_IR_3": {
+   "empty": 5,
+   "empty_hit": 0,
+   "boxed": 86,
+   "boxed_hit": 21
+  },
+  "200929_Karen_FLIR_IR_4": {
+   "empty": 0,
+   "empty_hit": 0,
+   "boxed": 91,
+   "boxed_hit": 47
+  },
+  "200929_Karen_FLIR_IR_5": {
+   "empty": 0,
+   "empty_hit": 0,
+   "boxed": 91,
+   "boxed_hit": 64
+  },
+  "200929_Karen_FLIR_IR_6": {
+   "empty": 0,
+   "empty_hit": 0,
+   "boxed": 91,
+   "boxed_hit": 47
+  },
+  "210327_Airfield_FLIR_IR_1": {
+   "empty": 193,
+   "empty_hit": 5,
+   "boxed": 4,
+   "boxed_hit": 4
+  },
+  "210327_Airfield_FLIR_IR_2": {
+   "empty": 101,
+   "empty_hit": 9,
+   "boxed": 84,
+   "boxed_hit": 72
+  },
+  "210327_Airfield_FLIR_IR_3": {
+   "empty": 153,
+   "empty_hit": 1,
+   "boxed": 60,
+   "boxed_hit": 28
+  },
+  "210327_Airfield_FLIR_IR_4": {
+   "empty": 197,
+   "empty_hit": 10,
+   "boxed": 16,
+   "boxed_hit": 16
+  },
+  "210327_Airfield_FLIR_IR_5": {
+   "empty": 62,
+   "empty_hit": 6,
+   "boxed": 1,
+   "boxed_hit": 1
+  },
+  "210327_Airfield_FLIR_IR_6": {
+   "empty": 172,
+   "empty_hit": 2,
+   "boxed": 40,
+   "boxed_hit": 20
+  },
+  "210327_Airfield_FLIR_IR_7": {
+   "empty": 155,
+   "empty_hit": 1,
+   "boxed": 57,
+   "boxed_hit": 24
+  },
+  "210327_Airfield_FLIR_IR_8": {
+   "empty": 63,
+   "empty_hit": 0,
+   "boxed": 20,
+   "boxed_hit": 11
+  },
+  "210417_MtErie_Enterprise_IR_0004": {
+   "empty": 0,
+   "empty_hit": 0,
+   "boxed": 53,
+   "boxed_hit": 40
+  },
+  "210417_MtErie_Enterprise_IR_0006": {
+   "empty": 0,
+   "empty_hit": 0,
+   "boxed": 55,
+   "boxed_hit": 14
+  },
+  "210417_MtErie_Enterprise_IR_0008": {
+   "empty": 0,
+   "empty_hit": 0,
+   "boxed": 35,
+   "boxed_hit": 0
+  },
+  "210529_Carnation_Enterprise_IR_0024": {
+   "empty": 1,
+   "empty_hit": 1,
+   "boxed": 147,
+   "boxed_hit": 68
+  },
+  "210924_FHL_Enterprise_IR_0135": {
+   "empty": 26,
+   "empty_hit": 2,
+   "boxed": 29,
+   "boxed_hit": 2
+  },
+  "210924_FHL_Enterprise_IR_0402": {
+   "empty": 19,
+   "empty_hit": 0,
+   "boxed": 161,
+   "boxed_hit": 122
+  },
+  "210924_FHL_Enterprise_IR_0404": {
+   "empty": 240,
+   "empty_hit": 79,
+   "boxed": 44,
+   "boxed_hit": 23
+  },
+  "210924_FHL_Enterprise_IR_0406": {
+   "empty": 31,
+   "empty_hit": 1,
+   "boxed": 158,
+   "boxed_hit": 55
+  },
+  "210924_FHL_Enterprise_IR_0565": {
+   "empty": 56,
+   "empty_hit": 0,
+   "boxed": 141,
+   "boxed_hit": 76
+  },
+  "210924_FHL_Enterprise_IR_0567": {
+   "empty": 43,
+   "empty_hit": 0,
+   "boxed": 139,
+   "boxed_hit": 21
+  },
+  "220109_Baker_Enterprise_IR_1": {
+   "empty": 45,
+   "empty_hit": 8,
+   "boxed": 391,
+   "boxed_hit": 303
+  },
+  "220109_Baker_Enterprise_IR_2": {
+   "empty": 122,
+   "empty_hit": 39,
+   "boxed": 0,
+   "boxed_hit": 0
+  }
+ }
+}

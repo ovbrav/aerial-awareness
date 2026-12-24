@@ -1,0 +1,46 @@
+{
+ "dropped_folders": [
+  "210529_Carnation_Enterprise_IR_0024",
+  "210924_FHL_Enterprise_IR_0404",
+  "220109_Baker_Enterprise_IR_1",
+  "220109_Baker_Enterprise_IR_2"
+ ],
+ "models": {
+  "hituav_only": {
+   "frames": 4833,
+   "frames_left_out": 408,
+   "ap50_all": 0.4272,
+   "ap50_without": 0.4616
+  },
+  "hituav_only-tile320": {
+   "frames": 4833,
+   "frames_left_out": 408,
+   "ap50_all": 0.3618,
+   "ap50_without": 0.3866
+  },
+  "thermal_v1": {
+   "frames": 4833,
+   "frames_left_out": 408,
+   "ap50_all": 0.3888,
+   "ap50_without": 0.4106
+  },
+  "thermal_v1-tile320": {
+   "frames": 4833,
+   "frames_left_out": 408,
+   "ap50_all": 0.3869,
+   "ap50_without": 0.4094
+  },
+  "thermal_v2": {
+   "frames": 4833,
+   "frames_left_out": 408,
+   "ap50_all": 0.4873,
+   "ap50_without": 0.5191
+  },
+  "thermal_v2-tile320": {
+   "frames": 4833,
+   "frames_left_out": 408,
+   "ap50_all": 0.4538,
+   "ap50_without": 0.4794
+  }
+ }
+}

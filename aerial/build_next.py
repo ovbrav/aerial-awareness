@@ -54,6 +54,11 @@ from aerial.build_core import CLASSES, dhash, near_dupes
 ROOT = Path(os.environ.get("AA_DATA", Path.home() / "datasets/aerial-awareness"))
 N_HIT, N_ADDED = 2029, 4058
 ABL_B_SITES = ("Airfield", "Baker", "Carnation")
+# DECISIONS.md addition 2026-12-24 (part A): in these folders 2 or more of 20 evenly spaced empty-label frames show a
+# clearly visible person, so "empty label = no person" does not hold there. Their empty-label frames leave the pool;
+# their frames with boxes stay. (Rule fixed before looking; per-folder counts in results/next/checks.md.)
+DROP_EMPTY = frozenset({"220109_Baker_Enterprise_IR_2", "220109_Baker_Enterprise_IR_1",
+                        "210924_FHL_Enterprise_IR_0404", "210529_Carnation_Enterprise_IR_0024"})
 PERSON = CLASSES.index("person")
 
 
@@ -93,6 +98,8 @@ def wisard_pool() -> dict[str, dict[str, list[Path]]]:
     for folder in sorted(p for p in (ROOT / "raw/wisard/thermal").iterdir() if p.is_dir()):
         frames = sorted(i for i in folder.iterdir() if i.suffix.lower() in (".jpg", ".jpeg", ".png")
                         and i.with_suffix(".txt").exists())
+        if folder.name in DROP_EMPTY:
+            frames = [i for i in frames if i.with_suffix(".txt").read_text().split()]
         if frames:
             pool[folder.name.split("_")[1]][folder.name] = frames
     return pool

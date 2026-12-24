@@ -23,6 +23,10 @@ W=$ROOT/weights/rf-detr-large-2026.pth
 LIMIT_GB=36; STOP_GB=56; MAX_FAILS=3; MAX_HOURS=85
 log() { print -r -- "$(date '+%F %T') $*" | tee -a $LOG; }
 gb() { local m=$(top -l 1 -pid $1 -stats mem | tail -1 | tr -d ' +-'); case $m in *G) print ${m%G} ;; *) print 0 ;; esac; }
+# stop <pid>: TERM, wait up to 120 s, then KILL; return only once the process is gone (never two trainings)
+stop() { kill -TERM $1 2>/dev/null; for i in {1..120}; do kill -0 $1 2>/dev/null || return 0; sleep 1; done
+         kill -KILL $1 2>/dev/null; while kill -0 $1 2>/dev/null; do sleep 1; done; }
+# python is started directly so $! is the training process itself; caffeinate -w only keeps the Mac awake beside it
 newest() { ls -t $1/checkpoint_*.ckpt(N) 2>/dev/null | head -1; }
 prune() { ls -t $1/checkpoint_[0-9]*.ckpt(N) 2>/dev/null | tail -n +3 | while read f; do rm -f -- "$f"; done; }
 SETTINGS=(--resolution 896 --batch 2 --grad-accum 8 --lr 1e-4 --scheduler cosine --epochs 15 --multi-scale off
@@ -43,21 +47,22 @@ train() {  # train <name> <dataset> <seed>
     (( ($(date +%s) - T0) > MAX_HOURS * 3600 )) && { log "STOP: queue time passed $MAX_HOURS h before $name; ask"; exit 2; }
     local resume=(); [[ -n $(newest $run) ]] && resume=(--resume)
     log "$name start ${resume[*]}"
-    caffeinate -i $PY -m aerial.train_core --data $ROOT/coco/$data --name $name --seed $seed $SETTINGS $resume \
+    pgrep -f 'aerial\.train_core' >/dev/null && { log "STOP: another training process is running; ask"; exit 5; }
+    $PY -m aerial.train_core --data $ROOT/coco/$data --name $name --seed $seed $SETTINGS $resume \
       >> $ROOT/_logs/train_$name.log 2>&1 &
-    pid=$!; killed=0; local last=$(newest $run)
+    pid=$!; caffeinate -i -w $pid & killed=0; local last=$(newest $run)
     while kill -0 $pid 2>/dev/null; do
       sleep 30
       g=$(gb $pid)
       if (( g > STOP_GB )); then
-        log "STOP: $name footprint ${g} GB > $STOP_GB GB; ask"; kill -TERM $pid; exit 3
+        log "STOP: $name footprint ${g} GB > $STOP_GB GB; ask"; stop $pid; exit 3
       fi
       local cur=$(newest $run)
       if [[ $cur != $last ]]; then
         last=$cur; prune $run
         if (( g > LIMIT_GB )); then
           log "$name checkpoint $cur, footprint ${g} GB > $LIMIT_GB GB: restart from it (not a failure)"
-          kill -TERM $pid; sleep 20; killed=1
+          stop $pid; killed=1
         else
           log "$name checkpoint $cur, footprint ${g} GB"
         fi
@@ -75,10 +80,11 @@ train() {  # train <name> <dataset> <seed>
 # check 5: 500 steps, then the result is removed (moved aside, nothing else in runs/ is touched)
 if ! grep -q 'check5 seconds_per_image' $LOG 2>/dev/null; then
   run=$ROOT/runs/next_speed; tl=$ROOT/_logs/train_next_speed.log
-  caffeinate -i $PY -m aerial.train_core --data $ROOT/coco/next_new --name next_speed --seed 0 $SETTINGS > $tl 2>&1 &
-  pid=$!
+  pgrep -f 'aerial\.train_core' >/dev/null && { log "STOP: another training process is running; ask"; exit 5; }
+  $PY -m aerial.train_core --data $ROOT/coco/next_new --name next_speed --seed 0 $SETTINGS > $tl 2>&1 &
+  pid=$!; caffeinate -i -w $pid &
   until tr '\r' '\n' < $tl | grep -qE '^Epoch 0: +[0-9]+%\|[^|]*\| ?500/'; do sleep 10; kill -0 $pid 2>/dev/null || break; done
-  kill -TERM $pid; sleep 20
+  stop $pid
   s=$(tr '\r' '\n' < $tl | grep -E '^Epoch 0: +[0-9]+%\|[^|]*\| ?(100|500)/' | python3 -c '
 import re,sys
 t={}
