@@ -1,14 +1,14 @@
 | Test | Metric | This project | Note | Published baseline |
 |---|---|---|---|---|
-| **HIT-UAV held out by capture day** (headline; 3 folds pooled) | person AP50 [95% CI] | 0.842 [0.785, 0.880] | per fold: A 0.937, B 0.769, C 0.575 | held-out HIT-UAV splits also in arXiv 2611.20127 and thermal-uav-detection (different folds) |
+| **HIT-UAV held out by capture day** (headline; 3 folds pooled) | person AP50 [95% CI] | 0.842 [0.785, 0.880] | per fold: A 0.937, B 0.769, C 0.575 | held-out HIT-UAV tests also in arXiv 2611.20127, SkySplit-UAV (Ouyang et al. 2026) and thermal-uav-detection (different folds) |
 | HIT-UAV official split, *optimistic* (thermal_v1) | person AP50 [95% CI] | 0.947 [0.918, 0.965] | same flights in train and test | YOLOv8-s 0.937 (arXiv 2611.11735, Table XIII, 3 seeds); HIT-UAV paper's YOLOv4 0.899 (arXiv 2204.03245, Table 4) |
 | HIT-UAV official split, *optimistic* (thermal_v1) | 4-class mAP50 | 0.886 |  | YOLOv4 0.848 (HIT-UAV paper, arXiv 2204.03245, Table 4) |
 | Detection per look, official split (thermal_v1) | threshold 0.7441 | 0.778 [0.762, 0.794] | 2611 people | n/a |
-| False alarms per km² imaged (thermal_v1) | threshold 0.7441 | 22.4 | 2.543 km² in 579 frames | no standard exists |
+| False alarms per km² imaged (thermal_v1) | threshold 0.7441 | 22.4 | 2.543 km² in 579 frames | no matched comparison |
 | HIT-UAV official split, *optimistic* (hituav_only) | person AP50 [95% CI] | 0.951 [0.920, 0.965] | same flights in train and test | YOLOv8-s 0.937 (arXiv 2611.11735, Table XIII, 3 seeds); HIT-UAV paper's YOLOv4 0.899 (arXiv 2204.03245, Table 4) |
 | HIT-UAV official split, *optimistic* (hituav_only) | 4-class mAP50 | 0.868 |  | YOLOv4 0.848 (HIT-UAV paper, arXiv 2204.03245, Table 4) |
 | Detection per look, official split (hituav_only) | threshold 0.6994 | 0.777 [0.761, 0.793] | 2611 people | n/a |
-| False alarms per km² imaged (hituav_only) | threshold 0.6994 | 22.0 | 2.543 km² in 579 frames | no standard exists |
+| False alarms per km² imaged (hituav_only) | threshold 0.6994 | 22.0 | 2.543 km² in 579 frames | no matched comparison |
 | **AIResQ, rescue-organization footage** (hituav_only, whole frame) | person AP50 [95% CI] | 0.310 [0.157, 0.520] | recall 0.20 at 0.1 false boxes/frame; never trained on | AIResQ authors ~0.55 when trained on it |
 | **AIResQ, rescue-organization footage** (hituav_only, 352 px tiles) | person AP50 [95% CI] | 0.447 [0.342, 0.649] | recall 0.23 at 0.1 false boxes/frame; never trained on | AIResQ authors ~0.55 when trained on it |
 | **AIResQ, rescue-organization footage** (hituav_only, 320 px tiles, final frozen run) | person AP50 [95% CI] | 0.449 [0.350, 0.630] | recall 0.25 at 0.1 false boxes/frame; never trained on | AIResQ authors ~0.55 when trained on it |

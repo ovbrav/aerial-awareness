@@ -48,7 +48,8 @@ Person AP50 (average precision at 50% box overlap; 1.0 is perfect), with 95% int
   final AIResQ and WiSARD run, but this model had already been scored on both the day before.
 * **Same recipe, new days.** Three sister models trained with whole HIT-UAV capture days held out score 0.842
   [0.785, 0.880] pooled (0.937, 0.769 and 0.575 per fold, plain average 0.760). That is the fairest HIT-UAV number for the method, but it
-  is not a score of this file, which trained on images from every capture day.
+  is not a score of this file, which trained on images from every capture day. Testing on
+  unseen flights, days or places is not new; earlier work is cited in the repo's README.
 
 Every number, including the false-alarm rates, is in the repo's
 [results](https://github.com/ovbrav/aerial-awareness/blob/main/results/HEADLINE.md).
