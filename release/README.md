@@ -39,7 +39,7 @@ Person AP50 (average precision at 50% box overlap; 1.0 is perfect), with 95% int
 | Test | Person AP50 | How to read it |
 |---|---|---|
 | **AIResQ**, footage collected with rescue organizations in missions and exercises (1,988 frames) | **0.449** [0.350, 0.630] tiled; 0.310 [0.157, 0.520] whole frame | Never trained on |
-| **WiSARD**, forest, snow and night flights in Washington (4,833 frames) | **0.362** [0.253, 0.487] tiled; 0.427 [0.324, 0.540] whole frame | Never trained on; not real rescue footage |
+| **WiSARD**, forest, snow and night flights in Washington (4,833 frames) | **0.362** [0.253, 0.487] tiled; 0.427 [0.324, 0.540] whole frame | Never trained on; not real rescue footage. Some people in it are not labelled, so the scores are probably a little low |
 | HIT-UAV official test split (579 images) | 0.951 [0.920, 0.965] whole frame | **Optimistic:** test images come from the same flights as training images |
 
 * **At 1 false box per 10 frames**, the tiled model finds about 1 person in 4 on AIResQ (0.25) and 1 in 5 on
