@@ -55,12 +55,13 @@ Reported in `results/HEADLINE.md`, built by `python -m aerial.report`:
    four-class mAP50 (arXiv 2204.03245, Table 4).
 3. **Search-and-rescue numbers:** detection per look by altitude, person size and day/night; false
    alarms per km² of imaged ground; animals called "person".
-4. **Outside search footage, never trained on (AIResQ and WiSARD):** person AP50 with 320 px tiles, AIResQ 0.449 [0.350, 0.633] and WiSARD
+4. **Outside search footage, never trained on (AIResQ and WiSARD):** person AP50 with 320 px tiles, AIResQ 0.449 [0.350, 0.630] and WiSARD
    0.362 [0.253, 0.487]; on whole frames 0.310 and 0.427. Settings were frozen before the final run, but earlier scores
    on both sets had been seen (see the README note), so this is a stress test, not a blind test.
-   The WiSARD interval resamples its flight folders. The AIResQ interval resamples 18 groups, 12 of them single
-   images without a time in the file name, and about 94% of its labelled people come from two dates (2024-06-12
-   and 2024-07-22), so it covers a few recording dates, not 18 flights.
+   The WiSARD interval resamples its flight folders. The AIResQ interval resamples 10 groups
+   (camera or file-name date, plus hour), and about 94% of its labelled people come from two dates (2024-06-12 and
+   2024-07-22). It covers a few recording dates, so it cannot show how much new places vary. The 352 px tile and
+   `core_v1` rows in `results/HEADLINE.md` still use an older grouping (18 groups, 12 of them single images).
 
 ## Known limits
 
