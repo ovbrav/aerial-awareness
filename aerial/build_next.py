@@ -157,14 +157,27 @@ def masked(path: Path, ignore, cache: Path) -> Path:
 
 def write(out: Path, entries: list[dict]) -> dict:
     """entries: {name, target, w, h, boxes, source, site}. Writes links + _annotations.coco.json."""
+    names = [e["name"] for e in entries]
+    if len(set(names)) != len(names):
+        raise SystemExit(f"{out}: {len(names) - len(set(names))} repeated file names")
     out.mkdir(parents=True, exist_ok=True)
+    stray = {p.name for p in out.iterdir() if p.name != "_annotations.coco.json"} - set(names)
+    if stray:
+        raise SystemExit(f"{out}: {len(stray)} files from an earlier build that this build does not list, e.g. {sorted(stray)[:3]}")
     coco = {"images": [], "annotations": [],
             "categories": [{"id": i, "name": n, "supercategory": "none"} for i, n in enumerate(CLASSES)]}
     aid = 0
     for iid, e in enumerate(entries):
         link = out / e["name"]
-        if not link.is_symlink():
+        if link.is_symlink():
+            if os.readlink(link) != e["target"]:
+                raise SystemExit(f"{link} points at {os.readlink(link)}, expected {e['target']}")
+        elif link.exists():
+            raise SystemExit(f"{link} is a file, expected a link to {e['target']}")
+        else:
             os.symlink(e["target"], link)
+        if not link.exists():
+            raise SystemExit(f"{link}: target {e['target']} is missing")
         coco["images"].append({"id": iid, "file_name": e["name"], "width": e["w"], "height": e["h"], "source": e["source"]})
         for c, x, y, w, h in e["boxes"]:
             coco["annotations"].append({"id": aid, "image_id": iid, "category_id": c,

@@ -47,3 +47,19 @@ def test_merge_by_size():
     tiles = [{"bbox": [0, 0, 30, 30], "score": 0.7}, {"bbox": [0, 0, 5, 5], "score": 0.6}]
     m = _merge(whole, tiles)
     assert [x["score"] for x in m] == [0.9, 0.6]
+
+
+def test_write_refuses_repeats_and_stale_links(tmp_path):
+    from aerial.build_next import write
+    a, b = tmp_path / "a.jpg", tmp_path / "b.jpg"
+    a.write_bytes(b"x"), b.write_bytes(b"y")
+    e = {"name": "x.jpg", "target": str(a), "w": 4, "h": 4, "boxes": [], "source": "s"}
+    out = tmp_path / "out"
+    with pytest.raises(SystemExit):
+        write(out, [e, dict(e)])
+    write(out, [e])
+    write(out, [e])  # same build again is fine
+    with pytest.raises(SystemExit):
+        write(out, [dict(e, target=str(b))])  # existing link points elsewhere
+    with pytest.raises(SystemExit):
+        write(out, [dict(e, name="y.jpg")])  # x.jpg left over from the earlier build

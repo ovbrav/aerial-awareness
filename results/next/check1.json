@@ -1,0 +1,122 @@
+{
+ "check": 1,
+ "groups_counted": 11,
+ "v2_lower_in": 3,
+ "pass": true,
+ "rule": "fail if thermal_v2 person AP50 is lower than thermal_v1 in more than half of the groups with >= 30 labelled people (WiSARD sessions, AIResQ dates), tile320 saved detections",
+ "groups": [
+  {
+   "test": "test_wisard",
+   "group": "200704_Baker_FLIR",
+   "frames": 400,
+   "people": 604,
+   "ap50_thermal_v1": 0.2198,
+   "ap50_thermal_v2": 0.4969,
+   "v2_lower": false
+  },
+  {
+   "test": "test_wisard",
+   "group": "200910_Carnation_FLIR",
+   "frames": 573,
+   "people": 435,
+   "ap50_thermal_v1": 0.6774,
+   "ap50_thermal_v2": 0.6908,
+   "v2_lower": false
+  },
+  {
+   "test": "test_wisard",
+   "group": "200929_Karen_FLIR",
+   "frames": 546,
+   "people": 772,
+   "ap50_thermal_v1": 0.2398,
+   "ap50_thermal_v2": 0.3159,
+   "v2_lower": false
+  },
+  {
+   "test": "test_wisard",
+   "group": "210327_Airfield_FLIR",
+   "frames": 1378,
+   "people": 329,
+   "ap50_thermal_v1": 0.3862,
+   "ap50_thermal_v2": 0.3572,
+   "v2_lower": true
+  },
+  {
+   "test": "test_wisard",
+   "group": "210417_MtErie_Enterprise",
+   "frames": 143,
+   "people": 369,
+   "ap50_thermal_v1": 0.4942,
+   "ap50_thermal_v2": 0.5975,
+   "v2_lower": false
+  },
+  {
+   "test": "test_wisard",
+   "group": "210529_Carnation_Enterprise",
+   "frames": 148,
+   "people": 343,
+   "ap50_thermal_v1": 0.5222,
+   "ap50_thermal_v2": 0.6507,
+   "v2_lower": false
+  },
+  {
+   "test": "test_wisard",
+   "group": "210924_FHL_Enterprise",
+   "frames": 1087,
+   "people": 1625,
+   "ap50_thermal_v1": 0.3558,
+   "ap50_thermal_v2": 0.4718,
+   "v2_lower": false
+  },
+  {
+   "test": "test_wisard",
+   "group": "220109_Baker_Enterprise",
+   "frames": 558,
+   "people": 1056,
+   "ap50_thermal_v1": 0.5164,
+   "ap50_thermal_v2": 0.5315,
+   "v2_lower": false
+  },
+  {
+   "test": "test_airesq",
+   "group": "20240528",
+   "frames": 154,
+   "people": 153,
+   "ap50_thermal_v1": 0.4753,
+   "ap50_thermal_v2": 0.4142,
+   "v2_lower": true
+  },
+  {
+   "test": "test_airesq",
+   "group": "20240612",
+   "frames": 1067,
+   "people": 1010,
+   "ap50_thermal_v1": 0.4054,
+   "ap50_thermal_v2": 0.6992,
+   "v2_lower": false
+  },
+  {
+   "test": "test_airesq",
+   "group": "20240701",
+   "frames": 13,
+   "people": 12,
+   "note": "under 30 labelled people, not counted"
+  },
+  {
+   "test": "test_airesq",
+   "group": "20240717",
+   "frames": 5,
+   "people": 1,
+   "note": "under 30 labelled people, not counted"
+  },
+  {
+   "test": "test_airesq",
+   "group": "20240722",
+   "frames": 749,
+   "people": 1467,
+   "ap50_thermal_v1": 0.3444,
+   "ap50_thermal_v2": 0.2792,
+   "v2_lower": true
+  }
+ ]
+}

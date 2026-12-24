@@ -1,0 +1,28 @@
+{
+ "check": 2,
+ "datasets": {
+  "hituav": {
+   "boxes_available": 8533,
+   "boxes_measured": 3000,
+   "median_width_fill_pct": 71.4,
+   "median_height_fill_pct": 76.2
+  },
+  "wisard": {
+   "boxes_available": 27544,
+   "boxes_measured": 2999,
+   "median_width_fill_pct": 70.6,
+   "median_height_fill_pct": 75.0
+  },
+  "rgbtdroneperson": {
+   "boxes_available": 43169,
+   "boxes_measured": 3000,
+   "median_width_fill_pct": 58.3,
+   "median_height_fill_pct": 62.5
+  }
+ },
+ "wisard_max_diff_pts": 1.2,
+ "rgbt_max_diff_pts": 13.7,
+ "swap_roles": false,
+ "pass": true,
+ "rule": "swap WiSARD and RGBTDronePerson if WiSARD differs from HIT-UAV by > 20 points in median width or height fill and RGBTDronePerson by <= 20 in both"
+}

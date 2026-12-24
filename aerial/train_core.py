@@ -13,6 +13,7 @@ short), a checkpoint every epoch so a crash or reboot loses at most one epoch.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import shutil
@@ -121,6 +122,15 @@ def main(argv=None) -> None:
         "resolution": a.resolution, "start_weights": str(a.weights), "torch": torch.__version__,
         "clear_cache_every": a.clear_cache_every, "final": a.final, "started": time.strftime("%F %T"),
     }
+    h = hashlib.sha256()
+    with open(a.weights, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 24), b""):
+            h.update(chunk)
+    meta["start_weights_sha256"] = h.hexdigest()
+    old = json.loads((run_dir / "run.json").read_text()) if resume and (run_dir / "run.json").exists() else {}
+    if old:  # keep the first start and every resume, instead of overwriting them
+        meta["first_started"] = old.get("first_started", old.get("started"))
+        meta["resumes"] = old.get("resumes", []) + [{"at": meta["started"], "from": str(resume)}]
     (run_dir / "run.json").write_text(json.dumps(meta, indent=2, default=str) + "\n")
     t0 = time.time()
     model.train(**settings)

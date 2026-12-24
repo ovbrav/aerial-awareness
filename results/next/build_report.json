@@ -1,0 +1,169 @@
+{
+ "near_copies": {
+  "rule": "8x8 dHash, Hamming distance <= 4 bits (build_core.py)",
+  "wisard_candidates": 24084,
+  "rgbt_candidates": 4900,
+  "wisard_near_monet_or_airesq_removed": 3080,
+  "rgbt_near_monet_or_airesq_removed": 26,
+  "wisard_near_hituav_valid_or_test_reported": 1051,
+  "rgbt_near_hituav_valid_or_test_reported": 10
+ },
+ "runs": {
+  "next_new": {
+   "images": 8116,
+   "by_source": {
+    "hituav": 4058,
+    "wisard": 4058
+   },
+   "by_wisard_site": {
+    "Airfield": 677,
+    "Baker": 677,
+    "Carnation": 676,
+    "FHL": 676,
+    "Karen": 676,
+    "MtErie": 676
+   },
+   "people_by_source": {
+    "hituav": 17066,
+    "wisard": 5547
+   },
+   "no_person_share_by_source": {
+    "hituav": 0.4258,
+    "wisard": 0.312
+   },
+   "no_person_share": 0.3689,
+   "plan": {
+    "per_site": {
+     "Airfield": 677,
+     "Baker": 677,
+     "Carnation": 676,
+     "FHL": 676,
+     "Karen": 676,
+     "MtErie": 676
+    },
+    "per_folder": {
+     "210327_Airfield_FLIR_IR_1": 85,
+     "210327_Airfield_FLIR_IR_2": 85,
+     "210327_Airfield_FLIR_IR_3": 85,
+     "210327_Airfield_FLIR_IR_4": 85,
+     "210327_Airfield_FLIR_IR_5": 85,
+     "210327_Airfield_FLIR_IR_6": 84,
+     "210327_Airfield_FLIR_IR_7": 84,
+     "210327_Airfield_FLIR_IR_8": 84,
+     "200704_Baker_FLIR_IR_1": 170,
+     "200704_Baker_FLIR_IR_2": 169,
+     "220109_Baker_Enterprise_IR_1": 169,
+     "220109_Baker_Enterprise_IR_2": 169,
+     "200910_Carnation_FLIR_IR_1": 0,
+     "200910_Carnation_FLIR_IR_2": 69,
+     "200910_Carnation_FLIR_IR_3": 46,
+     "200910_Carnation_FLIR_IR_7": 50,
+     "200910_Carnation_FLIR_IR_4": 90,
+     "200910_Carnation_FLIR_IR_5": 141,
+     "200910_Carnation_FLIR_IR_6": 140,
+     "210529_Carnation_Enterprise_IR_0024": 140,
+     "210924_FHL_Enterprise_IR_0135": 113,
+     "210924_FHL_Enterprise_IR_0402": 113,
+     "210924_FHL_Enterprise_IR_0404": 113,
+     "210924_FHL_Enterprise_IR_0406": 113,
+     "210924_FHL_Enterprise_IR_0565": 112,
+     "210924_FHL_Enterprise_IR_0567": 112,
+     "200929_Karen_FLIR_IR_1": 113,
+     "200929_Karen_FLIR_IR_2": 113,
+     "200929_Karen_FLIR_IR_3": 113,
+     "200929_Karen_FLIR_IR_4": 113,
+     "200929_Karen_FLIR_IR_5": 112,
+     "200929_Karen_FLIR_IR_6": 112,
+     "210417_MtErie_Enterprise_IR_0008": 172,
+     "210417_MtErie_Enterprise_IR_0004": 252,
+     "210417_MtErie_Enterprise_IR_0006": 252
+    }
+   }
+  },
+  "next_ctrl": {
+   "images": 8116,
+   "by_source": {
+    "hituav": 8116
+   },
+   "by_wisard_site": {},
+   "people_by_source": {
+    "hituav": 34132
+   },
+   "no_person_share_by_source": {
+    "hituav": 0.4258
+   },
+   "no_person_share": 0.4258,
+   "plan": null
+  },
+  "next_ablA": {
+   "images": 8116,
+   "by_source": {
+    "hituav": 4058,
+    "rgbtdroneperson": 4058
+   },
+   "by_wisard_site": {},
+   "people_by_source": {
+    "hituav": 17066,
+    "rgbtdroneperson": 39511
+   },
+   "no_person_share_by_source": {
+    "hituav": 0.4258,
+    "rgbtdroneperson": 0.0286
+   },
+   "no_person_share": 0.2272,
+   "plan": {
+    "rgbt_ignore_boxes_greyed": 7033
+   }
+  },
+  "next_ablB": {
+   "images": 8116,
+   "by_source": {
+    "hituav": 4058,
+    "wisard": 4058
+   },
+   "by_wisard_site": {
+    "Airfield": 1353,
+    "Baker": 1353,
+    "Carnation": 1352
+   },
+   "people_by_source": {
+    "hituav": 17066,
+    "wisard": 4089
+   },
+   "no_person_share_by_source": {
+    "hituav": 0.4258,
+    "wisard": 0.4495
+   },
+   "no_person_share": 0.4377,
+   "plan": {
+    "per_site": {
+     "Airfield": 1353,
+     "Baker": 1353,
+     "Carnation": 1352
+    },
+    "per_folder": {
+     "210327_Airfield_FLIR_IR_1": 170,
+     "210327_Airfield_FLIR_IR_2": 169,
+     "210327_Airfield_FLIR_IR_3": 169,
+     "210327_Airfield_FLIR_IR_4": 169,
+     "210327_Airfield_FLIR_IR_5": 169,
+     "210327_Airfield_FLIR_IR_6": 169,
+     "210327_Airfield_FLIR_IR_7": 169,
+     "210327_Airfield_FLIR_IR_8": 169,
+     "200704_Baker_FLIR_IR_1": 339,
+     "200704_Baker_FLIR_IR_2": 338,
+     "220109_Baker_Enterprise_IR_1": 338,
+     "220109_Baker_Enterprise_IR_2": 338,
+     "200910_Carnation_FLIR_IR_1": 0,
+     "200910_Carnation_FLIR_IR_2": 69,
+     "200910_Carnation_FLIR_IR_3": 46,
+     "200910_Carnation_FLIR_IR_4": 90,
+     "200910_Carnation_FLIR_IR_7": 50,
+     "200910_Carnation_FLIR_IR_5": 296,
+     "200910_Carnation_FLIR_IR_6": 214,
+     "210529_Carnation_Enterprise_IR_0024": 587
+    }
+   }
+  }
+ }
+}

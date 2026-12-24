@@ -1,0 +1,24 @@
+{
+ "check": 4,
+ "model": "hituav_only",
+ "sets": {
+  "standin_monet": {
+   "ap50_tile320": 0.4289,
+   "ap50_merged": 0.4152,
+   "gain": -0.0137
+  },
+  "test_airesq": {
+   "ap50_tile320": 0.4488,
+   "ap50_merged": 0.4171,
+   "gain": -0.0317
+  },
+  "test_wisard": {
+   "ap50_tile320": 0.3618,
+   "ap50_merged": 0.358,
+   "gain": -0.0038
+  }
+ },
+ "adopt_merging": false,
+ "pass": false,
+ "rule": "adopt (whole-image boxes >= 16 px + tile320 boxes < 16 px, size = sqrt(w*h)) only if it beats tile320 by >= 0.02 person AP50 on MONET; AIResQ and WiSARD reported only"
+}
