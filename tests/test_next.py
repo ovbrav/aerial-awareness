@@ -63,3 +63,19 @@ def test_write_refuses_repeats_and_stale_links(tmp_path):
         write(out, [dict(e, target=str(b))])  # existing link points elsewhere
     with pytest.raises(SystemExit):
         write(out, [dict(e, name="y.jpg")])  # x.jpg left over from the earlier build
+
+
+def test_near_copy_step1_matches_build_core_and_rule_logic(tmp_path):
+    from PIL import Image
+    from aerial.build_core import dhash
+    from aerial.near_copy import dhash8, features, passes, scores
+    rng = np.random.default_rng(0)
+    p = tmp_path / "x.png"
+    Image.fromarray(rng.integers(0, 255, (64, 80), dtype=np.uint8)).save(p)
+    assert dhash8(p) == dhash(p)
+    f = features(p)
+    s = scores(f, f)
+    assert s == {"d8": 0, "dhash16": 0, "hpcorr": pytest.approx(1.0)}
+    assert passes(s, None) and passes(s, {"method": "dhash16", "t": 10}) and passes(s, {"method": "hpcorr", "t": 0.5})
+    assert not passes(dict(s, d8=5), None)
+    assert not passes(dict(s, hpcorr=0.2), {"method": "hpcorr", "t": 0.5})

@@ -17,6 +17,8 @@ Fixed here before anything is computed (the rules leave these open):
     repeat is a separate image entry with its own link name (..._r0, _r1, ...), same file and labels.
     Validation for every run: coco/hituav_only/valid (290 images). It does not pick the weights:
     the model that counts is last_ema.pth after the last epoch.
+  * WiSARD empty labels: in the folders in DROP_EMPTY only frames with boxes are used (DECISIONS.md addition
+    2026-12-24, part A).
   * WiSARD: raw/wisard/thermal. Site = second part of the folder name (200704_Baker_FLIR_IR_1 -> Baker).
     A frame is labelled when its .txt exists; an empty .txt is an image with no person. Folders without
     any .txt are not labelled flight folders and are never used (Hannegan has none, so it is not a site).
@@ -31,7 +33,8 @@ Fixed here before anything is computed (the rules leave these open):
     crowd and uncertain boxes are greyed out (value 114) as ignore regions, the way build_core.py
     treats ignore regions, so they are neither positives nor background. Greyed copies go to
     coco/_masked/rgbt.
-  * Near copies (check 3): the existing rule of build_core.py (8x8 dHash, Hamming distance <= 4 bits).
+  * Near copies (check 3): 8x8 dHash within 4 bits (build_core.py), confirmed by the second test that
+    scripts/next_nearcopy_calib.py picked (aerial/near_copy.py; DECISIONS.md addition 2026-12-24, part B).
     Every added candidate (WiSARD, RGBTDronePerson) that is a near copy of any MONET (coco/standin/
     standin_monet) or AIResQ benchmark image (coco/zeroshot/test_airesq) is removed from the pool
     BEFORE sampling, so every run still gets 4,058 added images. Near copies of HIT-UAV test or valid
@@ -49,7 +52,8 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-from aerial.build_core import CLASSES, dhash, near_dupes
+from aerial.build_core import CLASSES
+from aerial.near_copy import confirm_rule, features, passes, scores
 
 ROOT = Path(os.environ.get("AA_DATA", Path.home() / "datasets/aerial-awareness"))
 N_HIT, N_ADDED = 2029, 4058
@@ -227,28 +231,46 @@ def main(argv=None):
                  "target": os.path.realpath(hit_dir / im["file_name"]), "w": im["width"], "h": im["height"],
                  "boxes": hanns[im["id"]], "source": "hituav"} for r in range(times) for im in hit["images"]]
 
-    # near copies of MONET / AIResQ (removed) and of HIT-UAV valid/test (reported)
-    def hashes(d):
+    # near copies of MONET / AIResQ (removed) and of HIT-UAV valid/test (reported): two-step test, aerial/near_copy.py
+    def feats(d):
         j = json.loads((d / "_annotations.coco.json").read_text())
-        return [dhash(d / im["file_name"]) for im in j["images"]]
+        return [features(d / im["file_name"]) for im in j["images"]]
 
-    protected = hashes(ROOT / "coco/standin/standin_monet") + hashes(ROOT / "coco/zeroshot/test_airesq")
-    hit_eval = hashes(ROOT / "coco/hituav_only/valid") + hashes(ROOT / "coco/hituav_only/test_hituav_official")
+    rule = confirm_rule()
+    protected = feats(ROOT / "coco/standin/standin_monet") + feats(ROOT / "coco/zeroshot/test_airesq")
+    hit_eval = feats(ROOT / "coco/hituav_only/valid") + feats(ROOT / "coco/hituav_only/test_hituav_official")
     wpool = wisard_pool()
     wfiles = [i for s in wpool.values() for fr in s.values() for i in fr]
     rpool = rgbt_pool()
-    wh = [dhash(p) for p in wfiles]
-    rh = [dhash(e["path"]) for e in rpool]
+    wf = [features(p) for p in wfiles]
+    rf = [features(e["path"]) for e in rpool]
+
+    def copies(cands, refs):
+        """per candidate: is any reference within 4 bits (step 1) / within 4 bits and confirmed (step 2)?"""
+        r8 = np.array([f["d8"] for f in refs], np.uint64)
+        s1, s2 = [], []
+        for f in cands:
+            close = np.nonzero(np.bitwise_count(r8 ^ np.uint64(f["d8"])) <= 4)[0]
+            s1.append(len(close) > 0)
+            s2.append(any(passes(scores(f, refs[j]), rule) for j in close))
+        return np.array(s1), np.array(s2)
+
+    w1, w2 = copies(wf, protected)
+    r1, r2 = copies(rf, protected)
+    wh1, wh2 = copies(wf, hit_eval)
+    rh1, rh2 = copies(rf, hit_eval)
     near = {
-        "rule": "8x8 dHash, Hamming distance <= 4 bits (build_core.py)",
+        "rule": "8x8 dHash <= 4 bits, confirmed by " + (f"{rule['method']} at {rule['t']}" if rule else "nothing (old rule kept)"),
         "wisard_candidates": len(wfiles), "rgbt_candidates": len(rpool),
-        "wisard_near_monet_or_airesq_removed": int(near_dupes(wh, protected).sum()),
-        "rgbt_near_monet_or_airesq_removed": int(near_dupes(rh, protected).sum()),
-        "wisard_near_hituav_valid_or_test_reported": int(near_dupes(wh, hit_eval).sum()),
-        "rgbt_near_hituav_valid_or_test_reported": int(near_dupes(rh, hit_eval).sum()),
+        "wisard_near_monet_or_airesq_step1": int(w1.sum()), "wisard_near_monet_or_airesq_removed": int(w2.sum()),
+        "rgbt_near_monet_or_airesq_step1": int(r1.sum()), "rgbt_near_monet_or_airesq_removed": int(r2.sum()),
+        "wisard_near_hituav_valid_or_test_step1": int(wh1.sum()), "wisard_near_hituav_valid_or_test_reported": int(wh2.sum()),
+        "rgbt_near_hituav_valid_or_test_step1": int(rh1.sum()), "rgbt_near_hituav_valid_or_test_reported": int(rh2.sum()),
+        "wisard_removed_files": sorted(str(p) for p, d in zip(wfiles, w2) if d),
+        "rgbt_removed_files": sorted(str(e["path"]) for e, d in zip(rpool, r2) if d),
     }
-    wdrop = {str(p) for p, d in zip(wfiles, near_dupes(wh, protected)) if d}
-    rkeep = [e for e, d in zip(rpool, near_dupes(rh, protected)) if not d]
+    wdrop = {str(p) for p, d in zip(wfiles, w2) if d}
+    rkeep = [e for e, d in zip(rpool, r2) if not d]
 
     def wisard_entries(sites):
         picked, plan = pick_wisard(wpool, sites, wdrop)

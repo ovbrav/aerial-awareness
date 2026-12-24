@@ -217,3 +217,40 @@ Also reported per day: AP at 25% overlap, recall by size, and recall at 0.1 fals
 - Existing weights and results are fingerprinted before the start and checked again at the end.
 - Stop and ask if a run uses more than 56 GB of memory, a run fails three times, or total Mac time passes 85 hours.
 - No weights trained on WiSARD are released unless the experiment passes and the WiSARD question is settled. The lab has not replied to the December 12 email.
+
+### Addition, 2026-12-24 (before any training): WiSARD empty labels and the near-copy test
+
+Found while reviewing the built training sets. No model had been trained for this experiment, and no score of
+any trained or existing model was used to choose either rule below. The detector shares in part A were only
+used to point at folders to look at. The rule there was fixed before the frames were looked at.
+
+**A. Empty WiSARD label files.** In some WiSARD folders an empty label file does not mean "no person". The
+clearest case is 220109_Baker_Enterprise_IR_2: all 609 label files are empty, and its count.txt says 0, yet a
+warm person is visible in 18 of 20 evenly spaced frames. Every labelled folder with empty labels (30 folders)
+was checked. count.txt always equals the number of boxes, so it only echoes the labels. The share of empty-label
+test frames with a person detection at score >= 0.5 (hituav_only / thermal_v2) was computed. 20 evenly spaced
+empty-label frames per folder were looked at (all of them where a folder has fewer).
+Rule: if 2 or more of those frames show a clearly visible person, that folder's empty-label frames leave the
+training pool. Its frames with boxes stay.
+Folders that meet it, with clear-person frames:
+- 220109_Baker_Enterprise_IR_2: 18/20
+- 220109_Baker_Enterprise_IR_1: 9/20
+- 210924_FHL_Enterprise_IR_0404: 6/20
+- 210529_Carnation_Enterprise_IR_0024: 3/4
+All other folders had 0. Ambiguous shapes, not counted: warm spots in Carnation FLIR_IR_1, a round warm object by
+a pond in Airfield 4/7/8, a crouched shape under trees in FHL 0565.
+The existing test results are unchanged. For the record only, results/next/a5_wisard_sensitivity.json gives
+WiSARD AP50 with those 408 test frames left out.
+
+**B. Near-copy test.** The 8x8 dHash rule alone (<= 4 bits) flagged 3,064 WiSARD frames as copies of MONET.
+They are different countries and cameras, so these are false matches on flat thermal frames. A pair now also
+has to pass a confirmation test before it counts as a copy, for the training sets and later for POP alike.
+The test was chosen by calibration only, with the script committed before it ran (scripts/next_nearcopy_calib.py):
+- Positives: 500 WiSARD / MONET / HIT-UAV images, each against 5 altered versions of itself (2,500 pairs).
+- Negatives: the 418,881 WiSARD x MONET pairs behind the 3,064 frames.
+- Candidates: 16x16 dHash and correlation of 64x64 high-pass thumbnails.
+- Setting: the threshold that keeps 99% of positives, then the candidate with the fewest negatives left.
+Chosen: high-pass correlation r >= 0.4741 (aerial/near_copy.py). It keeps 99.0% of positives and leaves 192 of
+the 3,064 negative frames. The 16x16 dHash at <= 32 bits kept 99.3% but left 1,714.
+Note: the 8x8 step itself passes only 97.2% of the positives, mostly missing the 2% crops. The two-step test is
+therefore looser than the calibration figure on cropped copies.

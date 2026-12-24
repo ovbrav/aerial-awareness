@@ -1,0 +1,49 @@
+{
+ "positives": 2500,
+ "positive_images": 500,
+ "negative_pairs": 418881,
+ "negative_frames": 3064,
+ "positives_passing_step1": 0.9724,
+ "candidates": {
+  "dhash16": {
+   "t": 32.0,
+   "positives_kept": 0.9928,
+   "positives_kept_by_alteration": {
+    "bright+15": 0.998,
+    "bright-15": 1.0,
+    "crop2": 0.966,
+    "jpeg50": 1.0,
+    "resize80": 1.0
+   },
+   "positives_kept_by_source": {
+    "wisard": 0.9904,
+    "monet": 0.9988,
+    "hituav": 0.9892
+   },
+   "negative_pairs_left": 79660,
+   "negative_frames_left": 1714
+  },
+  "hpcorr": {
+   "t": 0.4741,
+   "positives_kept": 0.9904,
+   "positives_kept_by_alteration": {
+    "bright+15": 1.0,
+    "bright-15": 1.0,
+    "crop2": 0.952,
+    "jpeg50": 1.0,
+    "resize80": 1.0
+   },
+   "positives_kept_by_source": {
+    "wisard": 0.9952,
+    "monet": 0.9784,
+    "hituav": 0.9976
+   },
+   "negative_pairs_left": 193,
+   "negative_frames_left": 192
+  }
+ },
+ "chosen": {
+  "method": "hpcorr",
+  "t": 0.4741
+ }
+}
