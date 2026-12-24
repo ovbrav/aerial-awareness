@@ -404,7 +404,7 @@
     "0.1 false boxes/frame on MONET": {
      "threshold": 0.5732,
      "frames": 1988,
-     "flights_or_sequences": 18,
+     "flights_or_sequences": 10,
      "false_alarms": 1013,
      "true_finds": 1165,
      "people": 2643,
@@ -412,57 +412,57 @@
      "false_alarms_per_frame": {
       "value": 0.5096,
       "ci95": [
-       0.2602,
-       0.7818
+       0.2621,
+       0.7512
       ]
      },
      "false_alarms_per_find": {
       "value": 0.8695,
       "ci95": [
-       0.5367,
-       1.1207
+       0.5582,
+       1.1029
       ]
      },
      "recall": {
       "value": 0.4408,
       "ci95": [
-       0.2446,
-       0.7125
+       0.2641,
+       0.7068
       ]
      },
      "false_alarms_per_km2": {
       "value": 7.71,
       "ci95": [
-       2.3243,
-       17.0095
+       2.6003,
+       15.974
       ]
      },
      "review_seconds_per_find, assumed (10 s per alarm)": {
       "value": 8.6953,
       "ci95": [
-       5.3674,
-       11.207
+       5.5818,
+       11.0291
       ]
      },
      "review_seconds_per_find, low (5 s)": {
       "value": 4.3476,
       "ci95": [
-       2.6837,
-       5.6035
+       2.7909,
+       5.5146
       ]
      },
      "review_seconds_per_find, high (20 s)": {
       "value": 17.3906,
       "ci95": [
-       10.7347,
-       22.414
+       11.1636,
+       22.0582
       ]
      }
     },
     "0.5 false boxes/frame on MONET": {
      "threshold": 0.2216,
      "frames": 1988,
-     "flights_or_sequences": 18,
+     "flights_or_sequences": 10,
      "false_alarms": 5442,
      "true_finds": 1721,
      "people": 2643,
@@ -470,50 +470,50 @@
      "false_alarms_per_frame": {
       "value": 2.7374,
       "ci95": [
-       1.2616,
-       3.9388
+       1.3199,
+       3.9006
       ]
      },
      "false_alarms_per_find": {
       "value": 3.1621,
       "ci95": [
-       1.3376,
-       4.6752
+       1.4308,
+       4.6626
       ]
      },
      "recall": {
       "value": 0.6512,
       "ci95": [
-       0.4774,
-       0.8708
+       0.4908,
+       0.8681
       ]
      },
      "false_alarms_per_km2": {
       "value": 41.4196,
       "ci95": [
-       9.2023,
-       97.5477
+       10.6862,
+       92.4886
       ]
      },
      "review_seconds_per_find, assumed (10 s per alarm)": {
       "value": 31.6212,
       "ci95": [
-       13.3763,
-       46.7516
+       14.308,
+       46.6262
       ]
      },
      "review_seconds_per_find, low (5 s)": {
       "value": 15.8106,
       "ci95": [
-       6.6881,
-       23.3758
+       7.154,
+       23.3131
       ]
      },
      "review_seconds_per_find, high (20 s)": {
       "value": 63.2423,
       "ci95": [
-       26.7526,
-       93.5032
+       28.616,
+       93.2523
       ]
      }
     }

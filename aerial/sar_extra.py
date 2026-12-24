@@ -29,7 +29,7 @@ from pathlib import Path
 
 import numpy as np
 
-from aerial.bootstrap import ROOT, cluster_of, hit_dates
+from aerial.bootstrap import ROOT, group_of, hit_dates
 from aerial.sar_ops import CAMERAS, HIT_UAV_HFOV, camera_of, dji_meta, footprint_km2, iou
 
 REPO = Path(__file__).resolve().parents[1]
@@ -59,7 +59,7 @@ def load(stem, dates):
         name = im["file_name"]
         src, _, rest = name.partition("__")
         meta = {"alt": None, "angle": None, "time_of_day": None, "site": None, "area": None}
-        cl = cluster_of(name, dates)
+        cl = group_of(name, dates)
         if src == "hituav":
             dn, alt, angle = rest.split("_")[:3]
             meta.update(alt=float(alt), angle=float(angle), time_of_day=f"HIT-UAV day/night flag {dn} (which value is night is not stated in the dataset README)",
@@ -79,8 +79,6 @@ def load(stem, dates):
             if t:
                 h = datetime.strptime(t, "%Y:%m:%d %H:%M:%S").hour
                 meta["time_of_day"] = "night (20-06 h)" if (h >= 20 or h < 6) else "day (06-20 h)"
-            if cl.endswith("/undated") or len(cl.split("/")[-1]) < 10:  # no time stamp in the name (12 frames)
-                cl = f"airesq/{cam}/{t[:13] if t else m['time']}"
         elif src == "wisard":
             meta["site"] = rest.split("__")[0].split("_")[1] if "_" in rest else rest
         frames.append({"cluster": cl, "labels": labels[iid], "boxes": boxes[iid], **meta})

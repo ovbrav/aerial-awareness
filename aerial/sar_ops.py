@@ -30,7 +30,7 @@ from pathlib import Path
 
 import numpy as np
 
-from aerial.bootstrap import ROOT, cluster_of, hit_dates
+from aerial.bootstrap import ROOT, group_of, hit_dates
 from aerial.search.geo import pixel_to_ground
 
 THRESHOLDS = {"0.1 false boxes/frame on MONET": 0.5732, "0.5 false boxes/frame on MONET": 0.2216}
@@ -130,7 +130,7 @@ def frames_of(dets_path: Path, dates: dict) -> tuple[list[dict], dict]:
     for iid, im in imgs.items():
         name = im["file_name"]
         src, _, rest = name.partition("__")
-        area, cluster = None, cluster_of(name, dates)
+        area, cluster = None, group_of(name, dates)
         if src == "hituav":
             _, alt, angle = rest.split("_")[:3]
             area = footprint_km2(float(alt), float(angle), HIT_UAV_HFOV, im["width"], im["height"])
@@ -140,8 +140,6 @@ def frames_of(dets_path: Path, dates: dict) -> tuple[list[dict], dict]:
             cams[cam or meta["model"] or "unknown"] += 1
             if cam and not math.isnan(meta["alt"]) and not math.isnan(meta["pitch"]):
                 area = footprint_km2(meta["alt"], -meta["pitch"], CAMERAS[cam]["hfov_deg"], im["width"], im["height"])
-            if cluster.endswith("/undated"):
-                cluster = f"airesq/{cam}/{meta['time'][:13]}"
         if area is None:
             missing += 1
         out.append({"cluster": cluster, "area": area, "labels": labels[iid], "boxes": boxes[iid]})

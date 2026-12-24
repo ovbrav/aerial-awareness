@@ -10,6 +10,8 @@ Images are grouped into clusters first and whole clusters are drawn with replace
             own date_captured field). Not a flight: several groups can come from one recording,
             so the interval is probably still too narrow
   BIRDSAI   one video
+  AIResQ    date + hour of the DJI file name; the frames whose name has no time stamp are grouped by
+            camera + capture hour from their own metadata (group_of, shared with sar_ops and sar_extra)
   other     one image
 
 Each of --n resamples (default 1,000) is scored with the same COCO person mAP50 / mAP50-95 as
@@ -21,6 +23,7 @@ from __future__ import annotations
 
 import argparse
 import contextlib
+import functools
 import gzip
 import io
 import json
@@ -60,6 +63,37 @@ def cluster_of(file_name: str, dates: dict) -> str:
     if src == "birdsai":
         return f"birdsai/{rest.split('_')[0]}"
     return file_name
+
+
+def undated_airesq(cluster: str) -> bool:
+    """AIResQ frames whose file name has no time stamp (DJI_0783_T.JPG): cluster_of gives them a
+    name like airesq/0783, one group per frame. The last part of a dated name is 10 characters."""
+    return cluster.startswith("airesq/") and len(cluster.split("/")[-1]) < 10
+
+
+@functools.lru_cache(maxsize=None)
+def airesq_camera_hour(rest: str) -> tuple:
+    """(camera, capture hour) of an AIResQ image from its own metadata: EXIF DateTime cut to the hour
+    ("2023:05:12 14"), or the DJI XMP time when EXIF has none."""
+    from PIL import Image
+
+    from aerial.sar_ops import camera_of, dji_meta  # sar_ops imports this module
+
+    path = ROOT / "raw/airesq/Benchmark/images" / rest
+    m = dji_meta(path)
+    t = Image.open(path).getexif().get(306)
+    return camera_of(m["model"]), (t[:13] if t else m["time"])
+
+
+def group_of(file_name: str, dates: dict) -> str:
+    """The resampling group of a frame: cluster_of, except that undated AIResQ frames are grouped
+    by camera + capture hour (about one flight) instead of one group per frame. Shared by
+    bootstrap, sar_ops and sar_extra so the three use the same groups."""
+    cluster = cluster_of(file_name, dates)
+    if undated_airesq(cluster):
+        cam, hour = airesq_camera_hour(file_name.partition("__")[2])
+        cluster = f"airesq/{cam}/{hour}"
+    return cluster
 
 
 def load(paths):
@@ -142,7 +176,7 @@ def main(argv=None):
         cat_ids = [classes.index(c) for c in a.classes.split(",")]
         clusters = {}
         for im in images:
-            clusters.setdefault(cluster_of(im["file_name"], dates), []).append(im["id"])
+            clusters.setdefault(group_of(im["file_name"], dates), []).append(im["id"])
         point = score(images, [x for x in anns if x["category_id"] in cat_ids],
                       [x for x in dets if x["category_id"] in cat_ids], cat_ids)
         with ProcessPoolExecutor(a.workers, initializer=_init, initargs=(images, anns, dets, cat_ids, clusters)) as ex:
