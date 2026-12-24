@@ -254,3 +254,10 @@ Chosen: high-pass correlation r >= 0.4741 (aerial/near_copy.py). It keeps 99.0% 
 the 3,064 negative frames. The 16x16 dHash at <= 32 bits kept 99.3% but left 1,714.
 Note: the 8x8 step itself passes only 97.2% of the positives, mostly missing the 2% crops. The two-step test is
 therefore looser than the calibration figure on cropped copies.
+
+### Addition, 2026-12-24 (before any training, no score used): how the go / no-go is measured
+
+The 0.93 HIT-UAV official mark counts on the whole image, because it was set against `hituav_only`'s published
+whole-image 0.951. The AIResQ + MONET part (`next_new` no more than 0.03 below `next_ctrl`) counts on 320 px
+tiles, the method POP will be scored with. Other versions are reported beside these and do not decide.
+results/next/gonogo.json gives one "go" by this rule (scripts/next_gonogo.py).
