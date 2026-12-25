@@ -44,13 +44,19 @@ def key(r):
     return (r["mode"], r["rho"], r["planner"], r["seed"], r["recall"])
 
 
+# Rates and interval ends as locked in DECISIONS.md (b05e9df). The AIResQ range in sar_ops_metrics.json moved later
+# (regrouped resampling, 10945d9); the run keeps the locked values.
+LOCKED = {"AIResQ": (0.4408, (0.2446, 0.7125)), "WiSARD": (0.4106, (0.3178, 0.5207))}
+
+
 def blocks(runs):
     m = json.loads((REPO / "results/sar_ops_metrics.json").read_text())["sets"]
     out, ends = {}, []
     for label, name in (("AIResQ", "airesq (hituav_only)"), ("WiSARD", "wisard (hituav_only)")):
         rec = m[name]["by_threshold"][SETTING]["recall"]
+        assert rec["value"] == LOCKED[label][0], (label, rec["value"])
         out[f"{label} rate {rec['value']}"] = [("person", rho, p, s, rec["value"]) for rho in RHOS for p in PLANNERS for s in range(runs)]
-        ends += [(label, e) for e in rec["ci95"]]
+        ends += [(label, e) for e in LOCKED[label][1]]   # the ends written in DECISIONS.md, not the file's current range
     out["interval ends, rho 0.6, spiral"] = [("person", 0.6, "spiral", s, e) for _, e in ends for s in range(runs)]
     return out, ends
 
