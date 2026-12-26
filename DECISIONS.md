@@ -177,3 +177,16 @@ This is an after-the-fact description of results that already exist. It changes 
   exactly wherever the grids overlap; the run stops otherwise.
 - **Script and output**: aerial/search/correlated_looks_500_rho.py ->
   results/search/benchmark_correlated_looks_500_rho.json, committed after each rate block.
+
+## 2026-12-25: AIResQ recall by person height at sensor scale (after-the-fact description, written before it runs)
+
+This is an after-the-fact description of results that already exist. It changes no headline, model choice or setting.
+- **What**: recall of the frozen hituav_only detector on AIResQ (320 px tiles, saved detections, threshold 0.5732,
+  IoU >= 0.5, as aerial/sar_extra.py) split by label box height, in bins 0-6, 6-8, 8-10, 10-12, 12-16, 16-24, 24+ px.
+- **Sensor scale**: heights on the 1,067 frames stored at 1280x1024 are halved, on the assumption that those files
+  are 2x enlargements of the 640x512 sensor (results/image_sizes_upscale_check.json). File-pixel bins and
+  per-image-size bins are reported beside it.
+- **Intervals**: 95% bootstrap (2,000 draws, seed 0) over the 10 AIResQ resampling groups from the regrouping
+  (aerial.bootstrap.group_of, 10945d9). These are groups of related frames, not flights.
+- **Script and output**: scripts/airesq_recall_by_height.py -> results/airesq_recall_by_height.json. The overall
+  rate must equal results/sar_misses.json (0.4408, 2,643 people) or the script stops.
