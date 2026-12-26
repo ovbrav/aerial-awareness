@@ -153,3 +153,18 @@ This is an after-the-fact description of results that already exist. It changes 
   (aerial.bootstrap.group_of, 10945d9). These are groups of related frames, not flights.
 - **Script and output**: scripts/airesq_recall_by_height.py -> results/airesq_recall_by_height.json. The overall
   rate must equal results/sar_misses.json (0.4408, 2,643 people) or the script stops.
+
+## 2026-12-25: WiSARD recall per site (after-the-fact description, written before it runs)
+
+This is an after-the-fact description of results that already exist. It changes no headline, model choice or setting.
+- **What**: recall per site, not "leave one site out": no model is retrained. The saved detections of the frozen
+  hituav_only model on WiSARD (320 px tiles, threshold 0.5732, IoU >= 0.5) are split by the site in the folder
+  name. For each site: frames, people, sequences, recall and a 95% bootstrap over that site's sequences (2,000
+  draws, seed 0). The number of sites and the spread across them are reported; sites with under 30 people or
+  under 5 sequences are flagged.
+- **Only WiSARD records a site.** AIResQ, HIT-UAV and MONET get no per-site rows.
+- **Caveat**: some WiSARD people are not labelled (a spot check found clearly visible people in frames with empty
+  label files in four folders). Recall counts labelled people only, so sites holding those folders may read
+  differently for that reason alone.
+- **Script and output**: scripts/recall_per_site.py -> results/recall_per_site.json. The all-sites rate must equal
+  results/sar_misses.json (0.4106, 5,533 people) or the script stops.
