@@ -236,3 +236,14 @@ Also reported per day: AP at 25% overlap, recall by size, and recall at 0.1 fals
 - Existing weights and results are fingerprinted before the start and checked again at the end.
 - Stop and ask if a run uses more than 56 GB of memory, a run fails three times, or total Mac time passes 85 hours.
 - No weights trained on WiSARD are released unless the experiment passes and the WiSARD question is settled. The lab has not replied to the December 12 email.
+
+## 2026-12-26: correlated looks, 500 seeds, rho 0.25 and 0.9 (after-the-fact sensitivity, written before it runs)
+
+This is an after-the-fact description of results that already exist. It changes no headline, model choice or setting.
+- **What**: the k1 run unchanged (mode "person", rates 0.4408 and 0.4106 as locked above, all three planners, seeds
+  0-499, 120 min, 3 drones) at two more correlation strengths, rho 0.25 and 0.9. They bracket the measured latent
+  correlation (about 0.25-0.45 at 30 s, 0.6-0.75 at 5-10 s) from outside the k1 grid.
+- **Check**: both values are in the 50-seed grid, so seeds 0-49 run first and must reproduce the saved 50-seed rows
+  exactly wherever the grids overlap; the run stops otherwise.
+- **Script and output**: aerial/search/correlated_looks_500_rho.py ->
+  results/search/benchmark_correlated_looks_500_rho.json, committed after each rate block.
