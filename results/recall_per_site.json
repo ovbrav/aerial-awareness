@@ -1,0 +1,90 @@
+{
+ "doc": "WiSARD recall per site (after-the-fact description; changes no headline, model or setting).      PYTHONPATH=. python scripts/recall_per_site.py   -> results/recall_per_site.json  \"Recall per site\", not \"leave one site out\": no model is retrained; the one frozen hituav_only model was never trained on WiSARD, and this only splits its saved detections (results/hituav_only/test_wisard-tile320.dets.json.gz, 320 px tiles, no inference) by the site in the WiSARD folder name, as aerial/sar_extra.py `misses` does. Frozen threshold 0.5732 (0.1 false boxes/frame on MONET), greedy matching by score at IoU >= 0.5. Per site: frames, people (labelled boxes), sequences, recall with a 95% percentile bootstrap over that site's sequences (aerial.bootstrap clusters, 2,000 draws, seed 0); sites with under 30 people are marked thin, and sites with under 5 sequences are marked few_sequences (an interval from 3 sequences means little). Also the spread across sites (lowest, highest, unweighted mean of site recalls). Only WiSARD records a site; AIResQ, HIT-UAV and MONET do not, so they have no per-site rows. Caveat (as in README.md): some WiSARD people are not labelled. In four folders a spot check found clearly visible people in frames whose label file is empty. Recall here counts labelled people only, so an unlabelled person is neither a find nor a miss; finding one counts as a false alarm elsewhere. Sites holding those folders may read differently for that reason alone. ",
+ "set": "WiSARD (hituav_only, tile320)",
+ "sites": 6,
+ "frames_without_people": 2060,
+ "rows": {
+  "Airfield": {
+   "frames": 1378,
+   "people": 329,
+   "sequences": 8,
+   "recall": 0.5927,
+   "ci95": [
+    0.4089,
+    0.8022
+   ]
+  },
+  "Baker": {
+   "frames": 958,
+   "people": 1660,
+   "sequences": 3,
+   "recall": 0.2693,
+   "ci95": [
+    0.2188,
+    0.5176
+   ],
+   "few_sequences": true
+  },
+  "Carnation": {
+   "frames": 721,
+   "people": 778,
+   "sequences": 8,
+   "recall": 0.599,
+   "ci95": [
+    0.3889,
+    0.7186
+   ]
+  },
+  "FHL": {
+   "frames": 1087,
+   "people": 1625,
+   "sequences": 6,
+   "recall": 0.4794,
+   "ci95": [
+    0.2478,
+    0.5844
+   ]
+  },
+  "Karen": {
+   "frames": 546,
+   "people": 772,
+   "sequences": 6,
+   "recall": 0.2642,
+   "ci95": [
+    0.1102,
+    0.3789
+   ]
+  },
+  "MtErie": {
+   "frames": 143,
+   "people": 369,
+   "sequences": 3,
+   "recall": 0.4905,
+   "ci95": [
+    0.1034,
+    0.734
+   ],
+   "few_sequences": true
+  },
+  "all sites": {
+   "frames": 4833,
+   "people": 5533,
+   "sequences": 34,
+   "recall": 0.4106,
+   "ci95": [
+    0.3137,
+    0.5203
+   ]
+  }
+ },
+ "spread_across_sites": {
+  "lowest": 0.2642,
+  "highest": 0.599,
+  "unweighted_mean": 0.4492
+ },
+ "check_vs_sar_misses": {
+  "recall": 0.4106,
+  "people": 5533,
+  "ok": true
+ }
+}
