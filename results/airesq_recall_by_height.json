@@ -1,0 +1,287 @@
+{
+ "doc": "AIResQ recall by person height at sensor scale (after-the-fact description; changes no headline, model or setting).      PYTHONPATH=. python scripts/airesq_recall_by_height.py   -> results/airesq_recall_by_height.json  Detector, data and matching exactly as aerial/sar_extra.py `misses` for AIResQ: the frozen hituav_only model, 320 px tiles, saved detections results/hituav_only/test_airesq-tile320.dets.json.gz (no inference), frozen threshold 0.5732 (0.1 false boxes/frame on MONET), greedy matching by score at IoU >= 0.5. Height = label box height. \"Sensor\" heights halve the boxes of the frames stored at 1280x1024 (1,067), on the assumption that those files are 2x enlargements of the 640x512 sensor (results/image_sizes_upscale_check.json); 640x512 frames are left as they are. Matching itself is unchanged (it runs in file pixels). Bins (px): 0-6, 6-8, 8-10, 10-12, 12-16, 16-24, 24+, by sensor height and, for comparison, by file height, and by sensor height within each image size. Intervals: 95% percentile bootstrap, 2,000 draws, seed 0, over the 10 AIResQ resampling groups of aerial.bootstrap.group_of (regrouped, 10945d9); these are groups of related frames, not flights. Bins with under 30 people are marked thin. Nothing here picks a threshold or a model. ",
+ "frames": 1988,
+ "frames_1280x1024_halved": 1067,
+ "resampling_groups": 10,
+ "resampling_groups_with_people": 8,
+ "tables": {
+  "sensor height (px)": {
+   "0-6": {
+    "people": 271,
+    "groups": 4,
+    "recall": 0.0923,
+    "ci95": [
+     0.0075,
+     0.3492
+    ]
+   },
+   "6-8": {
+    "people": 754,
+    "groups": 4,
+    "recall": 0.2931,
+    "ci95": [
+     0.0863,
+     0.6611
+    ]
+   },
+   "8-10": {
+    "people": 658,
+    "groups": 4,
+    "recall": 0.4422,
+    "ci95": [
+     0.2812,
+     0.6623
+    ]
+   },
+   "10-12": {
+    "people": 389,
+    "groups": 6,
+    "recall": 0.6555,
+    "ci95": [
+     0.3696,
+     0.75
+    ]
+   },
+   "12-16": {
+    "people": 360,
+    "groups": 7,
+    "recall": 0.6611,
+    "ci95": [
+     0.5474,
+     0.789
+    ]
+   },
+   "16-24": {
+    "people": 171,
+    "groups": 6,
+    "recall": 0.7135,
+    "ci95": [
+     0.5788,
+     0.7461
+    ]
+   },
+   "24+": {
+    "people": 40,
+    "groups": 3,
+    "recall": 0.325,
+    "ci95": [
+     0.0,
+     0.6471
+    ]
+   }
+  },
+  "file height (px)": {
+   "0-6": {
+    "people": 208,
+    "groups": 2,
+    "recall": 0.0144,
+    "ci95": [
+     0.0,
+     0.027
+    ]
+   },
+   "6-8": {
+    "people": 517,
+    "groups": 3,
+    "recall": 0.1219,
+    "ci95": [
+     0.0,
+     0.1686
+    ]
+   },
+   "8-10": {
+    "people": 447,
+    "groups": 4,
+    "recall": 0.3177,
+    "ci95": [
+     0.1176,
+     0.3791
+    ]
+   },
+   "10-12": {
+    "people": 218,
+    "groups": 6,
+    "recall": 0.5642,
+    "ci95": [
+     0.1746,
+     0.6871
+    ]
+   },
+   "12-16": {
+    "people": 443,
+    "groups": 7,
+    "recall": 0.6163,
+    "ci95": [
+     0.4734,
+     0.7327
+    ]
+   },
+   "16-24": {
+    "people": 523,
+    "groups": 6,
+    "recall": 0.6864,
+    "ci95": [
+     0.474,
+     0.7663
+    ]
+   },
+   "24+": {
+    "people": 287,
+    "groups": 4,
+    "recall": 0.7038,
+    "ci95": [
+     0.5,
+     0.7395
+    ]
+   }
+  },
+  "sensor height (px), 640x512 frames": {
+   "0-6": {
+    "people": 208,
+    "groups": 2,
+    "recall": 0.0144,
+    "ci95": [
+     0.0,
+     0.027
+    ]
+   },
+   "6-8": {
+    "people": 515,
+    "groups": 2,
+    "recall": 0.1223,
+    "ci95": [
+     0.0339,
+     0.1686
+    ]
+   },
+   "8-10": {
+    "people": 430,
+    "groups": 2,
+    "recall": 0.3256,
+    "ci95": [
+     0.2278,
+     0.3824
+    ]
+   },
+   "10-12": {
+    "people": 174,
+    "groups": 4,
+    "recall": 0.592,
+    "ci95": [
+     0.1562,
+     0.7
+    ]
+   },
+   "12-16": {
+    "people": 204,
+    "groups": 5,
+    "recall": 0.5637,
+    "ci95": [
+     0.5181,
+     0.6463
+    ]
+   },
+   "16-24": {
+    "people": 80,
+    "groups": 4,
+    "recall": 0.7,
+    "ci95": [
+     0.0,
+     0.7421
+    ]
+   },
+   "24+": {
+    "people": 22,
+    "groups": 2,
+    "recall": 0.5,
+    "ci95": [
+     0.0,
+     0.6471
+    ],
+    "thin": true
+   }
+  },
+  "all": {
+   "all": {
+    "people": 2643,
+    "groups": 8,
+    "recall": 0.4408,
+    "ci95": [
+     0.2486,
+     0.7001
+    ]
+   }
+  },
+  "sensor height (px), 1280x1024 frames": {
+   "0-6": {
+    "people": 63,
+    "groups": 2,
+    "recall": 0.3492,
+    "ci95": [
+     0.0455,
+     0.5122
+    ]
+   },
+   "6-8": {
+    "people": 239,
+    "groups": 2,
+    "recall": 0.6611,
+    "ci95": [
+     0.4133,
+     0.7744
+    ]
+   },
+   "8-10": {
+    "people": 228,
+    "groups": 2,
+    "recall": 0.6623,
+    "ci95": [
+     0.4091,
+     0.7654
+    ]
+   },
+   "10-12": {
+    "people": 215,
+    "groups": 2,
+    "recall": 0.707,
+    "ci95": [
+     0.5522,
+     0.777
+    ]
+   },
+   "12-16": {
+    "people": 156,
+    "groups": 2,
+    "recall": 0.7885,
+    "ci95": [
+     0.6512,
+     0.8407
+    ]
+   },
+   "16-24": {
+    "people": 91,
+    "groups": 2,
+    "recall": 0.7253,
+    "ci95": [
+     0.6667,
+     0.7586
+    ]
+   },
+   "24+": {
+    "people": 18,
+    "groups": 1,
+    "recall": 0.1111,
+    "ci95": [
+     0.1111,
+     0.1111
+    ],
+    "thin": true
+   }
+  }
+ },
+ "check_vs_sar_misses": {
+  "recall": 0.4408,
+  "people": 2643,
+  "ok": true
+ }
+}
